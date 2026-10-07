@@ -66,7 +66,7 @@ Open:
    substantive rules applied (never new_expression_parentheses: 8.4-only output). Drafts:
    docs/SUPPORT_THREAD.md, docs/PLUGIN_LIBRARY_LISTING.md, v1.0.0-changelog.md (gitignored).
    GitHub: PRIVATE repo https://github.com/dbltoe/Bootstrap_5_Template, branch master, created 2026-10-07
-   (John: private; tools/ and tests/ included since nothing is public). manifest  stays EMPTY
+   (John: private; tools/ and tests/ included since nothing is public). manifest $bs5tGithubUrl stays EMPTY
    while private -- a GitHub button to a private repo 404s for store owners.
    WAITING ON JOHN: forum thread (he creates; then manifest/readme/README get the URL and the zip is
    rebuilt); myzencartzone listing (John 2026-10-07: wait); Library (on hold); making the repo public.
