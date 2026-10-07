@@ -121,6 +121,11 @@ $define = [
     'BS5T_ARIA_LABEL_COLUMN_RIGHT' => 'Right Column',
 
 // -----
+// Screen-reader-only note appended to links that open a new window or tab.
+//
+    'BS5T_TEXT_OPENS_NEW_WINDOW' => ' (opens in a new window)',
+
+// -----
 // <h1> text for index pages where the 'normal' heading-text isn't used by a
 // store ... for accessibility.
 //

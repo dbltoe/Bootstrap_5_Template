@@ -88,3 +88,7 @@ a:has(> img) {
     display: inline-block;
     padding-block: 10px;
 }
+.breadcrumb a {
+    min-width: 44px;  /* a one-word crumb ("Home") was 43 wide */
+    text-align: center;
+}
