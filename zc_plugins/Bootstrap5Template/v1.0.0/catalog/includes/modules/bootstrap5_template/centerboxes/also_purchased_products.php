@@ -73,7 +73,7 @@ if (isset($_GET['products_id']) && $columns_also_purchased_products > 0 && $min_
         }
     }
     if ($also_purchased_products->RecordCount() >= $min_display_also_purchased) {
-        $title = '<p id="alsoPurchasedCenterbox-card-header" class="centerBoxHeading card-header h3">' . TEXT_ALSO_PURCHASED_PRODUCTS . '</p>';
+        $title = '<h2 id="alsoPurchasedCenterbox-card-header" class="centerBoxHeading card-header h3">' . TEXT_ALSO_PURCHASED_PRODUCTS . '</h2>';
         $zc_show_also_purchased = true;
     }
 }

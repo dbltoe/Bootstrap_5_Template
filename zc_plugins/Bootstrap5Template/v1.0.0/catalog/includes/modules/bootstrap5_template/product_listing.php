@@ -321,7 +321,7 @@ if ($num_products_count > 0) {
                     if ($product_listing_layout_style !== 'table') {
                         $lc_align = 'center';
                     }
-                    $lc_text = '<p class="itemTitle h5">
+                    $lc_text = '<p class="itemTitle h5 lh-base">
                         <a class="" href="' . $href . '">' . $listing_product_name . '</a>
                         </p>';
 

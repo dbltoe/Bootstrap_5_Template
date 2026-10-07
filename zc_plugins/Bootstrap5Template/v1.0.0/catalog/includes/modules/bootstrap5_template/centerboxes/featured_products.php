@@ -104,8 +104,8 @@ if ($num_products_count > 0) {
         }
     }
     $title =
-        '<p id="featuredCenterbox-card-header" class="centerBoxHeading card-header h3">' .
+        '<h2 id="featuredCenterbox-card-header" class="centerBoxHeading card-header h3">' .
             TABLE_HEADING_FEATURED_PRODUCTS . $category_title .
-        '</p>';
+        '</h2>';
     $zc_show_featured = true;
 }

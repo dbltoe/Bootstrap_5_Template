@@ -149,7 +149,7 @@ switch ($action) {
     <!-- body //-->
     <div class="container-fluid">
         <h1><?= HEADING_TITLE ?> <small><b>(v<?= zen_config('BS5T_BOOTSTRAP_COLORS_VERSION') ?>)</b></small></h1>
-        <p class="text-center h4"><?= sprintf(HEADING_SUBTITLE, '<em>' . $template_info[$selected_template]['name'] . '</em>') ?></p>
+        <p class="text-center h4" style="line-height: 1.5"><?= sprintf(HEADING_SUBTITLE, '<em>' . $template_info[$selected_template]['name'] . '</em>') ?></p>
 
         <div id="csv-row" class="row pt-4 bg-info">
             <div class="col-md-4">

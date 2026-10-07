@@ -110,6 +110,6 @@ if ($num_products_count > 0) {
             $category_title = ' - ' . $category_title;
         }
     }
-    $title = '<p id="specialCenterbox-card-header" class="centerBoxHeading card-header h3">' . $heading_month_name . $category_title . '</p>';
+    $title = '<h2 id="specialCenterbox-card-header" class="centerBoxHeading card-header h3">' . $heading_month_name . $category_title . '</h2>';
     $zc_show_special_products = true;
 }

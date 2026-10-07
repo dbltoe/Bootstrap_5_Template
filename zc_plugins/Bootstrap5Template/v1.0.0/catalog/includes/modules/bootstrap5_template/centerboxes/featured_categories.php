@@ -74,8 +74,8 @@ if ($num_categories_count > 0) {
         }
     }
     $title =
-        '<p id="featuredCategoryCenterbox-card-header" class="centerBoxHeading card-header h3">' .
+        '<h2 id="featuredCategoryCenterbox-card-header" class="centerBoxHeading card-header h3">' .
             TABLE_HEADING_FEATURED_CATEGORIES . $category_title .
-        '</p>';
+        '</h2>';
     $zc_show_featured = true;
 }
