@@ -9,6 +9,7 @@
 .btn {
     --bs-btn-padding-y: .5625rem;
     min-height: 44px;  /* borders can render under 1px when zoomed; never fall short */
+    min-width: 44px;   /* icon-only buttons (the cart's update and delete) were 33 wide */
 }
 .btn-sm {
     --bs-btn-padding-y: .65625rem;  /* .875rem text: 21 + 21 + 2 = 44 */
@@ -66,10 +67,71 @@
     margin-block: calc(-1 * var(--bs-card-cap-padding-y));
 }
 
-/* An inline link around an image is only as tall as a line of text; make its box the
-   image's box. */
+/* An inline link around an image is only as tall as a line of text, and a small image
+   (a language flag, a listing thumbnail) is smaller than 44 anyway: make the link at
+   least 44 x 44 with the image centered. Icon-only links get the same box. */
 a:has(> img) {
-    display: inline-block;
+    display: inline-block;  /* image + <br> + caption ("larger image"): keep the line break */
+}
+a:has(> img:only-child),
+a:has(> i:only-child),
+a:has(> svg:only-child) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    vertical-align: middle;
+}
+
+/* A card header's only link (an order number on My Account) fills the header's height
+   rather than adding to it. */
+.card-header > a:only-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    margin-block: calc(-1 * var(--bs-card-cap-padding-y));
+}
+
+/* Checkboxes and radios: the box grows to 24px (the AA minimum) and the whole row --
+   box plus label -- becomes a target at least 44 x 44 through the label, which spans the
+   row. Links inside a label stay clickable above it. */
+.form-check {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding-left: 0;
+}
+.form-check-inline {
+    display: inline-flex;
+}
+.text-center .form-check {
+    justify-content: center;  /* e.g. the cart's delete checkbox, centered under its button */
+}
+.form-check:not(.form-switch) .form-check-input {
+    float: none;
+    flex-shrink: 0;
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0;
+}
+.form-check-label {
+    cursor: pointer;
+}
+.form-check-label::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+.form-check-label a,
+.form-check-label button {
+    position: relative;
+    z-index: 1;
 }
 
 /* Stand-alone links: product names and images in center boxes and carousels. */
@@ -82,13 +144,22 @@ a:has(> img) {
 }
 
 /* Stand-alone links in sideboxes, table cells and the breadcrumb: 24 + 10 + 10 = 44. */
-.sideBoxContent a:not(.btn):not(.list-group-item),
+.sideBoxContent a:not(.btn):not(.list-group-item):not(:has(> img)):not(:has(> i:only-child)),
 .table td > a:not(.btn),
-.breadcrumb a {
+.breadcrumb a,
+.productListing-data a:not(.btn):not(:has(img)),
+#siteMapDefault .list-group-item > a,
+#pageNotFoundDefault .list-group-item > a,
+.helpLink a,
+.content > a:not(.btn),
+#opc-pwf a {
     display: inline-block;
+    min-width: 44px;  /* one-word links ("Home", "Mice") were 34-43 wide */
     padding-block: 10px;
 }
+.breadcrumb {
+    align-items: center;  /* a padded link's crumb is taller; keep the trail on one line */
+}
 .breadcrumb a {
-    min-width: 44px;  /* a one-word crumb ("Home") was 43 wide */
     text-align: center;
 }

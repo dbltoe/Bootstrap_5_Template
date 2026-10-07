@@ -69,6 +69,9 @@
     const inText = e => getComputedStyle(e).display === 'inline' && [...e.parentElement.childNodes].some(c => c.nodeType === 3 && c.textContent.trim());
     const small = [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button]')]
         .filter(e => visible(e) && !e.closest('.visually-hidden, .modal:not(.show), .carousel-item:not(.active)') && !inText(e))
+        // A checkbox or radio's target is its .form-check row: the label spans the row
+        // (stylesheet_bs5t_targets.css), so a click anywhere on it toggles the box.
+        .map(e => (e.matches('.form-check-input') && e.closest('.form-check')?.querySelector('label.form-check-label')) ? e.closest('.form-check') : e)
         .filter(e => { const r = e.getBoundingClientRect(); return r.width < 43.5 || r.height < 43.5; })
         .map(e => { const r = e.getBoundingClientRect(); return Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + e.tagName.toLowerCase() + ' "' + (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 25) + '"'; });
     return {

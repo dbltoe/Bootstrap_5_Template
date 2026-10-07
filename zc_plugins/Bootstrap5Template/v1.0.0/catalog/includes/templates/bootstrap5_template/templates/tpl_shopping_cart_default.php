@@ -101,7 +101,7 @@ if ($flagHasCartContents) {
 ?>
                     <div class="form-check mt-1">
                         <?= $checkbox_field ?>
-                        <label class="form-check-label visually-hidden" for="del-r-<?= $product['id'] ?>"><?= ARIA_DELETE_ITEM_FROM_CART ?></label>
+                        <label class="form-check-label" for="del-r-<?= $product['id'] ?>"><span class="visually-hidden"><?= ARIA_DELETE_ITEM_FROM_CART ?></span></label>
                     </div>
 <?php
         }
@@ -151,7 +151,7 @@ if ($flagHasCartContents) {
 ?>
                     <div class="form-check mt-1">
                         <?= $checkbox_field ?>
-                        <label class="form-check-label visually-hidden" for="del-<?= $product['id'] ?>"><?= ARIA_DELETE_ITEM_FROM_CART ?></label>
+                        <label class="form-check-label" for="del-<?= $product['id'] ?>"><span class="visually-hidden"><?= ARIA_DELETE_ITEM_FROM_CART ?></span></label>
                     </div>
 <?php
         }

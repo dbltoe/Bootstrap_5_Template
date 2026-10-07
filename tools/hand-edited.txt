@@ -75,3 +75,4 @@ catalog/includes/templates/bootstrap5_template/centerboxes/tpl_modules_manufactu
 catalog/includes/templates/bootstrap5_template/css/stylesheet.css
 catalog/includes/templates/bootstrap5_template/css/stylesheet_bs5t_colors.css
 catalog/includes/templates/bootstrap5_template/templates/tpl_products_next_previous.php
+catalog/includes/templates/bootstrap5_template/templates/tpl_shopping_cart_default.php
