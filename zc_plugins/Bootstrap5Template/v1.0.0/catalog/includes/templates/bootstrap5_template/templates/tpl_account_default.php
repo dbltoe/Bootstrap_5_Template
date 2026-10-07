@@ -21,9 +21,10 @@ if ($messageStack->size('account') > 0) {
     echo $messageStack->output('account');
 }
 ?>
-    <div class="card-deck mb-3">
+    <div class="row g-3 mb-3">
 <!--bof my account card links-->
-        <div id="myAccount-card" class="card">
+        <div class="col-12 col-sm">
+        <div id="myAccount-card" class="card h-100">
             <h4 id="myAccount-card-header" class="card-header"><?= MY_ACCOUNT_TITLE ?></h4>
             <div id="myAccount-card-body" class="card-body p-3">
                 <ul id="myAccount-list-group" class="list-group list-group-flush">
@@ -39,12 +40,14 @@ if ($messageStack->size('account') > 0) {
                 </ul>
             </div>
         </div>
+        </div>
 <!--eof my account card links-->
 <?php
 if ((int)zen_config('ACCOUNT_NEWSLETTER_STATUS') > 0 || zen_config('CUSTOMERS_PRODUCTS_NOTIFICATION_STATUS') !== '0') {
 ?>
 <!--bof email notifications card links-->
-        <div id="emailNotifications-card" class="card">
+        <div class="col-12 col-sm">
+        <div id="emailNotifications-card" class="card h-100">
             <h4 id="emailNotifications-card-header" class="card-header"><?= EMAIL_NOTIFICATIONS_TITLE ?></h4>
             <div id="emailNotifications-card-body" class="card-body p-3">
                 <ul id="emailNotifications-list-group" class="list-group list-group-flush">
@@ -68,6 +71,7 @@ if ((int)zen_config('ACCOUNT_NEWSLETTER_STATUS') > 0 || zen_config('CUSTOMERS_PR
                 </ul>
             </div>
         </div>
+        </div>
 <!--bof email notifications card links-->
 <?php 
 } // endif don't show unsubscribe or notification
@@ -88,12 +92,13 @@ if (count($ordersArray) !== 0) {
             <div id="previousOrders-helpLink" class="helpLink text-end p-3">
                 <a href="<?= zen_href_link(FILENAME_ACCOUNT_HISTORY, '', 'SSL') ?>"><?= OVERVIEW_SHOW_ALL_ORDERS ?></a>
             </div>
-            <div class="card-deck">
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
 <?php
     foreach ($ordersArray as $orders) {
         $order_link = zen_href_link(FILENAME_ACCOUNT_HISTORY_INFO, 'order_id=' . $orders['orders_id'], 'SSL');
 ?>
-                <div class="card">
+                <div class="col">
+                <div class="card h-100">
                     <div class="card-header text-center">
                         <a class="orderIdCell" href="<?= $order_link ?>"><?= TEXT_NUMBER_SYMBOL . $orders['orders_id'] ?></a>
                     </div>
@@ -108,6 +113,7 @@ if (count($ordersArray) !== 0) {
                     <div class="card-footer text-center">
                         <?= bs5t_button_link($order_link, BUTTON_VIEW_SMALL_ALT, 'button_view') ?>
                     </div>
+                </div>
                 </div>
 <?php
     }

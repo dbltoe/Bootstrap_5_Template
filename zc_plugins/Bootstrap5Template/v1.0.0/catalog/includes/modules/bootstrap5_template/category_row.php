@@ -95,12 +95,12 @@ foreach ($categories as $next_category) {
                 }
             }
         }
-        $list_box_contents[$rows]['params'] = 'class="row ' . $grid_cards_classes . ' text-center"';
+        $list_box_contents[$rows]['params'] = 'class="row g-3 mb-3 ' . $grid_cards_classes . ' text-center"';
     }
 
     $wrap_class = ($category_row_layout_style === 'columns') ? '' : 'col';
     $list_box_contents[$rows][] = [
-        'params' => 'class="categoryListBoxContents card mb-3 p-3 text-center"',
+        'params' => 'class="categoryListBoxContents card h-100 p-3 text-center"',
         'text' =>
             '<a href="' . zen_href_link(FILENAME_DEFAULT, $cPath_new) . '">' .
                 zen_image(DIR_WS_IMAGES . $next_category['categories_image'], $next_category['categories_name'], $tplSetting->SUBCATEGORY_IMAGE_WIDTH, $tplSetting->SUBCATEGORY_IMAGE_HEIGHT, 'loading="lazy"') .

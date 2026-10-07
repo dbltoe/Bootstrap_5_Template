@@ -165,26 +165,30 @@ if (isset($order)) {
     $display_card_group = (($display_shipping === true && !empty($order->info['shipping_method'])) || $display_payment === true);
     if ($display_card_group === true) {
 ?>
-            <div class="card-deck row">
+            <div class="row g-3">
 <?php
         if ($display_shipping === true && !empty($order->info['shipping_method'])) {
 ?>
-                <div id="myAccountShipInfo" class="card col-md-6 p-0">
+                <div class="col-12 col-sm">
+                <div id="myAccountShipInfo" class="card h-100">
                     <h5 class="card-header"><?= HEADING_SHIPPING_METHOD ?></h5>
                     <div class="card-body">
                         <div><?= $order->info['shipping_method'] ?></div>
                     </div>
+                </div>
                 </div>
 <?php 
         }
 
         if ($display_payment === true) { 
 ?>
-                <div id="myAccountPaymentInfo" class="card col-md-6 p-0">
+                <div class="col-12 col-sm">
+                <div id="myAccountPaymentInfo" class="card h-100">
                     <h5 class="card-header"><?= HEADING_PAYMENT_METHOD ?></h5>
                     <div class="card-body">
                         <div><?= $order->info['payment_method'] ?></div>
                     </div>
+                </div>
                 </div>
  <?php 
         } 

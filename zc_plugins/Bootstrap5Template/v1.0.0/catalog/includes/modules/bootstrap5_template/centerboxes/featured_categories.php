@@ -54,7 +54,7 @@ if ($num_categories_count > 0) {
                 '</a><br>';
         }
         $list_box_contents[$row][$col] = [
-            'params' => ' class="centerBoxContentsFeaturedCategory centerBoxContents card mb-3 p-3 text-center"',
+            'params' => ' class="centerBoxContentsFeaturedCategory centerBoxContents card h-100 p-3 text-center"',
             'text' => $featured_cat_image . '<a href="' . $featured_cat_link . '">' . $data['categories_name'] . '</a><br>',
         ];
 

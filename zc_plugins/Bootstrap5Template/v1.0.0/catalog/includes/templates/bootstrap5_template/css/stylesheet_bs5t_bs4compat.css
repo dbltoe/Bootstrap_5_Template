@@ -192,3 +192,41 @@
 }
 .thead-light th { color: var(--bs-emphasis-color); background-color: var(--bs-tertiary-bg); }
 .thead-dark th { color: #fff; background-color: var(--bs-dark); }
+
+/* .card-deck / .card-columns: Bootstrap 4.6 behavior, for plugins that still emit them
+   (the template itself uses the grid). Column count as Bootstrap 4 shipped it. */
+/* .card-deck: equal-width, equal-height cards in one row from 576px up. */
+.card-deck .card {
+    margin-bottom: 15px;
+}
+@media (min-width: 576px) {
+    .card-deck {
+        display: flex;
+        flex-flow: row wrap;
+        margin-right: -15px;
+        margin-left: -15px;
+    }
+    .card-deck .card {
+        flex: 1 0 0%;
+        margin-right: 15px;
+        margin-bottom: 0;
+        margin-left: 15px;
+    }
+}
+
+/* .card-columns: masonry-style CSS columns. */
+.card-columns .card {
+    margin-bottom: 0.75rem;
+}
+@media (min-width: 576px) {
+    .card-columns {
+        column-count: 3;
+        column-gap: 1.25rem;
+        orphans: 1;
+        widows: 1;
+    }
+    .card-columns .card {
+        display: inline-block;
+        width: 100%;
+    }
+}

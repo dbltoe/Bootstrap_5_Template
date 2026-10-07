@@ -30,12 +30,14 @@ if ($confirmation_required === true) {
     }
 ?>
 
-    <div class="card-columns">
+    <div class="row">
+        <div class="col-lg-6">
         <div id="billingAddress-card" class="card mb-3">
             <h4 id="billingAddress-card-header" class="card-header"><?= HEADING_BILLING_ADDRESS ?></h4>
             <div id="billingAddress-card-body" class="card-body p-3">
-                <div class="card-deck">
-                    <div id="billToAddress-card" class="card">
+                <div class="row g-3">
+                    <div class="col-12 col-sm">
+                    <div id="billToAddress-card" class="card h-100">
                         <div id="billToAddress-card-body" class="card-body">
                             <address><?= zen_address_format($order->billing['format_id'], $order->billing, 1, ' ', '<br>') ?></address>
 <?php 
@@ -49,8 +51,10 @@ if ($confirmation_required === true) {
 ?>
                         </div>
                     </div>
+                    </div>
 
-                    <div id="paymentMethod-card" class="card">
+                    <div class="col-12 col-sm">
+                    <div id="paymentMethod-card" class="card h-100">
                         <h4 id="paymentMethod-card-header" class="card-header"><?= HEADING_PAYMENT_METHOD ?></h4>
                         <div id="paymentMethod-card-body" class="card-body">
                             <h4 id="paymentMethod-paymentTitle"><?= $payment_title ?></h4>
@@ -77,6 +81,7 @@ if ($confirmation_required === true) {
 ?>
                         </div>
                     </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -86,8 +91,9 @@ if ($confirmation_required === true) {
         <div id="deliveryAddress-card" class="card mb-3">
             <h4 id="deliveryAddress-card-header" class="card-header"><?= HEADING_DELIVERY_ADDRESS ?></h4>
             <div id="deliveryAddress-card-body" class="card-body p-3">
-                <div class="card-deck">
-                    <div id="shipToAddress-card" class="card">
+                <div class="row g-3">
+                    <div class="col-12 col-sm">
+                    <div id="shipToAddress-card" class="card h-100">
                         <div id="shipToAddress-card-body" class="card-body">
                             <address><?= zen_address_format($order->delivery['format_id'], $order->delivery, 1, ' ', '<br>') ?></address>
                             <div id="shipToAddress-btn-toolbar" class="btn-toolbar justify-content-end mt-3" role="toolbar">
@@ -96,14 +102,17 @@ if ($confirmation_required === true) {
 
                         </div>
                     </div>
+                    </div>
 <?php
         if (!empty($order->info['shipping_method'])) {
 ?>
-                    <div id="shippingMethod-card" class="card">
+                    <div class="col-12 col-sm">
+                    <div id="shippingMethod-card" class="card h-100">
                         <h4 id="shippingMethod-card-header" class="card-header"><?= HEADING_SHIPPING_METHOD ?></h4>
                         <div id="shippingMethod-card-body" class="card-body">
                             <h4><?= $order->info['shipping_method'] ?></h4>
                         </div>
+                    </div>
                     </div>
 <?php
         }
@@ -126,6 +135,8 @@ if ($confirmation_required === true) {
             </div>
         </div>
 
+        </div>
+        <div class="col-lg-6">
         <div id="cartContents-card" class="card mb-3">
             <h4 id="cartContents-card-header" class="card-header"><?= HEADING_PRODUCTS ?></h4>
             <div id="cartContents-card-body" class="card-body p-3">
@@ -227,6 +238,7 @@ if ($confirmation_required === true) {
                 </div>
             </div>
         </div>
+    </div>
     </div>
 <?php
 }  //-Display confirmation information, if required

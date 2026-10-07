@@ -33,15 +33,47 @@ echo $title;
 ?>
     <div class="card-body text-center"<?= $card_body_id ?>>
 <?php
-if (is_array($list_box_contents)) {
-    foreach ($list_box_contents as $row => $cols) {
-        $r_params = $list_box_contents[$row]['params'] ?? 'class="card-deck text-center"';
+// -----
+// When no row carries its own 'params' (the centerboxes: New, Featured, Specials, Also
+// Purchased, Featured Categories), all of the module's cells flow through ONE Bootstrap 5
+// grid row: one per line on phones, two from 576px, and the module's own columns-per-row
+// (the longest row it built, at most 6) from 992px. Flowing them together means only the
+// last card can be left alone on a line; one grid row per module row would orphan a card
+// on every row at tablet widths. This replaces Bootstrap 4's .card-deck, which squeezed
+// each row into one line from 576px. Modules that style their own rows (product_listing,
+// category_row in fluid mode) keep the row-by-row rendering below.
+//
+// Rendered from a copy, so observers of the END notifier still see the module's own rows.
+$display_rows = is_array($list_box_contents) ? $list_box_contents : [];
+$default_grid = $display_rows !== [];
+$grid_columns = 1;
+if ($default_grid) {
+    foreach ($display_rows as $cols) {
+        if (isset($cols['params'])) {
+            $default_grid = false;
+            break;
+        }
+        $grid_columns = max($grid_columns, count($cols));
+    }
+    $grid_columns = min(6, $grid_columns);
+}
+if ($default_grid) {
+    $display_rows = [array_merge(...array_values($display_rows))];
+    $display_rows[0]['params'] = 'class="row row-cols-1' . ($grid_columns > 1 ? ' row-cols-sm-2' : '') . ' row-cols-lg-' . $grid_columns . ' g-3 mb-3 text-center"';
+}
+
+if ($display_rows !== []) {
+    foreach ($display_rows as $row => $cols) {
+        $r_params = $display_rows[$row]['params'] ?? 'class="row g-3 mb-3 text-center"';
 ?>
         <div <?= $r_params ?>>
 <?php
-        foreach ($cols as $col) {
-            if ($cols === 'params') {
-                continue; // a $cols index named 'params' is only display-instructions ($r_params above) for the row, no data, so skip this iteration
+        foreach ($cols as $col_key => $col) {
+            if ($col_key === 'params') {
+                continue; // the row's own display-instructions ($r_params above), not a cell
+            }
+            if ($default_grid && empty($col['wrap_with_classes'])) {
+                $col['wrap_with_classes'] = 'col';
             }
 
             if (!empty($col['wrap_with_classes'])) {

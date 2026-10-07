@@ -17,8 +17,7 @@ if ($is_carousel === true) {
     $carousel_fade = in_array('reviews', $sidebox_carousels_to_fade) ? 'carousel-fade' : '';
     $content .=
         '<div class="carousel slide ' . $carousel_fade . '" data-bs-ride="carousel">
-            <div class="carousel-inner">' .
-                '<div class="card-deck h-100">';
+            <div class="carousel-inner">';
 }
 
 $active_class = 'active';
@@ -49,7 +48,6 @@ while (!$random_review_sidebox_product->EOF) {
 if ($is_carousel === true) {
     $content .=
         '       </div>
-            </div>
         </div>';
 }
 

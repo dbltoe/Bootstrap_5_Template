@@ -56,6 +56,7 @@ $pages = [ordered]@{
     ezpage        = @{ Url = '/index.php?main_page=page&id=1';                            Must = 'id="pageBody"' }
     not_found     = @{ Url = '/index.php?main_page=no_such_page_xyz';                     Must = 'id="pagenotfoundBody"'; Code = 404 }
     brands        = @{ Url = '/index.php?main_page=brands';                               Must = '<body' }
+    order_status  = @{ Url = '/index.php?main_page=order_status';                         Must = 'id="orderstatusBody"' }
 }
 
 function Get-LogState {

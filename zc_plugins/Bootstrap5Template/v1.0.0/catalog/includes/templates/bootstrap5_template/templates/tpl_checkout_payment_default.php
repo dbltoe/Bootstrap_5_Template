@@ -38,7 +38,8 @@ if ($messageStack->size('checkout_payment') > 0) {
 if (!$payment_modules->in_special_checkout()) {
 // ** END PAYPAL EXPRESS CHECKOUT **
 ?>
-        <div class="card-columns">
+        <div class="row">
+            <div class="col-lg-6">
 
             <div id="billingAddress-card" class="card mb-3">
                 <h4 class="card-header"><?= TITLE_BILLING_ADDRESS ?></h4>
@@ -92,6 +93,8 @@ if (!$payment_modules->in_special_checkout()) {
 ?>
                 </div>
             </div>
+            </div>
+            <div class="col-lg-6">
 
 <?php
     $selection =  $order_total_modules->credit_selection();
@@ -279,6 +282,7 @@ if (!$payment_modules->in_special_checkout()) {
 <?php
     }
 ?>
+        </div>
         </div>
 <?php
     // -----

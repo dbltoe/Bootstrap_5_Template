@@ -442,7 +442,7 @@ if ($num_products_count > 0) {
             $lc_text = implode('<br>', $product_contents);
 
             $list_box_contents[$rows][] = [
-                'params' => 'class="card mb-3 p-3 centerBoxContentsListing text-center h-100"',
+                'params' => 'class="card p-3 centerBoxContentsListing text-center h-100"',
                 'text' => $lc_text,
                 'wrap_with_classes' => 'col mb-4',
                 'card_type' => $product_listing_layout_style,

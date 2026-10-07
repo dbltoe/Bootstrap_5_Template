@@ -17,7 +17,8 @@ if ($messageStack->size('create_account') > 0) {
 }
 ?>
 <div class="required-info text-end"><?= FORM_REQUIRED_INFORMATION ?></div>
-<div class="card-columns">
+<div class="row">
+    <div class="col-lg-6">
 <?php
 if (zen_config('DISPLAY_PRIVACY_CONDITIONS') === 'true') {
 ?>
@@ -124,6 +125,8 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
         </div>
     </div>
 
+    </div>
+    <div class="col-lg-6">
     <div id="contactDetails-card" class="card mb-3">
         <h4 id="contactDetails-card-header" class="card-header"><?= TABLE_HEADING_PHONE_FAX_DETAILS ?></h4>
         <div id="contactDetails-card-body" class="card-body p-3">
@@ -212,4 +215,5 @@ if (zen_config('CUSTOMERS_REFERRAL_STATUS') === '2') {
 <?php
 }
 ?>
+</div>
 </div>

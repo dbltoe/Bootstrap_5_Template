@@ -60,7 +60,7 @@ if (isset($_GET['products_id']) && $columns_also_purchased_products > 0 && $min_
             /** eof products image */
       
             $list_box_contents[$row][$col] = [
-                'params' => 'class="centerBoxContents card mb-3 p-3 text-center"',
+                'params' => 'class="centerBoxContents card h-100 p-3 text-center"',
                 'text' => $also_purchased_products_image . $also_purchased_products_name . $also_purchased_products_price
             ];
 

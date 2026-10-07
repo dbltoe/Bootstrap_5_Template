@@ -47,10 +47,11 @@ if (($additional_payment_messages ?? '') !== '') {
 <!-- eof payment-method-alerts -->
 
 <!--eof card deck-->
-    <div id="logOffMyAccount-card-deck" class="card-deck mb-3">
+    <div id="logOffMyAccount-card-deck" class="row g-3 mb-3">
     
 <!--bof log off card-->
-        <div id="logOff-card" class="card">
+        <div class="col-12 col-sm">
+        <div id="logOff-card" class="card h-100">
             <div id="logOff-card-body" class="card-body"> 
 <?php
 if (isset($_SESSION['customer_guest_id'])) {
@@ -65,10 +66,12 @@ if (isset($_SESSION['customer_guest_id'])) {
                 </div>
             </div>
         </div>
+        </div>
 <!--eof log off card-->
 
 <!--bof my account card--> 
-        <div id="myAccount-card" class="card">
+        <div class="col-12 col-sm">
+        <div id="myAccount-card" class="card h-100">
             <div id="myAccount-card-body" class="card-body">
                 <?= TEXT_CONTACT_STORE_OWNER ?>
 
@@ -76,6 +79,7 @@ if (isset($_SESSION['customer_guest_id'])) {
                     <?= bs5t_button_link(zen_href_link(FILENAME_CONTACT_US, '', 'SSL'), BUTTON_CONTACT_US_TEXT, 'button_contact_us') ?>
                 </div>
             </div>
+        </div>
         </div>
 <!--eof my account card-->
 

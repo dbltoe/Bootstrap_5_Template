@@ -48,8 +48,9 @@ Verified on the sandbox with sideboxes enabled via the layout controller: sweep 
 admin settings + Bootstrap 5 Colors tool (only our 128 rows), AJAX search endpoint + browser behavior.
 
 Open:
-1. Dark mode (`data-bs-theme`) — not started; would need a second color set. Ask John.
-2. Rebuild `.card-deck`/`.card-columns` pages on the grid (now in `css/stylesheet_bs5t_layout.css`).
+1. Dark mode — SKIPPED for now (John 2026-10-07).
+2. DONE 2026-10-07: card layouts on the Bootstrap 5 grid (`tools/deck2grid.php`). card-deck/columns CSS
+   now lives only in the BS4-compat stylesheet, for other plugins' markup.
 3. Branding pass: remaining "ZCA"/"Bootstrap 4" prose, template_info.php, screenshot.
 4. Admin colors tool: rework onto CSS variables / live preview (Pro candidate).
 5. Browser audit of logged-in/checkout pages; OPC + PayPal RESTful interop on BS5.

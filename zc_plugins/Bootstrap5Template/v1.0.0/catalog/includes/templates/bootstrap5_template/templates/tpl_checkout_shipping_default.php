@@ -27,7 +27,8 @@ if ($messageStack->size('checkout_shipping') > 0) {
     echo $messageStack->output('checkout_shipping');
 }
 ?>
-    <div class="card-columns">
+    <div class="row">
+        <div class="col-lg-6">
         <div id="shippingInformation-card" class="card mb-3">
             <h2 class="card-header"><?php echo TITLE_SHIPPING_ADDRESS; ?></h2>
             <div class="card-body p-3">
@@ -50,6 +51,8 @@ if ($displayAddressEdit) {
                 </div>
             </div>
         </div>
+        </div>
+        <div class="col-lg-6">
 <?php
 if (zen_count_shipping_modules() > 0) {
 ?>
@@ -157,6 +160,7 @@ $comments = (isset($comments)) ? $comments : '';
                 <?php echo zen_draw_textarea_field('comments', '45', '3', $comments, 'aria-label="' . HEADING_ORDER_COMMENTS . '"'); ?>
             </div>
         </div>
+    </div>
     </div>
 <?php
 // -----
