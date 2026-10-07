@@ -54,6 +54,10 @@ a {
 a:hover {
     color: var(--bs5t_button_link_color_hover);
 }
+/* Bootstrap gives the review byline a fixed #6c757d (4.69:1); use the AAA secondary text. */
+.blockquote-footer {
+    color: var(--bs-secondary-color);
+}
 .form-control::placeholder,
 .required-info,
 span.alert {

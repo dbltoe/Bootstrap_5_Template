@@ -268,7 +268,7 @@ $pairs = [
     ['BS5T_CAROUSEL_PREV_NEXT_COLOR_HOVER', 'BS5T_BODY_BACKGROUND_COLOR', $U],
 
     // Bootstrap's own variables, mapped from the palette in stylesheet_bs5t_colors.css.
-    ['token:ink-soft', 'token:white', $T],        // --bs-secondary-color (.text-muted, .form-text)
+    ['token:ink-soft', 'token:white', $T],        // --bs-secondary-color (.text-muted, .form-text, .blockquote-footer)
     ['token:ink-soft', 'token:surface-2', $T],
     ['token:accent', 'token:white', $T],          // --bs-code-color, .text-danger
     ['token:success', 'token:white', $T],         // .text-success

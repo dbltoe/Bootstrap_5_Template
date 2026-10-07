@@ -34,7 +34,8 @@
         if (!visible(el) || el.innerText.trim() || el.closest('.modal:not(.show), .dropdown-menu:not(.show), .carousel-item:not(.active)')) continue;
         const glyph = el.querySelector('i, svg');
         if (!glyph || !visible(glyph)) continue;
-        const fg = parse(getComputedStyle(glyph).color); const bg = bgOf(el); if (!fg || !bg) continue;
+        // Measured behind the glyph, not the control: a link can wrap a painted span.btn.
+        const fg = parse(getComputedStyle(glyph).color); const bg = bgOf(glyph); if (!fg || !bg) continue;
         const L1 = lum(fg), L2 = lum(bg); const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
         if (ratio < 4.5) {
             const key = 'icon ' + getComputedStyle(glyph).color + ' on rgb(' + bg.slice(0, 3).join(', ') + ')';

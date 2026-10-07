@@ -72,3 +72,6 @@ catalog/includes/modules/bootstrap5_template/centerboxes/specials_index.php
 catalog/includes/modules/bootstrap5_template/product_listing.php
 admin/bs5t_colors.php
 catalog/includes/templates/bootstrap5_template/centerboxes/tpl_modules_manufacturer_info.php
+catalog/includes/templates/bootstrap5_template/css/stylesheet.css
+catalog/includes/templates/bootstrap5_template/css/stylesheet_bs5t_colors.css
+catalog/includes/templates/bootstrap5_template/templates/tpl_products_next_previous.php

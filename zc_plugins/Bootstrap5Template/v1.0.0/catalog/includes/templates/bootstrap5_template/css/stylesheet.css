@@ -149,6 +149,12 @@ a {
 .pl-dp {
     min-width: 7rem;
 }
+/* Core writes the prices as adjacent <span>s with no space between them, so a
+   was/now/save line could not wrap and pushed the listing table past a phone's
+   width. A zero-width space after each gives a break point that is invisible. */
+.pl-dp > span::after {
+    content: "\200B";
+}
 .qmax > br {
     display: none;
 }
