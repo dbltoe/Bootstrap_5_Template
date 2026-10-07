@@ -41,12 +41,17 @@ class ScriptedInstaller extends ScriptedInstallBase
     // -----
     // Refuse to uninstall while any language's storefront uses this template, or a child
     // template built on it: removing it would leave template_select pointing at files that
-    // no longer exist.
+    // no longer exist. Only real selections count: Zen Cart 3.0.0 also keeps a permanent
+    // 'base' row (template_language -1) for every template it has seen, active or not.
     //
     protected function validateUninstall(): bool
     {
         $resolver = new \Zencart\ResourceLoaders\TemplateResolver();
-        $in_use = $this->executeInstallerSelectQuery("SELECT DISTINCT template_dir FROM " . TABLE_TEMPLATE_SELECT) ?: [];
+        $in_use = $this->executeInstallerSelectQuery(
+            "SELECT DISTINCT template_dir
+               FROM " . TABLE_TEMPLATE_SELECT . "
+              WHERE template_language != -1"
+        ) ?: [];
         foreach ($in_use as $row) {
             if (in_array('bootstrap5_template', $resolver->getTemplateInheritanceChain($row['template_dir']), true)) {
                 $message = 'The Bootstrap 5 Template is still the storefront template (' . $row['template_dir'] . '). '

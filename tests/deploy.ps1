@@ -33,8 +33,10 @@ function Invoke-Sql([string] $q) {
 if ($Install) {
     $installed = Invoke-Sql "SELECT status FROM plugin_control WHERE unique_key='$Plugin'"
     if ($installed -eq '1') {
-        # Switch away first: the installer refuses to uninstall the active template.
-        Invoke-Sql "UPDATE template_select SET template_dir='responsive_classic' WHERE template_dir='$TemplateKey'" | Out-Null
+        # Switch away first: the installer refuses to uninstall the active template. Only the
+        # selection rows, as Template Selection does: the 'base' row (template_language -1)
+        # is permanent in 3.0.0, and the uninstall check must cope with it being there.
+        Invoke-Sql "UPDATE template_select SET template_dir='responsive_classic' WHERE template_dir='$TemplateKey' AND template_language != -1" | Out-Null
         & F:\zclab\bin\install-plugin.ps1 -Key $Plugin -Uninstall -ConfigFile F:\zcbs5\sandbox.psd1
     }
     $logDir = 'F:\zcbs5\site\logs'
