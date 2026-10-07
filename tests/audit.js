@@ -52,10 +52,32 @@
     for (const a of ['toggle', 'target', 'dismiss', 'ride', 'slide', 'slide-to', 'parent']) {
         const n = document.querySelectorAll('[data-' + a + ']').length; if (n) bs4found['data-' + a] = n;
     }
+    // Structure, as Siteimprove reports it: the first heading is the <h1>, no heading level
+    // is skipped, and all visible text sits inside a landmark.
+    const heads = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(visible).map(h => +h.tagName[1]);
+    const skips = heads.filter((lvl, i) => i > 0 && lvl - heads[i - 1] > 1).length;
+    const landmarks = 'header, nav, main, footer, aside, [role=banner], [role=navigation], [role=main], [role=contentinfo], [role=complementary], [role=search], [role=region], [role=dialog]';
+    let outside = 0;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walker.nextNode());) {
+        const p = n.parentElement;
+        if (n.textContent.trim() && p && !p.closest('script, style, noscript, template') && visible(p) && !p.closest(landmarks)) outside++;
+    }
+    // Target size, WCAG 2.5.5 (AAA): stand-alone controls at least 44 x 44. Links inside
+    // running text are exempt; 43.5 allows for sub-pixel borders when zoomed.
+    const inText = e => getComputedStyle(e).display === 'inline' && [...e.parentElement.childNodes].some(c => c.nodeType === 3 && c.textContent.trim());
+    const small = [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button]')]
+        .filter(e => visible(e) && !e.closest('.visually-hidden, .modal:not(.show), .carousel-item:not(.active)') && !inText(e))
+        .filter(e => { const r = e.getBoundingClientRect(); return r.width < 43.5 || r.height < 43.5; })
+        .map(e => { const r = e.getBoundingClientRect(); return Math.round(r.width) + 'x' + Math.round(r.height) + ' ' + e.tagName.toLowerCase() + ' "' + (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 25) + '"'; });
     return {
         w: innerWidth,
         overflowX: document.documentElement.scrollWidth > innerWidth ? document.documentElement.scrollWidth : 0,
         contrast: [...fails.entries()].sort((a, b) => a[1].ratio - b[1].ratio).slice(0, 12).map(([k, v]) => ({ pair: k, ...v })),
         bs4: bs4found,
+        firstHeading: heads.length ? 'h' + heads[0] : null,
+        headingSkips: skips,
+        textOutsideLandmarks: outside,
+        smallTargets: small.slice(0, 15),
     };
 })()

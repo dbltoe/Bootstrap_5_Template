@@ -1,0 +1,90 @@
+/*
+ * Bootstrap 5 Template -- target size. WCAG 2.5.5 (AAA, "enhanced") asks for every
+ * stand-alone control to be at least 44 x 44 CSS px; links inside running text are
+ * exempt and are left alone. Only sizes are set here: no colors, and nothing changes
+ * or moves on hover.
+ */
+
+/* Buttons. 1rem text at line-height 1.5 is 24px: 9px padding a side + 1px borders = 44. */
+.btn {
+    --bs-btn-padding-y: .5625rem;
+    min-height: 44px;  /* borders can render under 1px when zoomed; never fall short */
+}
+.btn-sm {
+    --bs-btn-padding-y: .65625rem;  /* .875rem text: 21 + 21 + 2 = 44 */
+}
+.btn-close {
+    padding: calc((44px - 1em) / 2);
+}
+.navbar-toggler {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* Form fields. */
+.form-control,
+.form-select {
+    min-height: 44px;
+}
+
+/* Navigation links and menu items are text only, so flex keeps the label centered
+   in the taller box. */
+.nav-link,
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+}
+.nav-link {
+    min-width: 44px;  /* the collapsed navbar drops side padding: the search icon was 40 wide */
+}
+#search-icon {
+    justify-content: center;
+}
+.page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* List-group rows can hold mixed inline content, so they grow by padding instead:
+   24 + 10 + 10 + 1px border = 45. */
+.list-group {
+    --bs-list-group-item-padding-y: .625rem;
+}
+
+/* A box heading's "[more]" link fills the header's height rather than adding to it. */
+.leftBoxHeading a,
+.rightBoxHeading a,
+.singleBoxHeading a,
+.centerBoxHeading a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: calc(-1 * var(--bs-card-cap-padding-y));
+}
+
+/* An inline link around an image is only as tall as a line of text; make its box the
+   image's box. */
+a:has(> img) {
+    display: inline-block;
+}
+
+/* Stand-alone links: product names and images in center boxes and carousels. */
+.centerBoxContents a:not(.btn),
+.carousel-grid a:not(.btn) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+}
+
+/* Stand-alone links in sideboxes, table cells and the breadcrumb: 24 + 10 + 10 = 44. */
+.sideBoxContent a:not(.btn):not(.list-group-item),
+.table td > a:not(.btn),
+.breadcrumb a {
+    display: inline-block;
+    padding-block: 10px;
+}

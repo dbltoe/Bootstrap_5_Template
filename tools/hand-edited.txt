@@ -7,3 +7,10 @@ catalog/includes/templates/bootstrap5_template/sideboxes/tpl_manufacturers_selec
 catalog/includes/templates/bootstrap5_template/sideboxes/tpl_record_company_select.php
 catalog/includes/templates/bootstrap5_template/sideboxes/tpl_music_genres_select.php
 catalog/includes/templates/bootstrap5_template/sideboxes/tpl_currencies.php
+catalog/includes/templates/bootstrap5_template/common/tpl_main_page.php
+catalog/includes/templates/bootstrap5_template/common/tpl_box_default_left.php
+catalog/includes/templates/bootstrap5_template/common/tpl_box_default_right.php
+catalog/includes/templates/bootstrap5_template/common/tpl_box_default_single.php
+catalog/includes/templates/bootstrap5_template/centerboxes/tpl_modules_upcoming_products.php
+catalog/includes/languages/english/extra_definitions/bootstrap5_template/lang.bs5t_common.php
+catalog/includes/templates/bootstrap5_template/css/stylesheet_bs5t_targets.css

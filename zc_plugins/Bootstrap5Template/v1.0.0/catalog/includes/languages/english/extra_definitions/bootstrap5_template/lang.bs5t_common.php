@@ -113,6 +113,14 @@ $define = [
     'TEXT_HEADER_ARIA_LABEL_LOGO' => 'Site Logo',
 
 // -----
+// Landmark labels, used in tpl_main_page.php. The two side columns are both
+// <aside> (complementary) landmarks, so each needs its own name.
+//
+    'BS5T_ARIA_LABEL_BREADCRUMB' => 'Breadcrumb',
+    'BS5T_ARIA_LABEL_COLUMN_LEFT' => 'Left Column',
+    'BS5T_ARIA_LABEL_COLUMN_RIGHT' => 'Right Column',
+
+// -----
 // <h1> text for index pages where the 'normal' heading-text isn't used by a
 // store ... for accessibility.
 //

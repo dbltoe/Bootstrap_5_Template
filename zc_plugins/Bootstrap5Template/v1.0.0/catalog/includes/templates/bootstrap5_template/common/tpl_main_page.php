@@ -103,7 +103,7 @@ if ($tplSetting->BS5T_AJAX_SEARCH_ENABLE === 'true') {
     require $template->get_template_dir('tpl_ajax_search.php', DIR_WS_TEMPLATE, $current_page_base, 'modalboxes') . '/tpl_ajax_search.php';
 }
 ?>
-<div class="<?= $tplSetting->BS5T_HEADER_CONTAINER ?>" id="header-wrapper">
+<header class="<?= $tplSetting->BS5T_HEADER_CONTAINER ?>" id="header-wrapper">
 <?php
 // -----
 // Define the spacer-div that pushes either the "Header Position 1" banner or
@@ -151,36 +151,24 @@ require $template->get_template_dir('tpl_header.php', DIR_WS_TEMPLATE, $current_
 
         </div>
     </div>
-</div>
+</header>
 
 <div id="mainWrapper" class="<?= $tplSetting->BS5T_MAIN_CONTAINER ?>">
     <div class="row">
 <?php
-if ($tplSetting->COLUMN_LEFT_STATUS === '0' || (zen_config('CUSTOMERS_APPROVAL') === '1' && !zen_is_logged_in()) || (zen_config('CUSTOMERS_APPROVAL_AUTHORIZATION') === '1' && $tplSetting->CUSTOMERS_AUTHORIZATION_COLUMN_LEFT_OFF === 'true' && ($_SESSION['customers_authorization'] != 0 || !zen_is_logged_in()))) {
-    // global disable of column_left
-    $flag_disable_left = true;
-}
-if (empty($flag_disable_left)) {
-?> 
-        <div id="navColumnOne" class="<?=  $box_width_left_new ?>">
-<?php
- /**
-  * prepares and displays left column sideboxes
-  *
-  */
+// -----
+// The center column comes first in the page source and the side columns are placed
+// visually with order-lg-*, so the page's <h1> is its first heading and screen-reader
+// and keyboard users reach the content before the sideboxes. The side columns are
+// shown only from lg up (d-none d-lg-block), so smaller screens are unaffected.
+//
 ?>
-            <div id="navColumnOneWrapper">
-                <?php require DIR_WS_MODULES . zen_get_module_directory('column_left.php'); ?>
-            </div>
-        </div>
-<?php
-}
-?>
-        <div class="col-12 col-lg-<?=  $center_column_width ?>">
+        <div class="col-12 col-lg-<?=  $center_column_width ?> order-lg-2">
+            <main>
 <?php
 if (!$breadcrumb->isEmpty() && in_array($tplSetting->DEFINE_BREADCRUMB_STATUS, ['1', '2'], true) && !$this_is_home_page) {
 ?>
-            <div id="navBreadCrumb">
+            <nav id="navBreadCrumb" aria-label="<?= BS5T_ARIA_LABEL_BREADCRUMB ?>">
                 <ol class="breadcrumb">
 <?php
     // -----
@@ -196,7 +184,7 @@ if (!$breadcrumb->isEmpty() && in_array($tplSetting->DEFINE_BREADCRUMB_STATUS, [
     echo preg_replace('^<li><span class="breadcrumb-separator">' . $bread_crumbs_separator . '</span>^', '<li>', $breadcrumbs, 1);
 ?>
                 </ol>
-            </div>
+            </nav>
 <?php
 }
 
@@ -218,7 +206,6 @@ if ($tplSetting->SHOW_BANNERS_GROUP_SET3 !== '' && $banner = zen_banner_exists('
     }
 }
 ?>
-            <main>
 <?php
 if ($messageStack->size('upload') > 0) {
     echo $messageStack->output('upload');
@@ -233,7 +220,6 @@ if ($messageStack->size('main_content') > 0) {
  */
 require $body_code;
 ?>
-            </main>
 <?php
 if ($tplSetting->SHOW_BANNERS_GROUP_SET4 !== '' && $banner = zen_banner_exists('dynamic', $tplSetting->SHOW_BANNERS_GROUP_SET4)) {
     if ($banner->RecordCount() > 0) {
@@ -253,8 +239,29 @@ if ($tplSetting->SHOW_BANNERS_GROUP_SET4 !== '' && $banner = zen_banner_exists('
     }
 }
 ?>
+            </main>
         </div>
 <?php
+if ($tplSetting->COLUMN_LEFT_STATUS === '0' || (zen_config('CUSTOMERS_APPROVAL') === '1' && !zen_is_logged_in()) || (zen_config('CUSTOMERS_APPROVAL_AUTHORIZATION') === '1' && $tplSetting->CUSTOMERS_AUTHORIZATION_COLUMN_LEFT_OFF === 'true' && ($_SESSION['customers_authorization'] != 0 || !zen_is_logged_in()))) {
+    // global disable of column_left
+    $flag_disable_left = true;
+}
+if (empty($flag_disable_left)) {
+?>
+        <aside id="navColumnOne" class="<?=  $box_width_left_new ?> order-lg-1" aria-label="<?= BS5T_ARIA_LABEL_COLUMN_LEFT ?>">
+<?php
+ /**
+  * prepares and displays left column sideboxes
+  *
+  */
+?>
+            <div id="navColumnOneWrapper">
+                <?php require DIR_WS_MODULES . zen_get_module_directory('column_left.php'); ?>
+            </div>
+        </aside>
+<?php
+}
+
 if ($tplSetting->COLUMN_RIGHT_STATUS === '0'
     || (zen_config('CUSTOMERS_APPROVAL') === '1' && !zen_is_logged_in())
     || (zen_config('CUSTOMERS_APPROVAL_AUTHORIZATION') === '1' && $tplSetting->CUSTOMERS_AUTHORIZATION_COLUMN_RIGHT_OFF === 'true' && ($_SESSION['customers_authorization'] != 0 || !zen_is_logged_in()))) {
@@ -263,7 +270,7 @@ if ($tplSetting->COLUMN_RIGHT_STATUS === '0'
 }
 if (empty($flag_disable_right)) {
 ?>    
-        <div id="navColumnTwo" class="<?=  $box_width_right_new ?>">
+        <aside id="navColumnTwo" class="<?=  $box_width_right_new ?> order-lg-3" aria-label="<?= BS5T_ARIA_LABEL_COLUMN_RIGHT ?>">
 <?php
  /**
   * prepares and displays right column sideboxes
@@ -273,14 +280,14 @@ if (empty($flag_disable_right)) {
             <div id="navColumnTwoWrapper">
                 <?php require DIR_WS_MODULES . zen_get_module_directory('column_right.php'); ?>
             </div>
-        </div>
+        </aside>
 <?php
 }
 ?>
     </div>
 </div>
 
-<div id="footer-wrapper" class="<?= $tplSetting->BS5T_FOOTER_CONTAINER ?>">
+<footer id="footer-wrapper" class="<?= $tplSetting->BS5T_FOOTER_CONTAINER ?>">
     <div class="row mt-3">
         <div class="col">
 <?php
@@ -341,5 +348,5 @@ if (empty($zca_disable_back_to_top)) {
 <?php
 }
 ?>
-</div>
+</footer>
 </body>
