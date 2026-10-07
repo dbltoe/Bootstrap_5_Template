@@ -37,9 +37,32 @@ if ($Install) {
         Invoke-Sql "UPDATE template_select SET template_dir='responsive_classic' WHERE template_dir='$TemplateKey'" | Out-Null
         & F:\zclab\bin\install-plugin.ps1 -Key $Plugin -Uninstall -ConfigFile F:\zcbs5\sandbox.psd1
     }
+    $logDir = 'F:\zcbs5\site\logs'
+    $logsBefore = @(Get-ChildItem $logDir -Filter 'myDEBUG*' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Name)
     & F:\zclab\bin\install-plugin.ps1 -Key $Plugin -ConfigFile F:\zcbs5\sandbox.psd1
     Invoke-Sql "SELECT CONCAT('plugin_control: ', unique_key, ' status=', status, ' ', version) FROM plugin_control WHERE unique_key='$Plugin'"
     Invoke-Sql "SELECT CONCAT('BS5T_ keys: ', COUNT(*)) FROM configuration WHERE configuration_key LIKE 'BS5T\_%'"
+
+    # A failed installer statement does not stop the install: queryFactory's error_number
+    # is never reset, so every later installer query "fails" too and the colors rows land
+    # in group 0 (v1.0.0 shipped that way once, from a \x27 in the settings SQL). Prove the
+    # install really worked rather than trusting status=1.
+    $failures = @()
+    foreach ($title in 'Bootstrap 5 Template Settings', 'Bootstrap 5 Template Colors') {
+        $n = Invoke-Sql "SELECT COUNT(*) FROM configuration c JOIN configuration_group g USING (configuration_group_id) WHERE g.configuration_group_title='$title' AND c.configuration_key LIKE 'BS5T\_%'"
+        "  ${title}: $n rows"
+        if ([int]$n -eq 0) { $failures += "no rows in '$title'" }
+    }
+    $orphans = Invoke-Sql "SELECT COUNT(*) FROM configuration WHERE configuration_key LIKE 'BS5T\_%' AND configuration_group_id=0"
+    if ([int]$orphans -ne 0) { $failures += "$orphans BS5T_ rows in configuration group 0" }
+    $newLogs = @(Get-ChildItem $logDir -Filter 'myDEBUG*' -ErrorAction SilentlyContinue | Where-Object { $logsBefore -notcontains $_.Name })
+    if ($newLogs) { $failures += "install wrote debug log(s): " + ($newLogs.Name -join ', ') }
+    if ($failures) {
+        "INSTALL FAILED:"
+        $failures | ForEach-Object { "  $_" }
+        exit 1
+    }
+    "install verified: both groups populated, no group-0 rows, no debug logs"
 }
 if ($Activate) {
     Invoke-Sql "UPDATE template_select SET template_dir='$TemplateKey' WHERE template_language=0" | Out-Null

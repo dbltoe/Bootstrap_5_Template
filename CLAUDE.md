@@ -21,7 +21,10 @@ Forked from lat9's ZCA Bootstrap, branch `encapsulation`, package `zc_plugins/Bo
   `tools/hand-edited.txt` — files changed by hand after fork-sync (restore these when regenerating;
   incomplete since the AJAX search/palette work — use `git diff 7c9e749` as the true hand-edit record).
   `tools/palette.php` — palette tokens, key assignments, AAA pair checks; `--apply` writes defaults.
-- `tests/` — `deploy.ps1` (copy to sandbox, `-Install -Activate`), `sweep.ps1` (27 storefront pages:
+- `tests/` — `deploy.ps1` (copy to sandbox, `-Install -Activate`; `-Install` is a FRESH uninstall +
+  install and fails unless both config groups are populated, no BS5T_ row is in group 0 and no debug
+  log was written. Run it after ANY installer edit and before every build: a bad statement does not
+  stop a ZC install, and a \x27 in the settings SQL reached _test300 on 2026-10-07 that way), `sweep.ps1` (27 storefront pages:
   status, body marker, log delta), `checkout-flow.ps1` (login → account pages → cart → checkout →
   order → history), `audit.js` (in-browser contrast/overflow/BS4-class audit; served from the
   sandbox as `/bs5t-audit.js`).

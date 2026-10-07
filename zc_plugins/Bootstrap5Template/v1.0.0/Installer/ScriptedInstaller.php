@@ -83,7 +83,7 @@ class ScriptedInstaller extends ScriptedInstallBase
              VALUES
                 ('Bootstrap 5 Template Version', 'BS5T_BOOTSTRAP_VERSION', '$template_version', 'Displays the template\'s current version.', $cgi, now(), 0, NULL, 'zen_cfg_read_only('),
 
-                ('Header Container Type', 'BS5T_HEADER_CONTAINER', 'container-fluid', 'Choose the type of <samp>container</samp> used to display the site\'s header. Bootstrap\x27s <a href=\"https://getbootstrap.com/docs/5.3/layout/containers/\" target=\"_blank\" rel=\"noreferrer noopener\">containers documentation</a> explains the difference between the two types.', $cgi, now(), 100, NULL, 'zen_cfg_select_option([\'container-fluid\', \'container\',],'),
+                ('Header Container Type', 'BS5T_HEADER_CONTAINER', 'container-fluid', 'Choose the type of <samp>container</samp> used to display the site\'s header. Bootstrap\'s <a href=\"https://getbootstrap.com/docs/5.3/layout/containers/\" target=\"_blank\" rel=\"noreferrer noopener\">containers documentation</a> explains the difference between the two types.', $cgi, now(), 100, NULL, 'zen_cfg_select_option([\'container-fluid\', \'container\',],'),
 
                 ('Main Content Container Type', 'BS5T_MAIN_CONTAINER', 'container-fluid', 'Choose the type of <samp>container</samp> used to display the site\'s main content, i.e. the sideboxes and main-page.', $cgi, now(), 102, NULL, 'zen_cfg_select_option([\'container-fluid\', \'container\',],'),
 
@@ -139,7 +139,7 @@ class ScriptedInstaller extends ScriptedInstallBase
 
                 ('AJAX Search: Include Descriptions?', 'BS5T_AJAX_SEARCH_INC_DESC', 'false', 'Include product descriptions when using the AJAX search?  Default: <samp>false</samp>.', $cgi, now(), 1022, NULL, 'zen_cfg_select_option([\'false\', \'true\',],'),
 
-                ('Home Slider: &quot;Banner Manager&quot; Group', 'BS5T_SLIDER_BANNER_GROUP', 'HomeSlider', 'Identify the <em>Banner Manager</em> group containing the home-page slider images. The feature is unchanged from the ZCA Bootstrap template it was forked from; <a href=\"https://github.com/lat9/ZCA-Bootstrap-Template/wiki/Using-the-Home%E2%80%90Page-Slider-Feature\" target=\"_blank\" rel=\"noreferrer noopener\">this</a> article in that template\x27s GitHub Wiki for additional information about the <em>Home Slider</em> settings.', $cgi, now(), 1100, NULL, NULL),
+                ('Home Slider: &quot;Banner Manager&quot; Group', 'BS5T_SLIDER_BANNER_GROUP', 'HomeSlider', 'Identify the <em>Banner Manager</em> group containing the home-page slider images. The feature is unchanged from the ZCA Bootstrap template it was forked from; <a href=\"https://github.com/lat9/ZCA-Bootstrap-Template/wiki/Using-the-Home%E2%80%90Page-Slider-Feature\" target=\"_blank\" rel=\"noreferrer noopener\">this</a> article in that template\'s GitHub Wiki for additional information about the <em>Home Slider</em> settings.', $cgi, now(), 1100, NULL, NULL),
 
                 ('Home Slider: Image Width', 'BS5T_SLIDER_WIDTH', '1170!', 'What image-width should be applied to the home-page slider images?', $cgi, now(), 1110, NULL, NULL),
 
