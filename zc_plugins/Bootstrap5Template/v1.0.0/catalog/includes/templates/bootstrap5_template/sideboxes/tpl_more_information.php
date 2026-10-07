@@ -9,7 +9,7 @@
  * @version $Id: Drbyte Sun Jan 7 21:28:50 2018 -0500 Modified in v1.5.6 $
  */
   $content = '';
-  $content .= '<div class="list-group-flush sideBoxContent" id="' . str_replace('_', '-', $box_id . 'Content') . '">';
+  $content .= '<div class="list-group list-group-flush sideBoxContent" id="' . str_replace('_', '-', $box_id . 'Content') . '">';
 
   for ($i=0, $j=sizeof($more_information); $i<$j; $i++) {
     $content .= $more_information[$i] . "\n" ;

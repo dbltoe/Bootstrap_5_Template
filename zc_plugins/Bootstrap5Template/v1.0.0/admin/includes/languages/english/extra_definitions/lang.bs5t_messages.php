@@ -1,15 +1,12 @@
 <?php
 // -----
-// Initialization messages used by the ZCAdditions' bootstrap template and the Bootstrap 5 Colors tool.
-//
-// Last updated: v4.0.0
+// Admin messages for the Bootstrap 5 Template and its Bootstrap 5 Colors tool.
 //
 return [
-    'BS5T_BOOTSTRAP_CONFIG_WARNING' => 'Some configuration settings are different from the <em>ZCA bootstrap</em> template\'s defaults.  See %s for details.',
-    'BS5T_BOOTSTRAP_SETTINGS_ADDED' => 'The following settings were added to support the ZCA <code>bootstrap</code> template: %s',
+    'BS5T_BOOTSTRAP_CONFIG_WARNING' => 'Some of your store\'s settings differ from those the <em>Bootstrap 5 Template</em> is designed around. Nothing was changed; %s holds the SQL that applies the recommended values.',
 
     // -----
-    // Defines the template's label for its configuration settings' display.
+    // Admin menu labels.
     //
     'BOX_BS5T_TEMPLATE' => 'Bootstrap 5 Template Settings',
     'BOX_TOOLS_BS5T_COLORS' => 'Bootstrap 5 Colors',

@@ -1,22 +1,22 @@
 <?php
 /**
- * Template Information File
- * 
- * BOOTSTRAP v4.0.0
- * @package templateSystem
+ * Template Information File -- Bootstrap 5 Template.
+ *
+ * Forked from the ZCA Bootstrap template by rbarbour (zcadditions.com), lat9
+ * (vinosdefrutastropicales.com) and drbyte (zen-cart.com).
+ *
  * @copyright Copyright 2003-2005 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
- * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
+ * @license http://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  */
-$template_name = 'ZCA Bootstrap-4';
-$template_version = 'Version 4.0.0';
-$template_author = 'rbarbour (zcadditions.com), lat9 (vinosdefrutastropicales.com), drbyte (zen-cart.com)';
-$template_description = 'A Zen Cart template package built for <em>Zen Cart <b>v3.0.0</b></em> and PHP versions 8.2 through 8.5. The template uses Bootstrap 4.6.2 and Font Awesome 6.5.2.  Additional documentation is available on the template\'s <a href="https://github.com/lat9/ZCA-Bootstrap-Template" target="_blank" rel="noreferrer noopener">GitHub repository</a>.';
-$template_screenshot = 'BS5T_BOOTSTRAP_TEMPLATE.png';
+$template_name = 'Bootstrap 5 Template';
+$template_version = 'Version 1.0.0';
+$template_author = 'My Zen Cart Host (dbltoe); forked from ZCA Bootstrap by rbarbour (zcadditions.com), lat9 (vinosdefrutastropicales.com) and drbyte (zen-cart.com)';
+$template_description = 'A responsive storefront template for <em>Zen Cart <b>v3.0.0</b></em> on PHP 8.3 through 8.5, built on Bootstrap 5.3 and Font Awesome 7 and installed and removed entirely from the Plugin Manager. Its default colors meet WCAG AAA contrast; change them under Tools &gt; Bootstrap 5 Colors.';
+$template_screenshot = 'scr_bootstrap5_template.jpg';
 
 // -----
-// This setting's effect will require a change to be provided in zc158a, essentially enabling
-// the admin's "Layout Controller" to also display the single-column layout settings.
+// Enables the admin's "Layout Controller" to also display the single-column layout settings.
 //
 $uses_single_column_layout_settings = true;
 

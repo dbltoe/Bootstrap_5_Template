@@ -12,7 +12,7 @@
  */
 $includeAllCategories = $zca_include_zero_product_categories ?? true;
 
-$content = '<div id="' . str_replace('_', '-', $box_id . 'Content') . '" class="list-group-flush sideBoxContent">';
+$content = '<div id="' . str_replace('_', '-', $box_id . 'Content') . '" class="list-group list-group-flush sideBoxContent">';
 foreach ($box_categories_array as $next_box_cat) {
     // -----
     // If 0-product categories are not to be displayed (see /extra_datafiles/site-specific-bootstrap-settings.php)

@@ -11,7 +11,7 @@
  * BOOTSTRAP v3.8.0
  *
  */
-$content = '<div id="' . str_replace('_', '-', $box_id . 'Content') . '" class="list-group-flush sideBoxContent">';
+$content = '<div id="' . str_replace('_', '-', $box_id . 'Content') . '" class="list-group list-group-flush sideBoxContent">';
 foreach ($box_categories_array as $next_category) {
     switch(true) {
         case ($next_category['top'] == 'true'):

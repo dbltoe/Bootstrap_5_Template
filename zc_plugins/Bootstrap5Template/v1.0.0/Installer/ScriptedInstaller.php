@@ -80,9 +80,9 @@ class ScriptedInstaller extends ScriptedInstallBase
             "INSERT IGNORE INTO " . TABLE_CONFIGURATION . "
                 (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, date_added, sort_order, use_function, set_function)
              VALUES
-                ('Bootstrap Template Version', 'BS5T_BOOTSTRAP_VERSION', '$template_version', 'Displays the template\'s current version.', $cgi, now(), 0, NULL, 'zen_cfg_read_only('),
+                ('Bootstrap 5 Template Version', 'BS5T_BOOTSTRAP_VERSION', '$template_version', 'Displays the template\'s current version.', $cgi, now(), 0, NULL, 'zen_cfg_read_only('),
 
-                ('Header Container Type', 'BS5T_HEADER_CONTAINER', 'container-fluid', 'Choose the type of <samp>container</samp> used to display the site\'s header. Refer to <a href=\"https://www.w3schools.com/bootstrap4/bootstrap_containers.asp\" target=\"_blank\" rel=\"noreferrer noopener\">this</a> W<sup>3</sup>Schools article about the differences between the two types.', $cgi, now(), 100, NULL, 'zen_cfg_select_option([\'container-fluid\', \'container\',],'),
+                ('Header Container Type', 'BS5T_HEADER_CONTAINER', 'container-fluid', 'Choose the type of <samp>container</samp> used to display the site\'s header. Bootstrap\x27s <a href=\"https://getbootstrap.com/docs/5.3/layout/containers/\" target=\"_blank\" rel=\"noreferrer noopener\">containers documentation</a> explains the difference between the two types.', $cgi, now(), 100, NULL, 'zen_cfg_select_option([\'container-fluid\', \'container\',],'),
 
                 ('Main Content Container Type', 'BS5T_MAIN_CONTAINER', 'container-fluid', 'Choose the type of <samp>container</samp> used to display the site\'s main content, i.e. the sideboxes and main-page.', $cgi, now(), 102, NULL, 'zen_cfg_select_option([\'container-fluid\', \'container\',],'),
 
@@ -108,13 +108,13 @@ class ScriptedInstaller extends ScriptedInstallBase
 
                 ('<i>Bootstrap Banner Display</i> - Enable Footer Position 3 Carousel Feature', 'BS5T_ACTIVATE_BANNER_SIX_CAROUSEL', 'false', 'Enable the Footer Position 3 Banner Carousel.', $cgi, now(), 218, NULL, 'zen_cfg_select_option([\'true\', \'false\'],'),
 
-                ('Enable <em>Bootstrap</em> Modal Image Popups', 'BS5T_PRODUCT_INFO_SHOW_BOOTSTRAP_MODAL_POPUPS', 'Yes', 'Should the ZCA <code>bootstrap</code> template display pop-up product images using its <em>modal</em> dialog? If your store uses an image-display plugin (like <b>Zen ColorBox</b>), set this value to <em>No</em>. Default: <b>Yes</b>', $cgi, now(), 300, NULL, 'zen_cfg_select_option([\'No\', \'Yes\'],'),
+                ('Enable <em>Bootstrap</em> Modal Image Popups', 'BS5T_PRODUCT_INFO_SHOW_BOOTSTRAP_MODAL_POPUPS', 'Yes', 'Should the Bootstrap 5 Template display pop-up product images using its <em>modal</em> dialog? If your store uses an image-display plugin (like <b>Zen ColorBox</b>), set this value to <em>No</em>. Default: <b>Yes</b>', $cgi, now(), 300, NULL, 'zen_cfg_select_option([\'No\', \'Yes\'],'),
 
                 ('Use Bootstrap Additional Image Carousel', 'BS5T_PRODUCT_INFO_SHOW_BOOTSTRAP_MODAL_SLIDE', '0', 'Default is <b>0</b>, Opens images in an individual modal, <b>1</b> opens images in a single modal with carousel.', $cgi, now(), 301, NULL, 'zen_cfg_select_option([\'0\', \'1\'],'),
 
-                ('Display the Manufacturer Box on Product Pages', 'BS5T_PRODUCT_INFO_SHOW_MANUFACTURER_BOX', '1', 'Used by the ZCA Bootstrap template.  Default is <b>1</b>, Displays on Info Page, <b>0</b> Does not Display.', $cgi, now(), 302, NULL, 'zen_cfg_select_option([\'0\', \'1\'],'),
+                ('Display the Manufacturer Box on Product Pages', 'BS5T_PRODUCT_INFO_SHOW_MANUFACTURER_BOX', '1', 'Used by the Bootstrap 5 Template. Default is <b>1</b>, Displays on Info Page, <b>0</b> Does not Display.', $cgi, now(), 302, NULL, 'zen_cfg_select_option([\'0\', \'1\'],'),
 
-                ('Display the Notifications Box on Product Pages', 'BS5T_PRODUCT_INFO_SHOW_NOTIFICATIONS_BOX', '1', 'Used by the ZCA Bootstrap template. Default is <b>1</b>, Displays on Info Page, <b>0</b> Does not Display.', $cgi, now(), 303, NULL, 'zen_cfg_select_option([\'0\', \'1\'],'),
+                ('Display the Notifications Box on Product Pages', 'BS5T_PRODUCT_INFO_SHOW_NOTIFICATIONS_BOX', '1', 'Used by the Bootstrap 5 Template. Default is <b>1</b>, Displays on Info Page, <b>0</b> Does not Display.', $cgi, now(), 303, NULL, 'zen_cfg_select_option([\'0\', \'1\'],'),
 
                 ('Product Info Pricing Location', 'BS5T_PRICING_LOCATION', 'Both', 'When a product has attributes, where should a product\'s pricing be displayed relative to the attributes\' display? Default: <samp>Both</samp>.', $cgi, now(), 400, NULL, 'zen_cfg_select_option([\'Both\', \'Above Only\', \'Below Only\'],'),
 
@@ -138,7 +138,7 @@ class ScriptedInstaller extends ScriptedInstallBase
 
                 ('AJAX Search: Include descriptions?', 'BS5T_AJAX_SEARCH_INC_DESC', 'false', 'Include product descriptions when using the AJAX search?  Default: <samp>false</samp>.', $cgi, now(), 1022, NULL, 'zen_cfg_select_option([\'false\', \'true\',],'),
 
-                ('Home Slider: &quot;Banner Manager&quot; Group', 'BS5T_SLIDER_BANNER_GROUP', 'HomeSlider', 'Identify the <em>Banner Manager</em> group containing the home-page slider images. Refer to <a href=\"https://github.com/lat9/ZCA-Bootstrap-Template/wiki/Using-the-Home%E2%80%90Page-Slider-Feature\" target=\"_blank\" rel=\"noreferrer noopener\">this</a> GitHub Wiki article for additional information about the <em>Home Slider</em> settings.', $cgi, now(), 1100, NULL, NULL),
+                ('Home Slider: &quot;Banner Manager&quot; Group', 'BS5T_SLIDER_BANNER_GROUP', 'HomeSlider', 'Identify the <em>Banner Manager</em> group containing the home-page slider images. The feature is unchanged from the ZCA Bootstrap template it was forked from; <a href=\"https://github.com/lat9/ZCA-Bootstrap-Template/wiki/Using-the-Home%E2%80%90Page-Slider-Feature\" target=\"_blank\" rel=\"noreferrer noopener\">this</a> article in that template\x27s GitHub Wiki for additional information about the <em>Home Slider</em> settings.', $cgi, now(), 1100, NULL, NULL),
 
                 ('Home Slider: Image Width', 'BS5T_SLIDER_WIDTH', '1170!', 'What image-width should be applied to the home-page slider images?', $cgi, now(), 1110, NULL, NULL),
 
@@ -958,7 +958,7 @@ class ScriptedInstaller extends ScriptedInstallBase
         // is added, removed or updated.  Initially added for Bootstrap v3.5.2, note that
         // its setting might not be the same as the base template's version!
         //
-        define('BS5T_BOOTSTRAP4_COLORS_CURRENT_VERSION', '1.0.0');
+        define('BS5T_COLORS_CURRENT_VERSION', '1.0.0');
 
         // -----
         // Determine the configuration-group-id for the template's color settings.
@@ -1021,11 +1021,11 @@ class ScriptedInstaller extends ScriptedInstallBase
             "INSERT INTO " . TABLE_CONFIGURATION . "
                 (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, date_added, sort_order, set_function)
              VALUES
-                ('Bootstrap Colors Version', 'BS5T_BOOTSTRAP_COLORS_VERSION', '" . BS5T_BOOTSTRAP4_COLORS_CURRENT_VERSION . "', 'Displays the current version of the <em>Bootstrap 5 Colors</em> tool.', 6, now(), 0, 'zen_cfg_read_only(')"
+                ('Bootstrap 5 Colors Version', 'BS5T_BOOTSTRAP_COLORS_VERSION', '" . BS5T_COLORS_CURRENT_VERSION . "', 'Displays the current version of the <em>Bootstrap 5 Colors</em> tool.', 6, now(), 0, 'zen_cfg_read_only(')"
         );
         $this->executeInstallerSql(
             "UPDATE " . TABLE_CONFIGURATION . "
-                SET configuration_value = '" . BS5T_BOOTSTRAP4_COLORS_CURRENT_VERSION . "',
+                SET configuration_value = '" . BS5T_COLORS_CURRENT_VERSION . "',
                     last_modified = now()
               WHERE configuration_key = 'BS5T_BOOTSTRAP_COLORS_VERSION'
               LIMIT 1"

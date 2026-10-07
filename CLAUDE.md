@@ -51,12 +51,17 @@ Open:
 1. Dark mode — SKIPPED for now (John 2026-10-07).
 2. DONE 2026-10-07: card layouts on the Bootstrap 5 grid (`tools/deck2grid.php`). card-deck/columns CSS
    now lives only in the BS4-compat stylesheet, for other plugins' markup.
-3. Branding pass: remaining "ZCA"/"Bootstrap 4" prose, template_info.php, screenshot.
+3. DONE 2026-10-07: branding pass (template_info, screenshot scr_bootstrap5_template.jpg from the sandbox,
+   admin texts, settings descriptions, recommended-settings notice rebuilt for 3.0.0). Credit to lat9/
+   rbarbour kept in manifest, template_info, file headers and the slider-setting wiki link.
 4. Admin colors tool: rework onto CSS variables / live preview (Pro candidate).
 5. Browser audit of logged-in/checkout pages; OPC + PayPal RESTful interop on BS5.
 6. Release kit: readme.html (plugin + package root), changelog.txt, LICENSE, tests/ upgrade guard
    check, security scan, GitHub repo, forum thread (Library submissions on hold).
 7. Upstream reports: in PRIVATE-NOTES.md (gitignored), on hold per John.
+
+Tested on PHP 8.3, 8.4 and 8.5 (F:\zcbs5\set-php.ps1 switches; 8.3 run needs lat9's Bootstrap4
+disabled in plugin_control, see held list).
 
 Sandbox notes: activating a template by DB update creates no layout_boxes rows — open the admin
 Layout Boxes Controller once. curl is in spiders.txt (no session → AJAX 418); use a browser UA.

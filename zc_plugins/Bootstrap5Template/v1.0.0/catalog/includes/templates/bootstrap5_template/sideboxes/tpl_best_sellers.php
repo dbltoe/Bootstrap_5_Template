@@ -16,7 +16,7 @@ $is_carousel = in_array('best_sellers', $sidebox_carousels);
 // Non-carousel rendering ...
 //
 if ($is_carousel === false) {
-    $content = '<div id="' . str_replace('_', '-', $box_id . 'Content') . '" class="list-group-flush sideBoxContent">' . "\n";
+    $content = '<div id="' . str_replace('_', '-', $box_id . 'Content') . '" class="list-group list-group-flush sideBoxContent">' . "\n";
 
     for ($i = 1, $j = count($bestsellers_list); $i <= $j; $i++) {
         $content .=

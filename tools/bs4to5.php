@@ -63,6 +63,10 @@ $rules = [
     'form-inline -> flex utilities' => ['/class="form-inline"/', 'class="d-flex flex-wrap align-items-center gap-2"'],
     'close -> btn-close' => ['/class="close(?=[ "])/', 'class="btn-close'],
 
+    // Bootstrap 5 declares list-group item padding as variables ON .list-group; an item whose
+    // container has only .list-group-flush (enough in Bootstrap 4) renders with no padding.
+    'list-group-flush needs list-group' => ['/class="list-group-flush(?=[ "])/', 'class="list-group list-group-flush'],
+
     // Custom form controls folded into .form-check / .form-select. Combinations first,
     // exactly as the survey found them, then the single tokens.
     'custom radio/checkbox wrappers -> form-check' => [
@@ -82,7 +86,9 @@ $changedFiles = 0;
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS));
 foreach ($it as $file) {
     $path = str_replace('\\', '/', $file->getPathname());
-    if (!preg_match('/\.(php|js|css)$/', $path) || preg_match('/\.min\.(js|css)$/', $path)) {
+    // The BS4 compatibility layer DEFINES the old class names and data-* attributes on
+    // purpose; converting it would delete the very rules it exists to provide.
+    if (!preg_match('/\.(php|js|css)$/', $path) || preg_match('/\.min\.(js|css)$/', $path) || str_contains($path, 'bs4compat')) {
         continue;
     }
     $orig = $data = file_get_contents($path);
