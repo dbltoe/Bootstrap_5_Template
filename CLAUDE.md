@@ -78,5 +78,7 @@ Open:
 Tested on PHP 8.3, 8.4 and 8.5 (F:\zcbs5\set-php.ps1 switches; 8.3 run needs lat9's Bootstrap4
 disabled in plugin_control, see held list).
 
-Sandbox notes: activating a template by DB update creates no layout_boxes rows — open the admin
+Sandbox notes: the sandbox is plain http, so https-only code paths never run there; _test300
+(https://test3.enightlights.com, ZC 3.0.0 on a real host) is the https check -- it caught a fatal
+DIR_WS_HTTPS_CATALOG base href on 2026-10-07. Activating a template by DB update creates no layout_boxes rows — open the admin
 Layout Boxes Controller once. curl is in spiders.txt (no session → AJAX 418); use a browser UA.
