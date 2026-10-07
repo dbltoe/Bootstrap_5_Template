@@ -60,8 +60,14 @@ Open:
    1280, audits clean. Added the one missing override, tpl_modules_checkout_one_shipping.php (OPC's
    template_default copy uses BS4 custom-control radios). One OPC finding is in PRIVATE-NOTES.md;
    the sandbox carries a marked patch. PayPal RESTful: still open (needs PayPal sandbox API credentials).
-6. Release kit: readme.html (plugin + package root), changelog.txt, LICENSE, tests/ upgrade guard
-   check, security scan, GitHub repo, forum thread (Library submissions on hold).
+6. Release kit: LOCAL PART DONE 2026-10-07 -- readme.html, README/CHANGELOG/LICENSE, docs/*, build
+   (tools/build_package.ps1 -> bootstrap5_template_v1.0.0.zip in the repo root), harness (tests/run_all.ps1:
+   lint + manifest/readme/security/upgrade-guard on PHP 8.3-8.5), PHPStan both configs clean, cs-fixer
+   substantive rules applied (never new_expression_parentheses: 8.4-only output). Drafts:
+   docs/SUPPORT_THREAD.md, docs/PLUGIN_LIBRARY_LISTING.md, v1.0.0-changelog.md (gitignored).
+   WAITING ON JOHN: GitHub repo (name, public, master vs main, whether tools/ + tests/ are published),
+   forum thread (he creates; then manifest/readme/README get the URL and the zip is rebuilt),
+   myzencartzone listing, Library (on hold).
 7. Upstream reports: in PRIVATE-NOTES.md (gitignored), on hold per John.
 
 Tested on PHP 8.3, 8.4 and 8.5 (F:\zcbs5\set-php.ps1 switches; 8.3 run needs lat9's Bootstrap4
