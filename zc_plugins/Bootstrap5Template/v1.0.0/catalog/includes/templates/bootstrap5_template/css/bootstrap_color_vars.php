@@ -179,6 +179,17 @@ foreach ($bootstrap_colors as $color_key) {
 ?>
     --<?= $color_key ?>: <?= $color_val ?>;
 <?php
+    // -----
+    // Bootstrap 5.3 builds link and utility colors from "r, g, b" triplets
+    // (rgba(var(--bs-link-color-rgb), ...)), which CSS cannot derive from a hex variable;
+    // stylesheet_bs5t_colors.css maps these onto Bootstrap's own variables.
+    //
+    if (preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $color_val, $hex)) {
+        $hex = (strlen($hex[1]) === 3) ? preg_replace('/(.)/', '$1$1', $hex[1]) : $hex[1];
+?>
+    --<?= $color_key ?>_rgb: <?= implode(', ', array_map('hexdec', str_split($hex, 2))) ?>;
+<?php
+    }
 }
 unset($renamed_colors, $bootstrap_colors, $color_key, $color_val);
 ?>

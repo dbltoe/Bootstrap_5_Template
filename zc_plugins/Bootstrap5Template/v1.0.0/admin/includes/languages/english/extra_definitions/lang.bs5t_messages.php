@@ -1,6 +1,6 @@
 <?php
 // -----
-// Initialization messages used by the ZCAdditions' bootstrap template and the ZCA Bootstrap Colors tool.
+// Initialization messages used by the ZCAdditions' bootstrap template and the Bootstrap 5 Colors tool.
 //
 // Last updated: v4.0.0
 //
@@ -12,5 +12,5 @@ return [
     // Defines the template's label for its configuration settings' display.
     //
     'BOX_BS5T_TEMPLATE' => 'Bootstrap 5 Template Settings',
-    'BOX_TOOLS_BS5T_COLORS' => 'ZCA Bootstrap Colors',
+    'BOX_TOOLS_BS5T_COLORS' => 'Bootstrap 5 Colors',
 ];

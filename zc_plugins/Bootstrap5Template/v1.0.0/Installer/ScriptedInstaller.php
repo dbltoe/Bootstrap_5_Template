@@ -64,6 +64,7 @@ class ScriptedInstaller extends ScriptedInstallBase
     protected function executeUninstall()
     {
         $this->deleteConfigurationGroup('Bootstrap 5 Template Settings', true);
+        $this->deleteConfigurationGroup('Bootstrap 5 Template Colors', true);
         $this->executeInstallerSql("DELETE FROM " . TABLE_CONFIGURATION . " WHERE configuration_key LIKE 'BS5T\\_%'");
         zen_deregister_admin_pages(['configBs5Template', 'toolsBs5tColors']);
 
@@ -204,79 +205,79 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_BODY_TEXT_COLOR' => [
                 'configuration_title' => 'Body Text Color',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#14181d',
                 'sort_order' => 10,
             ],
             'BS5T_BODY_BREADCRUMBS_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Body Breadcrumbs</b> Background Color',
-                'configuration_value' => '#cccccc',
+                'configuration_value' => '#f2f5f8',
                 'sort_order' => 100,
             ],
             'BS5T_BODY_BREADCRUMBS_TEXT_COLOR' => [
                 'configuration_title' => 'Body Breadcrumbs Text Color',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#14181d',
                 'sort_order' => 110,
             ],
             'BS5T_BODY_BREADCRUMBS_LINK_COLOR' => [
                 'configuration_title' => 'Body Breadcrumbs Link Color',
-                'configuration_value' => '#0a3f52',
+                'configuration_value' => '#08425d',
                 'sort_order' => 120,
             ],
             'BS5T_BODY_BREADCRUMBS_LINK_COLOR_HOVER' => [
                 'configuration_title' => 'Body Breadcrumbs Link Color on Hover',
-                'configuration_value' => '#003c52',
+                'configuration_value' => '#06324a',
                 'sort_order' => 130,
             ],
             'BS5T_BODY_PRODUCTS_BASE_COLOR' => [
                 'configuration_title' => '<b>Body Products</b> Base Price',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#14181d',
                 'sort_order' => 200,
             ],
             'BS5T_BODY_PRODUCTS_NORMAL_COLOR' => [
                 'configuration_title' => 'Body Products Normal Price',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#14181d',
                 'sort_order' => 210,
             ],
             'BS5T_BODY_PRODUCTS_SPECIAL_COLOR' => [
                 'configuration_title' => 'Body Products Special Price',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#a01127',
                 'sort_order' => 220,
             ],
             'BS5T_BODY_PRODUCTS_DISCOUNT_COLOR' => [
                 'configuration_title' => 'Body Products Price Discount Price',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#a01127',
                 'sort_order' => 230,
             ],
             'BS5T_BODY_PRODUCTS_SALE_COLOR' => [
                 'configuration_title' => 'Body Products Sale Price',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#a01127',
                 'sort_order' => 240,
             ],
             'BS5T_BODY_PRODUCTS_FREE_COLOR' => [
                 'configuration_title' => 'Body Products Free Price',
-                'configuration_value' => '#0000ff',
+                'configuration_value' => '#155c37',
                 'sort_order' => 250,
             ],
             'BS5T_BODY_PLACEHOLDER' => [
                 'configuration_title' => '<b>Body Form</b> Placeholder',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#3d4752',
                 'sort_order' => 260,
             ],
             'BS5T_ALERT_INFO_COLOR' => [
                 'configuration_title' => '<b>Alert Info Color</b>',
-                'configuration_value' => '#13525e',
+                'configuration_value' => '#06324a',
                 'sort_order' => 270,
                 'added' => '3.6.0',
             ],
             'BS5T_ALERT_INFO_BACKGROUND_COLOR' => [
                 'configuration_title' => 'Alert Info Background Color',
-                'configuration_value' => '#d1ecf1',
+                'configuration_value' => '#e2edf3',
                 'sort_order' => 280,
                 'added' => '3.6.0',
             ],
             'BS5T_ALERT_INFO_BORDER_COLOR' => [
                 'configuration_title' => 'Alert Info Border Color',
-                'configuration_value' => '#bee5eb',
+                'configuration_value' => '#9cc3d6',
                 'sort_order' => 290,
                 'added' => '3.6.0',
             ],
@@ -288,7 +289,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_BODY_RATING_STAR_COLOR' => [
                 'configuration_title' => 'Body Rating Stars Color',
-                'configuration_value' => '#987000',
+                'configuration_value' => '#8a5800',
                 'sort_order' => 510,
                 'added' => '3.5.2',
                 'set_default' => true,
@@ -304,42 +305,42 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_BUTTON_TEXT_COLOR_HOVER' => [
                 'configuration_title' => 'Button Text Color on Hover',
-                'configuration_value' => '#0056b3',
+                'configuration_value' => '#ffffff',
                 'sort_order' => 1010,
             ],
             'BS5T_BUTTON_COLOR' => [         //- Note, mis-named, should "really" be BS5T_BUTTON_BACKGROUND_COLOR; aliased on the storefront
                 'configuration_title' => 'Button Background Color',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#08425d',
                 'sort_order' => 1030,
             ],
             'BS5T_BUTTON_COLOR_HOVER' => [   //- Note, mis-named, should "really" be BS5T_BUTTON_BACKGROUND_COLOR_HOVER; aliased on the storefront
                 'configuration_title' => 'Button Background Color on Hover',
-                'configuration_value' => '#ffffff',
+                'configuration_value' => '#06324a',
                 'sort_order' => 1040,
             ],
             'BS5T_BUTTON_BORDER_COLOR' => [
                 'configuration_title' => 'Button Border Color',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#08425d',
                 'sort_order' => 1050,
             ],
             'BS5T_BUTTON_BORDER_COLOR_HOVER' => [
                 'configuration_title' => 'Button Border Color on Hover',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#06324a',
                 'sort_order' => 1060,
             ],
             'BS5T_BUTTON_LINK_COLOR' => [
                 'configuration_title' => '<b>A Link</b> Color',
-                'configuration_value' => '#0000a0',
+                'configuration_value' => '#08425d',
                 'sort_order' => 1070,
             ],
             'BS5T_BUTTON_LINK_COLOR_HOVER' => [
                 'configuration_title' => 'A Link Color on Hover',
-                'configuration_value' => '#0056b3',
+                'configuration_value' => '#06324a',
                 'sort_order' => 1080,
             ],
             'BS5T_BUTTON_PAGEINATION_TEXT_COLOR' => [
                 'configuration_title' => '<b>Pagination Button</b> Text Color',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#14181d',
                 'sort_order' => 1080,
             ],
             'BS5T_BUTTON_PAGEINATION_TEXT_COLOR_HOVER' => [
@@ -349,22 +350,22 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_BUTTON_PAGEINATION_COLOR' => [
                 'configuration_title' => 'Pagination Button Color',
-                'configuration_value' => '#cccccc',
+                'configuration_value' => '#e3e9ef',
                 'sort_order' => 1100,
             ],
             'BS5T_BUTTON_PAGEINATION_COLOR_HOVER' => [
                 'configuration_title' => 'Pagination Button Color on Hover',
-                'configuration_value' => '#0099cc',
+                'configuration_value' => '#08425d',
                 'sort_order' => 1110,
             ],
             'BS5T_BUTTON_PAGEINATION_BORDER_COLOR' => [
                 'configuration_title' => 'Pagination Button Border Color',
-                'configuration_value' => '#cccccc',
+                'configuration_value' => '#e3e9ef',
                 'sort_order' => 1120,
             ],
             'BS5T_BUTTON_PAGEINATION_BORDER_COLOR_HOVER' => [
                 'configuration_title' => 'Pagination Button Border Color on Hover',
-                'configuration_value' => '#0099cc',
+                'configuration_value' => '#08425d',
                 'sort_order' => 1130,
             ],
             'BS5T_BUTTON_PAGEINATION_ACTIVE_TEXT_COLOR' => [
@@ -374,7 +375,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_BUTTON_PAGEINATION_ACTIVE_COLOR' => [
                 'configuration_title' => 'Pagination Active Button Color',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#06324a',
                 'sort_order' => 1150,
             ],
 
@@ -388,12 +389,12 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_HEADER_TAGLINE_TEXT_COLOR' => [
                 'configuration_title' => 'Header Tagline Text Color',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#3d4752',
                 'sort_order' => 2010,
             ],
             'BS5T_HEADER_NAV_BAR_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Header Nav Bar</b> Background Color',
-                'configuration_value' => '#333333',
+                'configuration_value' => '#18212c',
                 'sort_order' => 2100,
             ],
             'BS5T_HEADER_NAVBAR_LINK_COLOR' => [
@@ -403,12 +404,12 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_HEADER_NAVBAR_LINK_COLOR_HOVER' => [
                 'configuration_title' => 'Header Nav Bar Link Color on Hover',
-                'configuration_value' => '#cccccc',
+                'configuration_value' => '#ffd166',
                 'sort_order' => 2120,
             ],
             'BS5T_HEADER_NAVBAR_LINK_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Header Nav Bar Link Background Color on Hover',
-                'configuration_value' => '#333333',
+                'configuration_value' => '#253242',
                 'sort_order' => 2130,
                 'added' => '3.6.0',
             ],
@@ -419,73 +420,73 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_HEADER_NAVBAR_BUTTON_TEXT_COLOR_HOVER' => [    //- Note, mis-named, should "really" be BS5T_HEADER_NAVBAR_TOGGLER_COLOR_HOVER; aliased on the storefront
                 'configuration_title' => 'Header Nav Bar Toggler Text Color on Hover',
-                'configuration_value' => '#cccccc',
+                'configuration_value' => '#ffd166',
                 'sort_order' => 2160,
             ],
             'BS5T_HEADER_NAVBAR_BUTTON_COLOR' => [               //- Note, mis-named, should "really" be BS5T_HEADER_NAVBAR_TOGGLER_BACKGROUND_COLOR; aliased on the storefront
                 'configuration_title' => 'Header Nav Bar Toggler Background Color',
-                'configuration_value' => '#343a40',
+                'configuration_value' => '#18212c',
                 'sort_order' => 2170,
             ],
             'BS5T_HEADER_NAVBAR_BUTTON_COLOR_HOVER' => [         //- Note, mis-named, should "really" be BS5T_HEADER_NAVBAR_TOGGLER_BACKGROUND_COLOR_HOVER; aliased on the storefront
                 'configuration_title' => 'Header Nav Bar Toggler Background Color on Hover',
-                'configuration_value' => '#919aa1',
+                'configuration_value' => '#253242',
                 'sort_order' => 2180,
             ],
             'BS5T_HEADER_NAVBAR_BUTTON_BORDER_COLOR' => [        //- Note, mis-named, should "really" be BS5T_HEADER_NAVBAR_TOGGLER_BORDER_COLOR; aliased on the storefront
                 'configuration_title' => 'Header Nav Bar Toggler Border Color',
-                'configuration_value' => '#343a40',
+                'configuration_value' => '#ffffff',
                 'sort_order' => 2190,
             ],
             'BS5T_HEADER_NAVBAR_BUTTON_BORDER_COLOR_HOVER' => [  //- Note, mis-named, should "really" be BS5T_HEADER_NAVBAR_TOGGLER_BORDER_COLOR_HOVER; aliased on the storefront
                 'configuration_title' => 'Header Nav Bar Toggler Border Color on Hover',
-                'configuration_value' => '#919aa1',
+                'configuration_value' => '#ffd166',
                 'sort_order' => 2200,
             ],
             'BS5T_HEADER_NAVBAR_EXTRA_BUTTON_TEXT_COLOR' => [
                 'configuration_title' => '<b>Header Nav Bar Extra Button</b> Text Color',
-                'configuration_value' => '#ffffff',
+                'configuration_value' => '#14181d',
                 'sort_order' => 2300,
                 'added' => '3.6.0',
             ],
             'BS5T_HEADER_NAVBAR_EXTRA_BUTTON_TEXT_COLOR_HOVER' => [
                 'configuration_title' => 'Header Nav Bar Extra Button Text Color on Hover',
-                'configuration_value' => '#0056b3',
+                'configuration_value' => '#14181d',
                 'sort_order' => 2310,
                 'added' => '3.6.0',
             ],
             'BS5T_HEADER_NAVBAR_EXTRA_BUTTON_BACKGROUND_COLOR' => [
                 'configuration_title' => 'Header Nav Bar Extra Button Background Color',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#f4b400',
                 'sort_order' => 2330,
                 'added' => '3.6.0',
             ],
             'BS5T_HEADER_NAVBAR_EXTRA_BUTTON_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Header Nav Bar Extra Button Background Color on Hover',
-                'configuration_value' => '#ffffff',
+                'configuration_value' => '#ffd166',
                 'sort_order' => 2340,
                 'added' => '3.6.0',
             ],
             'BS5T_HEADER_NAVBAR_EXTRA_BUTTON_BORDER_COLOR' => [
                 'configuration_title' => 'Header Nav Bar Extra Button Border Color',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#f4b400',
                 'sort_order' => 2350,
                 'added' => '3.6.0',
             ],
             'BS5T_HEADER_NAVBAR_EXTRA_BUTTON_BORDER_COLOR_HOVER' => [
                 'configuration_title' => 'Header Nav Bar Extra Button Border Color on Hover',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#ffd166',
                 'sort_order' => 2360,
                 'added' => '3.6.0',
             ],
             'BS5T_HEADER_TABS_COLOR' => [                        //- Note, mis-named, should "really" be BS5T_HEADER_TABS_BACKGROUND_COLOR; aliased on the storefront
                 'configuration_title' => '<b>Header Category Tabs</b> Background Color',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#08425d',
                 'sort_order' => 2500,
             ],
             'BS5T_HEADER_TABS_COLOR_HOVER' => [                  //- Note, mis-named, should "really" be BS5T_HEADER_TABS_BACKGROUND_COLOR_HOVER; aliased on the storefront
                 'configuration_title' => 'Header Category Tabs Background Color on Hover',
-                'configuration_value' => '#ffffff',
+                'configuration_value' => '#06324a',
                 'sort_order' => 2510,
             ],
             'BS5T_HEADER_TABS_TEXT_COLOR' => [
@@ -495,30 +496,30 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_HEADER_TABS_TEXT_COLOR_HOVER' => [
                 'configuration_title' => 'Header Category Tabs Text Color on Hover',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#ffffff',
                 'sort_order' => 2540,
             ],
             'BS5T_HEADER_TABS_BORDER_COLOR' => [
                 'configuration_title' => 'Header Category Tabs Border Color',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#08425d',
                 'sort_order' => 2560,
                 'added' => '3.5.2',
             ],
             'BS5T_HEADER_TABS_BORDER_COLOR_HOVER' => [
                 'configuration_title' => 'Header Category Tabs Border Color on Hover',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#06324a',
                 'sort_order' => 2580,
                 'added' => '3.5.2',
             ],
             'BS5T_HEADER_TABS_ACTIVE_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Header Category Tabs Active</b> Background Color',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#a01127',
                 'sort_order' => 2590,
                 'added' => '3.5.2',
             ],
             'BS5T_HEADER_TABS_ACTIVE_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Header Category Tabs Active Background Color on Hover',
-                'configuration_value' => '#ffffff',
+                'configuration_value' => '#780b1c',
                 'sort_order' => 2592,
                 'added' => '3.5.2',
             ],
@@ -530,30 +531,30 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_HEADER_TABS_ACTIVE_COLOR_HOVER' => [
                 'configuration_title' => 'Header Category Tabs Active Color on Hover',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#ffffff',
                 'sort_order' => 2602,
                 'added' => '3.5.2',
             ],
             'BS5T_HEADER_TABS_ACTIVE_BORDER_COLOR' => [
                 'configuration_title' => 'Header Category Tabs Active Border Color',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#a01127',
                 'sort_order' => 2620,
                 'added' => '3.5.2',
             ],
             'BS5T_HEADER_TABS_ACTIVE_BORDER_COLOR_HOVER' => [
                 'configuration_title' => 'Header Category Tabs Active Border Color on Hover',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#780b1c',
                 'sort_order' => 2622,
                 'added' => '3.5.2',
             ],
             'BS5T_HEADER_EZPAGE_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Header EZ-Page Bar</b> Background Color',
-                'configuration_value' => '#464646',
+                'configuration_value' => '#253242',
                 'sort_order' => 2700,
             ],
             'BS5T_HEADER_EZPAGE_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Header EZ-Page Bar Background Color on Hover',
-                'configuration_value' => '#363636',
+                'configuration_value' => '#18212c',
                 'sort_order' => 2710,
                 'added' => '3.5.2',
             ],
@@ -564,7 +565,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_HEADER_EZPAGE_LINK_COLOR_HOVER' => [
                 'configuration_title' => 'Header EZ-Page Bar Link Color on Hover',
-                'configuration_value' => '#cccccc',
+                'configuration_value' => '#ffd166',
                 'sort_order' => 2740,
             ],
 
@@ -573,22 +574,22 @@ class ScriptedInstaller extends ScriptedInstallBase
             //
             'BS5T_FOOTER_WRAPPER_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Footer Wrapper</b> Background Color',
-                'configuration_value' => '#ffffff',
+                'configuration_value' => '#f2f5f8',
                 'sort_order' => 3000,
             ],
             'BS5T_FOOTER_WRAPPER_TEXT_COLOR' => [
                 'configuration_title' => 'Footer Wrapper Text Color',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#14181d',
                 'sort_order' => 3010,
             ],
             'BS5T_FOOTER_EZPAGE_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Footer EZ-Page Bar</b> Background Color',
-                'configuration_value' => '#464646',
+                'configuration_value' => '#253242',
                 'sort_order' => 3020,
             ],
             'BS5T_FOOTER_EZPAGE_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Footer EZ-Page Bar Background Color on Hover',
-                'configuration_value' => '#363636',
+                'configuration_value' => '#18212c',
                 'sort_order' => 3022,
                 'added' => '3.5.2',
             ],
@@ -599,7 +600,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_FOOTER_EZPAGE_LINK_COLOR_HOVER' => [
                 'configuration_title' => 'Footer EZ-Page Bar Link Color on Hover',
-                'configuration_value' => '#cccccc',
+                'configuration_value' => '#ffd166',
                 'sort_order' => 3040,
             ],
 
@@ -613,7 +614,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_SIDEBOX_TEXT_COLOR' => [
                 'configuration_title' => 'Sidebox Text Color',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#14181d',
                 'sort_order' => 4010,
             ],
             'BS5T_SIDEBOX_LINK_BACKGROUND_COLOR' => [
@@ -623,17 +624,17 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_SIDEBOX_LINK_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Sidebox Link Background Color on Hover',
-                'configuration_value' => '#cccccc',
+                'configuration_value' => '#e2edf3',
                 'sort_order' => 4030,
             ],
             'BS5T_SIDEBOX_LINK_COLOR' => [
                 'configuration_title' => 'Sidebox Link Color',
-                'configuration_value' => '#0000a0',
+                'configuration_value' => '#08425d',
                 'sort_order' => 4040,
             ],
             'BS5T_SIDEBOX_LINK_COLOR_HOVER' => [
                 'configuration_title' => 'Sidebox Link Color on Hover',
-                'configuration_value' => '#003975',
+                'configuration_value' => '#06324a',
                 'sort_order' => 4050,
             ],
             'BS5T_SIDEBOX_CARD_BACKGROUND_COLOR' => [
@@ -643,12 +644,12 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_SIDEBOX_CARD_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Sidebox Product Card Background Color on Hover',
-                'configuration_value' => '#cccccc',
+                'configuration_value' => '#f2f5f8',
                 'sort_order' => 4070,
             ],
             'BS5T_SIDEBOX_HEADER_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Sidebox Header</b> Background Color',
-                'configuration_value' => '#333333',
+                'configuration_value' => '#08425d',
                 'sort_order' => 4080,
             ],
             'BS5T_SIDEBOX_HEADER_TEXT_COLOR' => [
@@ -663,12 +664,12 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_SIDEBOX_HEADER_LINK_COLOR_HOVER' => [
                 'configuration_title' => 'Sidebox Header Link Color on Hover',
-                'configuration_value' => '#cccccc',
+                'configuration_value' => '#ffd166',
                 'sort_order' => 4110,
             ],
             'BS5T_SIDEBOX_COUNTS_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Sidebox Category Counts</b> Background Color',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#08425d',
                 'sort_order' => 4120,
             ],
             'BS5T_SIDEBOX_COUNTS_COLOR' => [
@@ -687,7 +688,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_CENTERBOX_TEXT_COLOR' => [
                 'configuration_title' => 'Centerbox Text Color',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#14181d',
                 'sort_order' => 5010,
             ],
             'BS5T_CENTERBOX_CARD_BACKGROUND_COLOR' => [
@@ -697,12 +698,12 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_CENTERBOX_CARD_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Centerbox Product Card Background Color on Hover',
-                'configuration_value' => '#efefef',
+                'configuration_value' => '#f2f5f8',
                 'sort_order' => 5030,
             ],
             'BS5T_CENTERBOX_HEADER_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Centerbox Header</b> Background Color',
-                'configuration_value' => '#333333',
+                'configuration_value' => '#08425d',
                 'sort_order' => 5040,
             ],
             'BS5T_CENTERBOX_HEADER_TEXT_COLOR' => [
@@ -716,7 +717,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             //
             'BS5T_ADD_TO_CART_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Add-to-Cart Card</b> Background Color',
-                'configuration_value' => '#036811',
+                'configuration_value' => '#155c37',
                 'sort_order' => 6000,
 
             ],
@@ -728,19 +729,19 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_ADD_TO_CART_BORDER_COLOR' => [
                 'configuration_title' => 'Add-to-Cart Card Border Color',
-                'configuration_value' => '#036811',
+                'configuration_value' => '#155c37',
                 'sort_order' => 6020,
                 'added' => '3.1.2',
             ],
             'BS5T_BUTTON_IN_CART_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Add-to-Cart Button</b> Background Color',
-                'configuration_value' => '#036811',
+                'configuration_value' => '#155c37',
                 'sort_order' => 6030,
                 'added' => '3.1.2',
             ],
             'BS5T_BUTTON_IN_CART_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Add-to-Cart Button Background Color on Hover',
-                'configuration_value' => '#007e33',
+                'configuration_value' => '#0d4428',
                 'sort_order' => 6040,
                 'added' => '3.1.2',
             ],
@@ -758,13 +759,13 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_BUTTON_ADD_SELECTED_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Add-Selected Button</b> Background Color',
-                'configuration_value' => '#036811',
+                'configuration_value' => '#155c37',
                 'sort_order' => 6070,
                 'added' => '3.1.2',
             ],
             'BS5T_BUTTON_ADD_SELECTED_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Add-Selected Button Background Color on Hover',
-                'configuration_value' => '#007e33',
+                'configuration_value' => '#0d4428',
                 'sort_order' => 6080,
                 'added' => '3.1.2',
             ],
@@ -786,80 +787,80 @@ class ScriptedInstaller extends ScriptedInstallBase
             //
             'BS5T_CHECKOUT_PROGRESS_BAR_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Checkout 3-Page</b> Progress Bar Background Color',
-                'configuration_value' => '#036811',
+                'configuration_value' => '#155c37',
                 'sort_order' => 7000,
                 'added' => '3.5.2',
                 'set_default' => true,
             ],
             'BS5T_CHECKOUT_CONTINUE_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Checkout &quot;Continue&quot; Button</b> Background Color',
-                'configuration_value' => '#ffd814',
+                'configuration_value' => '#f4b400',
                 'sort_order' => 7100,
                 'added' => '3.5.2',
             ],
             'BS5T_CHECKOUT_CONTINUE_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Checkout &quot;Continue&quot; Button Background Color on Hover',
-                'configuration_value' => '#f7ca00',
+                'configuration_value' => '#dda200',
                 'sort_order' => 7120,
                 'added' => '3.5.2',
             ],
             'BS5T_CHECKOUT_CONTINUE_COLOR' => [
                 'configuration_title' => 'Checkout &quot;Continue&quot; Button Color',
-                'configuration_value' => '#0f1111',
+                'configuration_value' => '#14181d',
                 'sort_order' => 7140,
                 'added' => '3.5.2',
             ],
             'BS5T_CHECKOUT_CONTINUE_COLOR_HOVER' => [
                 'configuration_title' => 'Checkout &quot;Continue&quot; Button Color on Hover',
-                'configuration_value' => '#0f1111',
+                'configuration_value' => '#14181d',
                 'sort_order' => 7160,
                 'added' => '3.5.2',
             ],
             'BS5T_CHECKOUT_CONTINUE_BORDER_COLOR' => [
                 'configuration_title' => 'Checkout &quot;Continue&quot; Button Border Color',
-                'configuration_value' => '#fcd200',
+                'configuration_value' => '#f4b400',
                 'sort_order' => 7180,
                 'added' => '3.5.2',
             ],
             'BS5T_CHECKOUT_CONTINUE_BORDER_COLOR_HOVER' => [
                 'configuration_title' => 'Checkout &quot;Continue&quot; Button Border Color on Hover',
-                'configuration_value' => '#f2c200',
+                'configuration_value' => '#dda200',
                 'sort_order' => 7200,
                 'added' => '3.5.2',
             ],
             'BS5T_CHECKOUT_CONFIRM_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Checkout &quot;Confirm&quot; Button</b> Background Color',
-                'configuration_value' => '#ffd814',
+                'configuration_value' => '#f4b400',
                 'sort_order' => 7300,
                 'added' => '3.5.2',
             ],
             'BS5T_CHECKOUT_CONFIRM_BACKGROUND_COLOR_HOVER' => [
                 'configuration_title' => 'Checkout &quot;Confirm&quot; Button Background Color on Hover',
-                'configuration_value' => '#f7ca00',
+                'configuration_value' => '#dda200',
                 'sort_order' => 7320,
                 'added' => '3.5.2',
             ],
             'BS5T_CHECKOUT_CONFIRM_COLOR' => [
                 'configuration_title' => 'Checkout &quot;Confirm&quot; Button Color',
-                'configuration_value' => '#0f1111',
+                'configuration_value' => '#14181d',
                 'sort_order' => 7340,
                 'added' => '3.5.2',
             ],
             'BS5T_CHECKOUT_CONFIRM_COLOR_HOVER' => [
                 'configuration_title' => 'Checkout &quot;Confirm&quot; Button Color on Hover',
-                'configuration_value' => '#0f1111',
+                'configuration_value' => '#14181d',
                 'sort_order' => 7360,
                 'added' => '3.5.2',
             ],
             'BS5T_CHECKOUT_CONFIRM_BORDER_COLOR' => [
                 'configuration_title' => 'Checkout &quot;Confirm&quot; Button Border Color',
-                'configuration_value' => '#fcd200',
+                'configuration_value' => '#f4b400',
                 'sort_order' => 7380,
                 'added' => '3.5.2',
             ],
             'BS5T_CHECKOUT_CONFIRM_BORDER_COLOR_HOVER' => [
                 'configuration_title' => 'Checkout &quot;Confirm&quot; Button Border Color on Hover',
-                'configuration_value' => '#f2c200',
+                'configuration_value' => '#dda200',
                 'sort_order' => 7400,
                 'added' => '3.5.2',
             ],
@@ -869,7 +870,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             //
             'BS5T_SOLD_OUT_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Sold Out Button</b> Background Color',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#a01127',
                 'sort_order' => 7500,
                 'added' => '3.6.0',
             ],
@@ -881,7 +882,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_SOLD_OUT_BORDER_COLOR' => [
                 'configuration_title' => 'Sold Out Button Border Color',
-                'configuration_value' => '#a80000',
+                'configuration_value' => '#a01127',
                 'sort_order' => 7510,
                 'added' => '3.6.0',
             ],
@@ -891,21 +892,21 @@ class ScriptedInstaller extends ScriptedInstallBase
             //
             'BS5T_CAROUSEL_PREV_NEXT_COLOR' => [
                 'configuration_title' => '<b>Carousel</b> Prev/Next Icon Color',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#14181d',
                 'sort_order' => 8000,
                 'added' => '3.5.2',
                 'set_default' => true,
             ],
             'BS5T_CAROUSEL_PREV_NEXT_COLOR_HOVER' => [
                 'configuration_title' => 'Carousel Prev/Next Icon Color on Hover',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#08425d',
                 'sort_order' => 8100,
                 'added' => '3.5.2',
                 'set_default' => true,
             ],
             'BS5T_CAROUSEL_BANNER_INDICATORS_BACKGROUND_COLOR' => [
                 'configuration_title' => 'Carousel Indicators Background Color',
-                'configuration_value' => '#000000',
+                'configuration_value' => '#14181d',
                 'sort_order' => 8120,
                 'added' => '3.5.2',
                 'set_default' => true,
@@ -916,7 +917,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             //
             'BS5T_PRIMARY_ADDRESS_ADDRESS_BACKGROUND_COLOR' => [
                 'configuration_title' => '<b>Primary Address</b> Address Book Background Color',
-                'configuration_value' => '#036811',
+                'configuration_value' => '#155c37',
                 'sort_order' => 8500,
                 'added' => '3.5.2',
                 'set_default' => true,
@@ -930,7 +931,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_PRIMARY_ADDRESS_CARD_HEADER_BACKGROUND_COLOR' => [
                 'configuration_title' => 'Primary Address Card Header Background Color',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#08425d',
                 'sort_order' => 8520,
                 'added' => '3.5.2',
                 'set_default' => true,
@@ -944,7 +945,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             ],
             'BS5T_PRIMARY_ADDRESS_CARD_BORDER_COLOR' => [
                 'configuration_title' => 'Primary Address Card Border Color',
-                'configuration_value' => '#13607c',
+                'configuration_value' => '#08425d',
                 'sort_order' => 8540,
                 'added' => '3.5.2',
                 'set_default' => true,
@@ -957,12 +958,12 @@ class ScriptedInstaller extends ScriptedInstallBase
         // is added, removed or updated.  Initially added for Bootstrap v3.5.2, note that
         // its setting might not be the same as the base template's version!
         //
-        define('BS5T_BOOTSTRAP4_COLORS_CURRENT_VERSION', '3.8.0');
+        define('BS5T_BOOTSTRAP4_COLORS_CURRENT_VERSION', '1.0.0');
 
         // -----
         // Determine the configuration-group-id for the template's color settings.
         //
-        $cgi = $this->getOrCreateConfigGroupId('ZCA Bootstrap Colors', 'ZCA Bootstrap Colors', null);
+        $cgi = $this->getOrCreateConfigGroupId('Bootstrap 5 Template Colors', 'Bootstrap 5 Template Colors', null);
         $this->executeInstallerSql(
             "UPDATE " . TABLE_CONFIGURATION_GROUP . "
                 SET visible = 0
@@ -976,18 +977,15 @@ class ScriptedInstaller extends ScriptedInstallBase
         // then any colors added on or after v3.5.2 will be added with a 'not-set' value to enable a
         // site to choose the best color for their store's color-scheme prior to use on the storefront.
         //
-        $install_check = $this->executeInstallerSelectQuery(
-            "SELECT *
-               FROM " . TABLE_CONFIGURATION . "
-              WHERE configuration_group_id = $cgi
-              LIMIT 1"
-        );
-        $already_installed = !$install_check->EOF;
+        // Bootstrap 5 Template: every color starts at its palette default (tools/palette.php
+        // checks them against WCAG AAA). The forked template's "newly-added colors start as
+        // not-set on an upgrade" rule served its own v3.x upgrade history, which this package
+        // does not have; its 'added' / 'set_default' entries are inert here.
+        //
         foreach ($zca_bc_colors as $key => $values) {
             $default_value = $values['configuration_value'];
-            $added_version = (($values['added'] ?? '0.0.0') >= '3.5.2') ? (' (Added in v'. $values['added'] . ')') : '';
-            $default_color = ($already_installed === true && $added_version !== '' && empty($values['set_default'])) ? 'not-set' : $default_value;
-            $description = "Default: $default_value.$added_version";
+            $default_color = $default_value;
+            $description = "Default: $default_value.";
 
             $this->executeInstallerSql(
                 "INSERT IGNORE INTO " . TABLE_CONFIGURATION . "
@@ -1023,7 +1021,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             "INSERT INTO " . TABLE_CONFIGURATION . "
                 (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, date_added, sort_order, set_function)
              VALUES
-                ('Bootstrap Colors Version', 'BS5T_BOOTSTRAP_COLORS_VERSION', '" . BS5T_BOOTSTRAP4_COLORS_CURRENT_VERSION . "', 'Displays the current version of the <em>ZCA Bootstrap Colors</em> tool.', 6, now(), 0, 'zen_cfg_read_only(')"
+                ('Bootstrap Colors Version', 'BS5T_BOOTSTRAP_COLORS_VERSION', '" . BS5T_BOOTSTRAP4_COLORS_CURRENT_VERSION . "', 'Displays the current version of the <em>Bootstrap 5 Colors</em> tool.', 6, now(), 0, 'zen_cfg_read_only(')"
         );
         $this->executeInstallerSql(
             "UPDATE " . TABLE_CONFIGURATION . "

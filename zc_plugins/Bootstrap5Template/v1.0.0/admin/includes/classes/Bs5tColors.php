@@ -33,7 +33,7 @@ class Bs5tColors
         $sqlGroup =
             "SELECT configuration_group_id
                FROM " . TABLE_CONFIGURATION_GROUP . "
-              WHERE configuration_group_title = 'ZCA Bootstrap Colors'";
+              WHERE configuration_group_title = 'Bootstrap 5 Template Colors'";
         $groupID = $this->db->Execute($sqlGroup, 1);
         $this->groupId = ($groupID->EOF) ? null : (int)$groupID->fields['configuration_group_id'];
         if ($this->groupId === null) {

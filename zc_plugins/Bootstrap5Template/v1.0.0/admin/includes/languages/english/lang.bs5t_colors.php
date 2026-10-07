@@ -10,7 +10,7 @@
  * BOOTSTRAP v4.0.0
  */
 return [
-    'HEADING_TITLE' => 'ZCA Bootstrap Colors',
+    'HEADING_TITLE' => 'Bootstrap 5 Colors',
     'HEADING_SUBTITLE' => 'Currently editing colors for the %s template.',
 
     'TEXT_NOTES' => ' Notes:',
@@ -56,8 +56,8 @@ return [
     'UPLOAD_FILE_PROCESSED_ALL_OK' => 'File Processed; all %u updates successful.',
     'UPLOAD_FILE_PROCESSED_SOME_OK' => 'File Processed; %1$u out of %2$u updates successful.',
 
-    'MISSING_CONFIGURATION' => 'ZCA Bootstrap Colors configuration not found.',
-    'ERROR_NO_BOOTSTRAP_TEMPLATES' => 'No bootstrap templates were found. The <em>ZCA Bootstrap Colors</em> tool cannot be used.',
+    'MISSING_CONFIGURATION' => 'Bootstrap 5 Colors configuration not found.',
+    'ERROR_NO_BOOTSTRAP_TEMPLATES' => 'No bootstrap templates were found. The <em>Bootstrap 5 Colors</em> tool cannot be used.',
     'NO_CSV_FILE' => 'CSV File not specified or empty.',
     'CSV_FILE_MALFORMED' => 'CSV file malformed.',
 ];

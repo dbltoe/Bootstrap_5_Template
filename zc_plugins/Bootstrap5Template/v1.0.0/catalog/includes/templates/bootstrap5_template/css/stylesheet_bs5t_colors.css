@@ -1,3 +1,49 @@
+/*
+ * Bootstrap's own variables, fed from the template's color settings (and, for the few
+ * Bootstrap internals the settings do not cover, from the default "Harbor" palette --
+ * see tools/palette.php, which checks every pairing against WCAG AAA). This is what lets
+ * Bootstrap components (links, .text-*, .bg-primary, alerts, focus rings, form text)
+ * follow the colors chosen in Tools > Bootstrap Colors. The fallbacks after each var()
+ * are the palette defaults, used only when a setting is 'not-set'.
+ */
+:root {
+    --bs-body-color: var(--bs5t_body_text_color, #14181d);
+    --bs-body-color-rgb: var(--bs5t_body_text_color_rgb, 20, 24, 29);
+    --bs-body-bg: var(--bs5t_body_background_color, #ffffff);
+    --bs-body-bg-rgb: var(--bs5t_body_background_color_rgb, 255, 255, 255);
+    --bs-emphasis-color: var(--bs5t_body_text_color, #14181d);
+    --bs-emphasis-color-rgb: var(--bs5t_body_text_color_rgb, 20, 24, 29);
+
+    --bs-link-color: var(--bs5t_button_link_color, #08425d);
+    --bs-link-color-rgb: var(--bs5t_button_link_color_rgb, 8, 66, 93);
+    --bs-link-hover-color: var(--bs5t_button_link_color_hover, #06324a);
+    --bs-link-hover-color-rgb: var(--bs5t_button_link_color_hover_rgb, 6, 50, 74);
+
+    --bs-primary: var(--bs5t_button_background_color, #08425d);
+    --bs-primary-rgb: var(--bs5t_button_background_color_rgb, 8, 66, 93);
+    --bs-focus-ring-color: rgba(var(--bs-primary-rgb), .4);
+
+    /* Bootstrap's defaults for these reach only ~4.5:1 (AA). Palette values, all >= 7:1. */
+    --bs-secondary-color: #3d4752;
+    --bs-secondary-color-rgb: 61, 71, 82;
+    --bs-code-color: #a01127;
+    --bs-danger: #a01127;
+    --bs-danger-rgb: 160, 17, 39;
+    --bs-success: #155c37;
+    --bs-success-rgb: 21, 92, 55;
+    --bs-secondary-bg: #e3e9ef;
+    --bs-tertiary-bg: #f2f5f8;
+    --bs-border-color: #c3ccd5;
+
+    /* Form-field outlines must reach 3:1 against the page (WCAG 1.4.11); #c3ccd5 does not. */
+    --bs5t-input-border-color: #6b7784;
+}
+.form-control,
+.form-select,
+.form-check-input {
+    border-color: var(--bs5t-input-border-color);
+}
+
 body {
     color: var(--bs5t_body_text_color);
     background-color: var(--bs5t_body_background_color);
@@ -31,6 +77,13 @@ span.alert {
     color: var(--bs5t_button_text_color_hover);
     background-color: var(--bs5t_button_background_color_hover);
     border-color: var(--bs5t_button_border_color_hover);
+}
+/* A .btn-link is a link that behaves like a button (the header search button); keep
+   it a link rather than giving it the button fill above. */
+.btn.btn-link,
+.btn.btn-link:hover {
+    background-color: transparent;
+    border-color: transparent;
 }
 
 #headerWrapper {

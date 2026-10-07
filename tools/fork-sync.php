@@ -70,6 +70,10 @@ $contentMap = [
     // Not after a slash: leaves documentation URLs such as w3schools.com/bootstrap4/ alone.
     '#(?<!/)\bbootstrap4\b#'               => 'bootstrap5_template',
     "/'Bootstrap Template Settings'/"     => "'Bootstrap 5 Template Settings'",
+    // Config groups are found BY TITLE (installer and the admin colors tool), so a shared
+    // title means shared rows: lat9's colors would show in our tool, and its installer
+    // would read ours as an upgrade.
+    "/'ZCA Bootstrap Colors'/"            => "'Bootstrap 5 Template Colors'",
 
     // Functions (a duplicate declaration is a fatal).
     '/\bis_bootstrap_template\b/'         => 'bs5t_template_active',
