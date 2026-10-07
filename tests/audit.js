@@ -12,7 +12,7 @@
         return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.opacity !== '0'; };
     const fails = new Map();
     for (const el of document.querySelectorAll('body *')) {
-        if (!visible(el) || el.closest('.visually-hidden, .modal:not(.show), .dropdown-menu:not(.show), .collapse:not(.show), .carousel-item:not(.active)')) continue;
+        if (!visible(el) || el.closest('.visually-hidden, .modal:not(.show), .dropdown-menu:not(.show), .carousel-item:not(.active)')) continue;
         const txt = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join(' ').trim();
         if (!txt) continue;
         const s = getComputedStyle(el); const fg = parse(s.color); const bg = bgOf(el); if (!fg || !bg) continue;
@@ -23,6 +23,23 @@
             const key = s.color + ' on rgb(' + bg.slice(0, 3).join(', ') + ')';
             const id = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList.length ? '.' + [...el.classList].slice(0, 3).join('.') : '');
             if (!fails.has(key)) fails.set(key, { ratio: +ratio.toFixed(2), need, n: 0, sample: txt.slice(0, 40), el: id });
+            fails.get(key).n++;
+        }
+    }
+    // Icon-only controls (no text node anywhere, an <i>/<svg> glyph) are skipped above, which
+    // let a white magnifier sit on the gold extra-button background (1.9:1) unnoticed. The
+    // glyph is graphics, so it is held to 4.5:1, the AAA large-text level, against what
+    // the control itself paints behind it.
+    for (const el of document.querySelectorAll('a, button')) {
+        if (!visible(el) || el.innerText.trim() || el.closest('.modal:not(.show), .dropdown-menu:not(.show), .carousel-item:not(.active)')) continue;
+        const glyph = el.querySelector('i, svg');
+        if (!glyph || !visible(glyph)) continue;
+        const fg = parse(getComputedStyle(glyph).color); const bg = bgOf(el); if (!fg || !bg) continue;
+        const L1 = lum(fg), L2 = lum(bg); const ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+        if (ratio < 4.5) {
+            const key = 'icon ' + getComputedStyle(glyph).color + ' on rgb(' + bg.slice(0, 3).join(', ') + ')';
+            const id = el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList.length ? '.' + [...el.classList].slice(0, 3).join('.') : '');
+            if (!fails.has(key)) fails.set(key, { ratio: +ratio.toFixed(2), need: 4.5, n: 0, sample: el.getAttribute('aria-label') || '(icon)', el: id });
             fails.get(key).n++;
         }
     }

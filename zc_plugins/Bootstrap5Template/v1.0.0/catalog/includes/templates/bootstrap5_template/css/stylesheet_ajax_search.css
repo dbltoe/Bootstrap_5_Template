@@ -3,13 +3,18 @@
  * variables, so the results follow the palette and dark mode. Hover and keyboard focus
  * change color and shadow only; nothing moves.
  */
+/* The icon is a .btn (a button opens a modal), but it must look like the navbar's links:
+   "nav.navbar .btn" would otherwise paint it with the extra-button colors. Same colors as
+   "nav.navbar a.nav-link", at rest and on hover. */
 #search-icon {
-    color: var(--bs-navbar-color);
+    color: var(--bs5t_header_navbar_link_color);
+    background-color: transparent;
     border: 0;
 }
 #search-icon:hover,
 #search-icon:focus-visible {
-    color: var(--bs-navbar-hover-color);
+    color: var(--bs5t_header_navbar_link_color_hover);
+    background-color: var(--bs5t_header_navbar_link_background_color_hover);
 }
 
 .sugg-item {
