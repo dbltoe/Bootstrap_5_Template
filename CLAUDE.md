@@ -58,6 +58,8 @@ Open:
    admin texts, settings descriptions, recommended-settings notice rebuilt for 3.0.0). Credit to lat9/
    rbarbour kept in manifest, template_info, file headers and the slider-setting wiki link.
 4. Admin colors tool: rework onto CSS variables / live preview (Pro candidate).
+4a. Polish: core's tpl_manufacturers_select / record_companies_select / music_genres_select label with
+   BS4 `sr-only` (hidden correctly by the compat CSS). Override the three with `visually-hidden`.
 5. OPC: DONE 2026-10-07 with OPC v2.7.0 in the sandbox (files listed in F:\zcbs5\opc-2.7.0-files.txt):
    guest checkout end to end in the browser (order #12), AJAX shipping/total update, layouts at 375 and
    1280, audits clean. Added the one missing override, tpl_modules_checkout_one_shipping.php (OPC's
