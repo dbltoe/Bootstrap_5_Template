@@ -17,7 +17,7 @@ if ($is_virtual_order === true) {
     echo zen_draw_hidden_field('shipping', $_SESSION['shipping']['id']) . PHP_EOL;
 } else {
 ?>
-    <h4 class="card-header"><?= TABLE_HEADING_SHIPPING_METHOD ?></h4>
+    <h2 class="card-header h4"><?= TABLE_HEADING_SHIPPING_METHOD ?></h2>
     <div class="card-body">
 <?php
     if (zen_count_shipping_modules() > 0) {

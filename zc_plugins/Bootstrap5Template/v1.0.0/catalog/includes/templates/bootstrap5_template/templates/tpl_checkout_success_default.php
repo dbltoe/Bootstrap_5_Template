@@ -117,9 +117,9 @@ if ($flag_show_products_notification === true) {
 ?>
 <!--bof product notifications card-->
     <div id="productNotifications-card" class="card mb-3">
-        <h4 id="productNotifications-card-header" class="card-header">
+        <h2 id="productNotifications-card-header" class="card-header h4">
             <?= TEXT_NOTIFY_PRODUCTS ?>
-        </h4>
+        </h2>
         <div id="productNotifications-card-body" class="card-body p-3">
             <?= zen_draw_form('order', zen_href_link(FILENAME_ACCOUNT_NOTIFICATIONS, 'action=notify', 'SSL')) ?>
 <?php

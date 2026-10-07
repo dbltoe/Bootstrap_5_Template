@@ -24,7 +24,7 @@ if ($is_virtual_order === true) {
     }
 ?>
 <div id="checkoutOneShipto" class="card mb-3">
-    <h4 class="card-header"><?= TITLE_SHIPPING_ADDRESS ?></h4>
+    <h2 class="card-header h4"><?= TITLE_SHIPPING_ADDRESS ?></h2>
     <div class="card-body">
 <?php
     $opc_address_type = 'ship';

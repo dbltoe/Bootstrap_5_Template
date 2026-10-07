@@ -49,7 +49,7 @@ if ($shipping_module_available) {
         foreach ($current_selection['fields'] as $current_field) {
 ?>
 <div class="checkoutOne<?= ucfirst($ot_class) ?> card mb-3">
-    <h4 class="card-header"><?= $current_selection['module'] ?></h4>
+    <h2 class="card-header h4"><?= $current_selection['module'] ?></h2>
     <div class="card-body">
         <?= $current_selection['redeem_instructions'] ?>
         <div class="gvBal larger">

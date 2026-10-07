@@ -26,8 +26,11 @@ Forked from lat9's ZCA Bootstrap, branch `encapsulation`, package `zc_plugins/Bo
   log was written. Run it after ANY installer edit and before every build: a bad statement does not
   stop a ZC install, and a \x27 in the settings SQL reached _test300 on 2026-10-07 that way), `sweep.ps1` (27 storefront pages:
   status, body marker, log delta), `checkout-flow.ps1` (login → account pages → cart → checkout →
-  order → history), `audit.js` (in-browser contrast/overflow/BS4-class audit; served from the
-  sandbox as `/bs5t-audit.js`).
+  order → history; with OPC enabled it detects the checkout_one redirect and orders through OPC),
+  `audit.js` (in-browser contrast/overflow/BS4-class/heading/landmark/target audit; served from the
+  sandbox as `/bs5t-audit.js` -- a COPY, re-copy it after editing tests/audit.js).
+  Headings: page title is the only <h1>; card headers are one level below what contains them, with
+  the old size kept as a class (`<h2 class="card-header h4">`). Never pick a heading tag for its size.
 
 ## Isolation rules (why the renames exist)
 ZC 3.0.0 runs EVERY installed plugin's auto_loaders/functions/observers whatever template is active.

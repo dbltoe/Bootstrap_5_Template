@@ -8,7 +8,7 @@
 //
 ?>
 <div id="checkoutComments" class="card mb-3">
-    <h4 class="card-header"><?php echo TABLE_HEADING_COMMENTS; ?></h4>
+    <h2 class="card-header h4"><?php echo TABLE_HEADING_COMMENTS; ?></h2>
     <div class="card-body">
         <?php echo zen_draw_textarea_field('comments', '45', '3'); ?>
     </div>

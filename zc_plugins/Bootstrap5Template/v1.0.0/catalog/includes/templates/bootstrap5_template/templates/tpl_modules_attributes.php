@@ -17,6 +17,12 @@
 <?php if ($zv_display_select_option > 0) { ?>
 <h2 id="attributes-card-header" class="card-header"><?php echo TEXT_PRODUCT_OPTIONS; ?></h2>
 <?php } // show please select unless all are readonly ?>
+<?php
+// -----
+// An option's comment heading sits under the card's <h2> when that is shown, else at <h2> itself.
+//
+$bs5t_comment_tag = ($zv_display_select_option > 0) ? 'h3' : 'h2';
+?>
 
 <div id="attributes-card-body" class="card-body p-3">
 <?php
@@ -27,7 +33,7 @@
   if ($options_comment[$i] != '' and $options_comment_position[$i] == '0') {
 ?>
 
-<h5><?php echo $options_comment[$i]; ?></h5>
+<<?= $bs5t_comment_tag ?> class="h5"><?php echo $options_comment[$i]; ?></<?= $bs5t_comment_tag ?>>
 <?php
   }
 ?>

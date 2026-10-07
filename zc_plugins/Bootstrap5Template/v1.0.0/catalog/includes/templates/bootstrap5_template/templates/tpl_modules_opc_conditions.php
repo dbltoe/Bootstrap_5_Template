@@ -14,7 +14,7 @@ if ($shipping_module_available === true && $display_payment_block === true) {
     if ($_SESSION['opc']->isGuestCheckout() && zen_config('DISPLAY_PRIVACY_CONDITIONS') === 'true') {
 ?>
 <div id="privacy-div" class="card mb-3">
-    <h4 class="card-header"><?= TABLE_HEADING_PRIVACY_CONDITIONS ?></h4>
+    <h2 class="card-header h4"><?= TABLE_HEADING_PRIVACY_CONDITIONS ?></h2>
     <div class="card-body">
         <div class="information mb-2"><?= TEXT_PRIVACY_CONDITIONS_DESCRIPTION ?></div>
         <div class="form-check">
@@ -29,7 +29,7 @@ if ($shipping_module_available === true && $display_payment_block === true) {
     if (zen_config('DISPLAY_CONDITIONS_ON_CHECKOUT') === 'true') {
 ?>
 <div id="conditions-div" class="card mb-3">
-    <h4 class="card-header"><?= TABLE_HEADING_CONDITIONS ?></h4>
+    <h2 class="card-header h4"><?= TABLE_HEADING_CONDITIONS ?></h2>
     <div class="card-body">
         <div class="mb-2"><?= TEXT_CONDITIONS_DESCRIPTION ?></div>
         <div class="form-check">

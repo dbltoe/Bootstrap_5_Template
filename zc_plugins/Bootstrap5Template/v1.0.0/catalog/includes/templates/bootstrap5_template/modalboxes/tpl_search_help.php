@@ -16,7 +16,7 @@
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title" id="searchHelpModalLabel"><?php echo TEXT_SEARCH_HELP_LINK; ?></h5>
+        <h2 class="modal-title h5" id="searchHelpModalLabel"><?php echo TEXT_SEARCH_HELP_LINK; ?></h2>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo TEXT_MODAL_CLOSE; ?>"></button>
       </div>
       <div class="modal-body">

@@ -24,7 +24,7 @@ if ($messageStack->size('create_account') > 0) {
 if (zen_config('DISPLAY_PRIVACY_CONDITIONS') === 'true') {
 ?>
     <div class="card mb-3 w-100">
-        <h4 class="card-header"><?= TABLE_HEADING_PRIVACY_CONDITIONS ?></h4>
+        <h2 class="card-header h4"><?= TABLE_HEADING_PRIVACY_CONDITIONS ?></h2>
         <div class="card-body">
             <div class="information"><?= TEXT_PRIVACY_CONDITIONS_DESCRIPTION ?></div>
             <div class="form-check mb-3 mt-2">
@@ -40,7 +40,7 @@ if (zen_config('ACCOUNT_COMPANY') === 'true') {
     $company_field_length = zen_set_field_length(TABLE_ADDRESS_BOOK, 'entry_company', '40');
 ?>
     <div class="card mb-3">
-        <h4 class="card-header"><?= CATEGORY_COMPANY ?></h4>
+        <h2 class="card-header h4"><?= CATEGORY_COMPANY ?></h2>
         <div class="card-body">
             <label class="inputLabel" for="company"><?= ENTRY_COMPANY ?></label>
             <?= zen_draw_input_field('company', '', $company_field_length . ' id="company" placeholder="' . ENTRY_COMPANY_TEXT . '"'. ((int)zen_config('ENTRY_COMPANY_MIN_LENGTH') > 0 ? ' required' : '')) ?>
@@ -50,7 +50,7 @@ if (zen_config('ACCOUNT_COMPANY') === 'true') {
 }
 ?>
     <div class="card mb-3">
-        <h4 class="card-header"><?= HEADING_CONTACT_DETAILS ?></h4>
+        <h2 class="card-header h4"><?= HEADING_CONTACT_DETAILS ?></h2>
         <div class="card-body">
 <?php
 if (zen_config('ACCOUNT_GENDER') === 'true') {
@@ -108,7 +108,7 @@ if ($display_nick_field === true) {
     </div>
 
     <div class="card mb-3">
-        <h4 class="card-header"><?= TABLE_HEADING_LOGIN_DETAILS ?></h4>
+        <h2 class="card-header h4"><?= TABLE_HEADING_LOGIN_DETAILS ?></h2>
         <div class="card-body">
             <label class="inputLabel" for="email-address"><?= ENTRY_EMAIL_ADDRESS ?></label>
 <?php
@@ -144,7 +144,7 @@ echo zen_draw_password_field('password', '', $password_field_length . ' id="pass
 if (zen_config('ACCOUNT_NEWSLETTER_STATUS') !== '0') {
 ?>
     <div class="card mb-3">
-        <h4 class="card-header"><?= ENTRY_EMAIL_PREFERENCE ?></h4>
+        <h2 class="card-header h4"><?= ENTRY_EMAIL_PREFERENCE ?></h2>
         <div class="card-body">
             <div class="form-check">
                 <?= zen_draw_checkbox_field('newsletter', '1', $newsletter, 'id="newsletter-checkbox"') ?>
@@ -159,7 +159,7 @@ if (zen_config('ACCOUNT_NEWSLETTER_STATUS') !== '0') {
 if (zen_config('CUSTOMERS_REFERRAL_STATUS') === '2') {
 ?>
     <div class="card mb-3">
-        <h4 class="card-header"><?= TABLE_HEADING_REFERRAL_DETAILS ?></div>
+        <h2 class="card-header h4"><?= TABLE_HEADING_REFERRAL_DETAILS ?></h2>
         <div class="card-body">
             <label class="inputLabel" for="customers_referral"><?= ENTRY_CUSTOMERS_REFERRAL ?></label>
             <?= zen_draw_input_field('customers_referral', '', zen_set_field_length(TABLE_CUSTOMERS, 'customers_referral', '15') . ' id="customers_referral"') ?>

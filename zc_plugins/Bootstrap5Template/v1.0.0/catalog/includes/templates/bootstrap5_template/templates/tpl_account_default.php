@@ -25,7 +25,7 @@ if ($messageStack->size('account') > 0) {
 <!--bof my account card links-->
         <div class="col-12 col-sm">
         <div id="myAccount-card" class="card h-100">
-            <h4 id="myAccount-card-header" class="card-header"><?= MY_ACCOUNT_TITLE ?></h4>
+            <h2 id="myAccount-card-header" class="card-header h4"><?= MY_ACCOUNT_TITLE ?></h2>
             <div id="myAccount-card-body" class="card-body p-3">
                 <ul id="myAccount-list-group" class="list-group list-group-flush">
                     <li class="list-group-item">
@@ -48,7 +48,7 @@ if ((int)zen_config('ACCOUNT_NEWSLETTER_STATUS') > 0 || zen_config('CUSTOMERS_PR
 <!--bof email notifications card links-->
         <div class="col-12 col-sm">
         <div id="emailNotifications-card" class="card h-100">
-            <h4 id="emailNotifications-card-header" class="card-header"><?= EMAIL_NOTIFICATIONS_TITLE ?></h4>
+            <h2 id="emailNotifications-card-header" class="card-header h4"><?= EMAIL_NOTIFICATIONS_TITLE ?></h2>
             <div id="emailNotifications-card-body" class="card-body p-3">
                 <ul id="emailNotifications-list-group" class="list-group list-group-flush">
 <?php
@@ -87,7 +87,7 @@ if (count($ordersArray) !== 0) {
 ?>
 <!--bof previous orders card -->
     <div id="previousOrders-card" class="card mb-3">
-        <h4 id="previousOrders-card-header" class="card-header"><?= OVERVIEW_PREVIOUS_ORDERS ?></h4>
+        <h2 id="previousOrders-card-header" class="card-header h4"><?= OVERVIEW_PREVIOUS_ORDERS ?></h2>
         <div id="previousOrders-card-body" class="card-body p-3">
             <div id="previousOrders-helpLink" class="helpLink text-end p-3">
                 <a href="<?= zen_href_link(FILENAME_ACCOUNT_HISTORY, '', 'SSL') ?>"><?= OVERVIEW_SHOW_ALL_ORDERS ?></a>

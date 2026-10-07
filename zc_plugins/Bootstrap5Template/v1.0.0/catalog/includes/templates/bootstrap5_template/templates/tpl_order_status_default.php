@@ -172,7 +172,7 @@ if (isset($order)) {
 ?>
                 <div class="col-12 col-sm">
                 <div id="myAccountShipInfo" class="card h-100">
-                    <h5 class="card-header"><?= HEADING_SHIPPING_METHOD ?></h5>
+                    <h3 class="card-header h5"><?= HEADING_SHIPPING_METHOD ?></h3>
                     <div class="card-body">
                         <div><?= $order->info['shipping_method'] ?></div>
                     </div>
@@ -185,7 +185,7 @@ if (isset($order)) {
 ?>
                 <div class="col-12 col-sm">
                 <div id="myAccountPaymentInfo" class="card h-100">
-                    <h5 class="card-header"><?= HEADING_PAYMENT_METHOD ?></h5>
+                    <h3 class="card-header h5"><?= HEADING_PAYMENT_METHOD ?></h3>
                     <div class="card-body">
                         <div><?= $order->info['payment_method'] ?></div>
                     </div>

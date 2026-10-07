@@ -8,7 +8,7 @@
 //
 ?>
 <div id="checkoutOneBillto" class="card mb-3<?php echo ($flagDisablePaymentAddressChange) ? ' opc-base' : ''; ?>">
-    <h4 class="card-header" id="opc-billing-title"><?php echo ($shipping_billing) ? TITLE_BILLING_SHIPPING_ADDRESS : TITLE_BILLING_ADDRESS; ?></h4>
+    <h2 class="card-header h4" id="opc-billing-title"><?php echo ($shipping_billing) ? TITLE_BILLING_SHIPPING_ADDRESS : TITLE_BILLING_ADDRESS; ?></h2>
     <div class="card-body">
 
 <?php

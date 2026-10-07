@@ -38,7 +38,7 @@ if ($reviews_split->number_of_rows > 0) {
             <?= sprintf(TEXT_REVIEW_DATE_ADDED, zen_date_short($review['date_added'])) ?>
         </div>
         <div id="review<?= $reviews_id ?>-card-body" class="card-body">
-            <h1 id="review<?= $reviews_id ?>-productName" class="productName"><?= $review['products_name'] ?></h1>
+            <h2 id="review<?= $reviews_id ?>-productName" class="productName h1"><?= $review['products_name'] ?></h2>
 
             <div class="row">
                 <div class="col-sm text-center">

@@ -21,7 +21,7 @@ if ($_SESSION['opc']->isGuestCheckout()) {
     $dob_value = $_SESSION['opc']->getGuestDateOfBirth();
 ?>
 <div id="checkoutOneGuestInfo" class="card mb-3">
-    <h4 class="card-header"><?= TITLE_CONTACT_INFORMATION ?></h4>
+    <h2 class="card-header h4"><?= TITLE_CONTACT_INFORMATION ?></h2>
     <div class="card-body">
         <p><?= TEXT_CONTACT_INFORMATION ?></p>
 

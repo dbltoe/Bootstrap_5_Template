@@ -12,16 +12,24 @@
 ?>
 <div id="gvFaqDefault" class="centerColumn">
 <?php
-// only show when there is a GV balance
+// only show when there is a GV balance.  That box comes first, so the page's <h1> is then
+// given to screen readers ahead of it and the FAQ card's header becomes an <h2>.
+$bs5t_faq_tag = 'h1';
+$bs5t_faq_sub_tag = 'h2';
 if (!empty($customer_has_gv_balance)) {
+    $bs5t_faq_tag = 'h2';
+    $bs5t_faq_sub_tag = 'h3';
+?>
+    <h1 class="visually-hidden"><?= HEADING_TITLE ?></h1>
+<?php
     require $template->get_template_dir('tpl_modules_send_or_spend.php', DIR_WS_TEMPLATE, $current_page_base, 'templates') . '/tpl_modules_send_or_spend.php';
 }
 ?>
     <div id="giftCertificateFaq-card" class="card mb-3">
-        <h4 id="giftCertificateFaq-card-header" class="card-header"><?= HEADING_TITLE ?></h4>
+        <<?= $bs5t_faq_tag ?> id="giftCertificateFaq-card-header" class="card-header h4"><?= HEADING_TITLE ?></<?= $bs5t_faq_tag ?>>
         <div id="giftCertificateFaq-card-body" class="card-body p-3"> 
             <div id="giftCertificateFaq-content" class="content"><?= TEXT_INFORMATION ?></div>
-            <h2 id="giftCertificateFaq-subHeading" class="pageSubHeading"><?= $subHeadingTitle ?></h2>
+            <<?= $bs5t_faq_sub_tag ?> id="giftCertificateFaq-subHeading" class="pageSubHeading h2"><?= $subHeadingTitle ?></<?= $bs5t_faq_sub_tag ?>>
             <div id="giftCertificateFaq-content-two" class="content"><?= $subHeadingText ?></div>
             <div id="giftCertificateFaq-btn-toolbar" class="btn-toolbar my-3" role="toolbar">
                 <?= bs5t_back_link() ?>
@@ -30,7 +38,7 @@ if (!empty($customer_has_gv_balance)) {
     </div>
 
     <div id="giftCertificateRedemption-card" class="card">
-        <h4 id="giftCertificateRedemption-card-header" class="card-header"><?= TEXT_GV_REDEEM_INFO ?></h4>
+        <h2 id="giftCertificateRedemption-card-header" class="card-header h4"><?= TEXT_GV_REDEEM_INFO ?></h2>
         <div id="giftCertificateRedemption-card-body" class="card-body">
             <form action="<?= zen_href_link(FILENAME_GV_REDEEM, '', 'NONSSL', false) ?>" method="get">
                 <?= zen_draw_hidden_field('main_page', FILENAME_GV_REDEEM) . zen_draw_hidden_field('goback', 'true') . zen_hide_session_id() ?>

@@ -17,7 +17,7 @@
 if ($shipping_module_available === true && $display_payment_block === true) {
 ?>
 <div id="checkoutPaymentMethod" class="card mb-3">
-    <h4 class="card-header"><?= TABLE_HEADING_PAYMENT_METHOD ?></h4>
+    <h2 class="card-header h4"><?= TABLE_HEADING_PAYMENT_METHOD ?></h2>
     <div class="card-body">
 <?php 
     // ** BEGIN PAYPAL EXPRESS CHECKOUT **

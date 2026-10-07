@@ -16,15 +16,15 @@ bs5t_load_language_for_modal('info_shopping_cart');
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" id="cartHelpModalLabel"><?php echo HEADING_TITLE_CART_MODAL; ?></h5>
+                <h2 class="modal-title h5" id="cartHelpModalLabel"><?php echo HEADING_TITLE_CART_MODAL; ?></h2>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo TEXT_MODAL_CLOSE; ?>"></button>
             </div>
             <div class="modal-body">
-                <h2><?php echo SUB_HEADING_TITLE_1; ?></h2>
+                <h3 class="h2"><?php echo SUB_HEADING_TITLE_1; ?></h3>
                 <p><?php echo SUB_HEADING_TEXT_1; ?></p>
-                <h2><?php echo SUB_HEADING_TITLE_2; ?></h2>
+                <h3 class="h2"><?php echo SUB_HEADING_TITLE_2; ?></h3>
                 <p><?php echo SUB_HEADING_TEXT_2; ?></p>
-                <h2><?php echo SUB_HEADING_TITLE_3; ?></h2>
+                <h3 class="h2"><?php echo SUB_HEADING_TITLE_3; ?></h3>
                 <p><?php echo SUB_HEADING_TEXT_3; ?></p>
             </div>
             <div class="modal-footer">

@@ -45,7 +45,7 @@ if ($offer_account_creation) {
                         <?= zen_draw_password_field('confirmation', '', 'id="password-confirm" autocomplete="off" placeholder="' . ENTRY_PASSWORD_CONFIRMATION_TEXT . '"') ?>
                     </div>
                 </div>
-                <h3><?= ENTRY_EMAIL_PREFERENCE ?></h3>
+                <h2 class="h3"><?= ENTRY_EMAIL_PREFERENCE ?></h2>
 <?php
     if (zen_config('ACCOUNT_NEWSLETTER_STATUS') !== '0') {
 ?>

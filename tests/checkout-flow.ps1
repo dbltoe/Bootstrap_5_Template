@@ -3,6 +3,8 @@
     Logged-in storefront flow on the zcbs5 sandbox: login, account pages, cart with an
     item, then checkout shipping -> payment -> confirmation -> success (a real order in
     the sandbox database), checking each page's body id, completeness and log delta.
+    When One-Page Checkout is installed and enabled, the checkout pages redirect to
+    checkout_one; the flow detects that and orders through checkout_one instead.
 
 .DESCRIPTION
     Credentials come from F:\zcbs5\test-customer.env (a generated sandbox-only password).
@@ -98,17 +100,52 @@ $h = Step 'add_to_cart' "/index.php?main_page=product_info&products_id=$ProductI
 Show $h; $h = $h[-1]
 if ($h -notmatch 'cartQuantity|cart_quantity\[\]') { '      cart appears empty after add'; $script:fail++ }
 
-# Checkout.
-$h = Step 'checkout_shipping' '/index.php?main_page=checkout_shipping' 'id="checkoutshippingBody"' $null; Show $h; $h = $h[-1]
-Show (Step 'checkout_ship_address' '/index.php?main_page=checkout_shipping_address' 'id="checkoutshippingaddressBody"' $null)
-$h = Step 'checkout_payment' '/index.php?main_page=checkout_shipping' 'id="checkoutpaymentBody"' @{
-    action = 'process'; shipping = $Shipping; comments = ''; securityToken = (Token $h) }
-Show $h; $h = $h[-1]
-Show (Step 'checkout_pay_address' '/index.php?main_page=checkout_payment_address' 'id="checkoutpaymentaddressBody"' $null)
-$h = (Step 'checkout_payment_get' '/index.php?main_page=checkout_payment' 'id="checkoutpaymentBody"' $null)[-1]
-$h = Step 'checkout_confirmation' '/index.php?main_page=checkout_confirmation' 'id="checkoutconfirmationBody"' @{
-    payment = $Payment; comments = ''; conditions = '1'; securityToken = (Token $h) }
-Show $h; $h = $h[-1]
+# Checkout. With One-Page Checkout installed and enabled (the sandbox has OPC 2.7.0),
+# checkout_shipping, checkout_payment and checkout_confirmation all redirect to checkout_one;
+# the order then goes checkout_one -> checkout_one_confirmation -> checkout_process.
+$probe = Invoke-WebRequest -Uri ($Base + '/index.php?main_page=checkout_shipping') -WebSession $session -UseBasicParsing -TimeoutSec 120
+$opc = $probe.Content.Contains('<body id="checkoutoneBody"')
+if ($opc) {
+    $h = Step 'checkout_one' '/index.php?main_page=checkout_shipping' 'id="checkoutoneBody"' $null; Show $h; $h = $h[-1]
+    Show (Step 'checkout_ship_address' '/index.php?main_page=checkout_shipping_address' 'id="checkoutshippingaddressBody"' $null)
+    Show (Step 'checkout_pay_address' '/index.php?main_page=checkout_payment_address' 'id="checkoutpaymentaddressBody"' $null)
+    Show (Step 'checkout_payment_opc' '/index.php?main_page=checkout_payment' 'id="checkoutoneBody"' $null)
+    Show (Step 'checkout_confirm_opc' '/index.php?main_page=checkout_confirmation' 'id="checkoutoneBody"' $null)
+    $h = (Step 'checkout_one_get' '/index.php?main_page=checkout_one' 'id="checkoutoneBody"' $null)[-1]
+
+    # Submit OPC's own form as the browser would: every field it renders, with the
+    # shipping and payment choices set and javascript_enabled on (its script sets that).
+    $form = [regex]::Match($h, '(?s)<form name="checkout_payment"[^>]*>.*?</form>').Value
+    $fields = @{}
+    foreach ($m in [regex]::Matches($form, '<input\b[^>]*>')) {
+        $tag = $m.Value
+        $name = [regex]::Match($tag, '\bname="([^"]+)"').Groups[1].Value
+        if (-not $name) { continue }
+        $type = [regex]::Match($tag, '\btype="([^"]+)"').Groups[1].Value
+        if ($type -in 'radio', 'checkbox' -and $tag -notmatch '\bchecked\b') { continue }
+        if ($type -in 'submit', 'button', 'image') { continue }
+        $fields[$name] = [System.Net.WebUtility]::HtmlDecode([regex]::Match($tag, '\bvalue="([^"]*)"').Groups[1].Value)
+    }
+    foreach ($m in [regex]::Matches($form, '(?s)<select\b[^>]*\bname="([^"]+)"[^>]*>(.*?)</select>')) {
+        $sel = [regex]::Match($m.Groups[2].Value, '<option\b[^>]*\bvalue="([^"]*)"[^>]*\bselected\b')
+        $fields[$m.Groups[1].Value] = if ($sel.Success) { $sel.Groups[1].Value } else { '' }
+    }
+    $fields.javascript_enabled = '1'; $fields.shipping = $Shipping; $fields.payment = $Payment
+    $fields.comments = ''; $fields.conditions = '1'
+    $h = Step 'checkout_one_confirm' '/index.php?main_page=checkout_one_confirmation' 'id="checkoutoneconfirmationBody"' $fields
+    Show $h; $h = $h[-1]
+} else {
+    $h = Step 'checkout_shipping' '/index.php?main_page=checkout_shipping' 'id="checkoutshippingBody"' $null; Show $h; $h = $h[-1]
+    Show (Step 'checkout_ship_address' '/index.php?main_page=checkout_shipping_address' 'id="checkoutshippingaddressBody"' $null)
+    $h = Step 'checkout_payment' '/index.php?main_page=checkout_shipping' 'id="checkoutpaymentBody"' @{
+        action = 'process'; shipping = $Shipping; comments = ''; securityToken = (Token $h) }
+    Show $h; $h = $h[-1]
+    Show (Step 'checkout_pay_address' '/index.php?main_page=checkout_payment_address' 'id="checkoutpaymentaddressBody"' $null)
+    $h = (Step 'checkout_payment_get' '/index.php?main_page=checkout_payment' 'id="checkoutpaymentBody"' $null)[-1]
+    $h = Step 'checkout_confirmation' '/index.php?main_page=checkout_confirmation' 'id="checkoutconfirmationBody"' @{
+        payment = $Payment; comments = ''; conditions = '1'; securityToken = (Token $h) }
+    Show $h; $h = $h[-1]
+}
 $action = [regex]::Match($h, 'name="checkout_confirmation" action="([^"]+)"').Groups[1].Value -replace '&amp;', '&'
 if ($action) {
     $path = $action -replace '^https?://[^/]+', ''

@@ -12,7 +12,7 @@ if (TEXT_CHECKOUT_ONE_INSTRUCTIONS !== '') {
 <?php
     if (TEXT_CHECKOUT_ONE_INSTRUCTION_LABEL !== '') {
 ?>
-    <h4 class="card-header"><?php echo TEXT_CHECKOUT_ONE_INSTRUCTION_LABEL; ?></h4>
+    <h2 class="card-header h4"><?php echo TEXT_CHECKOUT_ONE_INSTRUCTION_LABEL; ?></h2>
 <?php
     }
 ?>

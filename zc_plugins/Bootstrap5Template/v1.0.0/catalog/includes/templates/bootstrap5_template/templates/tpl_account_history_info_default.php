@@ -11,19 +11,25 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  */
+
+// -----
+// On its own page the order-number line below is the page's <h1>, so the order-date card
+// header is not a heading; when included by checkout_success (whose <h1> comes first) it is an <h2>.
+//
+$bs5t_order_date_tag = ($current_page_base === FILENAME_CHECKOUT_SUCCESS) ? 'h2' : 'div';
 ?>
 <div id="accountHistoryInfoDefault" class="centerColumn">
     <div id="orderInformation-card" class="card mb-3">
-        <h4 id="orderInformation-card-header" class="card-header">
+        <<?= $bs5t_order_date_tag ?> id="orderInformation-card-header" class="card-header h4">
             <?= HEADING_ORDER_DATE . ' ' . zen_date_long($order->info['date_purchased']) ?>
-        </h4>
+        </<?= $bs5t_order_date_tag ?>>
         <div id="orderInformation-card-body" class="card-body p-3">
 <?php
 if ($current_page_base !== FILENAME_CHECKOUT_SUCCESS) {
 ?>
-            <h4 id="orderHistoryDetailedOrder">
+            <h1 id="orderHistoryDetailedOrder" class="h4">
                 <?= HEADING_TITLE . ORDER_HEADING_DIVIDER . sprintf(HEADING_ORDER_NUMBER, zen_output_string_protected($_GET['order_id'])) ?>
-            </h4>
+            </h1>
 <?php
 }
 
@@ -166,7 +172,7 @@ if ($additional_content !== false) {
 if (!empty($statusArray)) {
 ?>
             <div id="orderHistoryStatus-card" class="card mb-3">
-                <h4 id="orderHistoryStatus-card-header" class="card-header"><?= HEADING_ORDER_HISTORY ?></h4>
+                <h2 id="orderHistoryStatus-card-header" class="card-header h4"><?= HEADING_ORDER_HISTORY ?></h2>
                 <div id="orderHistoryStatus-card-body" class="card-body p-3">
                     <div class="table-responsive">
                         <table id="orderHistory-orderHistoryStatusTableDisplay" class="orderHistoryStatusTableDisplay table table-bordered table-striped">
@@ -223,7 +229,7 @@ if (!empty($statusArray)) {
 }
 ?>
             <div id="deliveryAddress-card" class="card mb-3">
-                <h4 id="deliveryAddress-card-header" class="card-header"><?= HEADING_DELIVERY_ADDRESS ?></h4>
+                <h2 id="deliveryAddress-card-header" class="card-header h4"><?= HEADING_DELIVERY_ADDRESS ?></h2>
                 <div id="deliveryAddress-card-body" class="card-body p-3">
                     <div class="row g-3">
 <?php
@@ -243,7 +249,7 @@ if (!empty($order->info['shipping_method'])) {
 ?>
                         <div class="col-12 col-sm">
                         <div id="shippingMethod-card" class="card h-100">
-                            <h4 id="shippingMethod-card-header" class="card-header"><?= HEADING_SHIPPING_METHOD ?></h4>
+                            <h3 id="shippingMethod-card-header" class="card-header h4"><?= HEADING_SHIPPING_METHOD ?></h3>
                             <div id="shippingMethod-card-body" class="card-body">
                                 <div><?= $order->info['shipping_method'] ?></div>
                             </div>
@@ -261,7 +267,7 @@ if (!empty($order->info['shipping_method'])) {
             </div>
 
             <div id="billingAddress-card" class="card mb-3">
-                <h4 id="billingAddress-card-header" class="card-header"><?= HEADING_BILLING_ADDRESS ?></h4>
+                <h2 id="billingAddress-card-header" class="card-header h4"><?= HEADING_BILLING_ADDRESS ?></h2>
                 <div id="billingAddress-card-body" class="card-body p-3">
                     <div class="row g-3">
                         <div class="col-12 col-sm">
@@ -273,7 +279,7 @@ if (!empty($order->info['shipping_method'])) {
                         </div>
                         <div class="col-12 col-sm">
                         <div id="paymentMethod-card" class="card h-100">
-                            <h4 id="paymentMethod-card-header" class="card-header"><?= HEADING_PAYMENT_METHOD ?></h4>
+                            <h3 id="paymentMethod-card-header" class="card-header h4"><?= HEADING_PAYMENT_METHOD ?></h3>
                             <div id="paymentMethod-card-body" class="card-body">
                                 <div><?= $order->info['payment_method'] ?></div>
                             </div>

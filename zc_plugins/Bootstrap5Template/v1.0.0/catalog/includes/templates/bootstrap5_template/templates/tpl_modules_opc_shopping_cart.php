@@ -14,7 +14,7 @@ $display_tax_column = (count($order->info['tax_groups']) > 1);
 $_SESSION['zca_bootstrap_ot_colspan'] = ($display_tax_column) ? '3' : '2';
 ?>
 <div class="table-responsive card mb-3">
-    <h4 class="card-header"><?= HEADING_PRODUCTS ?></h4>
+    <h2 class="card-header h4"><?= HEADING_PRODUCTS ?></h2>
     <div class="card-body">
         <div class="text-end mb-2">
             <?= bs5t_button_link(zen_href_link(FILENAME_SHOPPING_CART), BUTTON_EDIT_SMALL_ALT, 'small_edit d-block') ?>

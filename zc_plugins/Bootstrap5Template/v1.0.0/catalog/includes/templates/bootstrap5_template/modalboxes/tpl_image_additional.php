@@ -17,7 +17,7 @@ $modal_image_alt = sprintf(MODAL_ADDL_IMAGE_PLACEHOLDER_ALT, $modal_products_nam
         <div class="modal-content">
             <div class="modal-body">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="myModalLabel"><?php echo $modal_products_name; ?></h5>
+                    <h2 class="modal-title h5" id="myModalLabel"><?php echo $modal_products_name; ?></h2>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo TEXT_MODAL_CLOSE; ?>"></button>
                 </div>
                 <div class="p-2"></div>

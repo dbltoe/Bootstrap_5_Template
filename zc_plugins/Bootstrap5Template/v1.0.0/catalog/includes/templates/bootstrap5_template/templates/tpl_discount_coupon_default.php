@@ -26,7 +26,7 @@ if (in_array($tplSetting->DEFINE_DISCOUNT_COUPON_STATUS, ['1', '2'], true) && $t
     <?= zen_draw_form('discount_coupon', zen_href_link(FILENAME_DISCOUNT_COUPON, 'action=lookup', 'SSL', false)) ?>
 
         <div id="lookupDiscountCoupon-card" class="card">
-            <h4 id="lookupDiscountCoupon-card-header" class="card-header"><?= TEXT_DISCOUNT_COUPON_ID_INFO ?></h4>
+            <h2 id="lookupDiscountCoupon-card-header" class="card-header h4"><?= TEXT_DISCOUNT_COUPON_ID_INFO ?></h2>
             <div id="lookupDiscountCoupon-card-body" class="card-body">
                 <label class="inputLabel" for="lookup-discount-coupon"><?= TEXT_DISCOUNT_COUPON_ID ?></label>
                 <?= zen_draw_input_field('lookup_discount_coupon', $_POST['lookup_discount_coupon'] ?? '', 'size="40" id="lookup-discount-coupon" autofocus', 'search') ?>
