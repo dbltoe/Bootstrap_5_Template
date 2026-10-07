@@ -158,3 +158,16 @@ a {
 .qmax > br {
     display: none;
 }
+/* Listing thumbnails are img-fluid (max-width: 100%) in a table column with no width of
+   its own, so the browser squeezed that column first: 100px images showed at 63px on a
+   desktop. Show them at the configured listing size; on phones use a fixed 48px, which
+   keeps the three-column table inside a 375px screen. */
+.productListing-data .listingProductImage {
+    max-width: none;
+}
+@media (max-width: 575.98px) {
+    .productListing-data .listingProductImage {
+        max-width: 48px;
+        height: auto;
+    }
+}
