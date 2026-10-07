@@ -1,4 +1,5 @@
 <?php
+// @license GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 use Zencart\PluginSupport\ScriptedInstaller as ScriptedInstallBase;
 use Zencart\PluginSupport\ScriptedInstallHelpers;
 use Zencart\Traits\InteractsWithPlugins;

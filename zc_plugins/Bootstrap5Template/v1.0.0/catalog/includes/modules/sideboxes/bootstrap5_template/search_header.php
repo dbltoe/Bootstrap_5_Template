@@ -11,9 +11,12 @@
  * @package templateSystem
  * @copyright Copyright 2003-2019 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
- * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
+ * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: mc12345678 2019 Jan 28 Modified in v1.5.6b $
  */
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
 $search_header_status = $db->Execute(
     "SELECT layout_box_name
        FROM " . TABLE_LAYOUT_BOXES . "

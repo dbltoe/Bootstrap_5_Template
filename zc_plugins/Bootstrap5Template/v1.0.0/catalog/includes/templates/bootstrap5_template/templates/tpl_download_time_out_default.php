@@ -10,7 +10,7 @@
  * @package templateSystem
  * @copyright Copyright 2003-2005 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
- * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
+ * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: tpl_download_time_out_default.php 2578 2005-12-15 19:31:34Z drbyte $
  */
 ?>

@@ -1,4 +1,5 @@
 <?php
+// @license GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 // -----
 // Bootstrap 5 Template override of One-Page Checkout v2.7.0's template_default file (lat9, GPL),
 // with its Bootstrap 4 custom-control radio markup converted to .form-check. When OPC

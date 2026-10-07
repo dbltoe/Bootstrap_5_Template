@@ -3,11 +3,14 @@
  * @package admin
  * @copyright Copyright 2003-2016 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
- * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
+ * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: Author: DrByte  Fri Feb 26 00:25:51 2016 -0500 Modified in v1.5.5 $
  *
  * BOOTSTRAP v4.0.0
  */
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
 use Zencart\Plugins\Admin\Bootstrap5Template\Bs5tColors;
 
 require 'includes/application_top.php';
@@ -449,4 +452,4 @@ foreach ($configuration as $item) {
     <br>
   </body>
 </html>
-<?php require DIR_WS_INCLUDES . 'application_bottom.php'; ?>
+<?php require DIR_WS_INCLUDES . 'application_bottom.php';

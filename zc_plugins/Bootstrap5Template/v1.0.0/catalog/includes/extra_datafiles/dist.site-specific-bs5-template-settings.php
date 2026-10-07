@@ -1,4 +1,5 @@
 <?php
+// @license GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 // -----
 // Part of the ZCA Bootstrap template, @zcadditions, @lat9
 //
@@ -55,4 +56,7 @@
 // true .... Load the brands icons.
 // false ... Don't load the brands icons; this is the default.
 //
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
 //$zca_load_fa_brands = false;

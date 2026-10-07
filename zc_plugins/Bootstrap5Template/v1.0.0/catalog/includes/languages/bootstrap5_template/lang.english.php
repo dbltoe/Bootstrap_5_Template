@@ -1,4 +1,5 @@
 <?php
+// @license GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 // -----
 // Part of the Bootstrap template, defining a language constant introduced
 // post-zc158a, used for zc158+ installations.

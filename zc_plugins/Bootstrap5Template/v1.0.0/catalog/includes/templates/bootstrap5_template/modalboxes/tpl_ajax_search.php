@@ -1,4 +1,5 @@
 <?php
+// @license GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 // -----
 // AJAX search modal for the Bootstrap 5 Template. Included by common/tpl_main_page.php when
 // the AJAX search is enabled; opened by the header's search button (Bootstrap's data API).

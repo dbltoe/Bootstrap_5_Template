@@ -1,4 +1,5 @@
 <?php
+// @license GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 // -----
 // Admin messages for the Bootstrap 5 Template and its Bootstrap 5 Colors tool.
 //

@@ -7,7 +7,7 @@
  * @package templateSystem
  * @copyright Copyright 2003-2009 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
- * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
+ * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: tpl_modules_checkout_address_book.php 13799 2009-07-08 02:08:33Z drbyte $
  */
 ?>

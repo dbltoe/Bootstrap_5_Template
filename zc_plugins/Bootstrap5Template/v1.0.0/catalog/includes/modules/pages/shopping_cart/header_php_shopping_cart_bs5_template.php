@@ -1,4 +1,5 @@
 <?php
+// @license GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 // -----
 // Loop through the to-be-displayed productArray, changing any submit-type image in
 // its 'buttonUpdate' elements to contain a font-awesome glyph instead.
@@ -8,6 +9,9 @@
 //
 // BOOTSTRAP 4.0.0
 //
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
 if (!(function_exists('bs5t_template_active') && bs5t_template_active())) {
     return;
 }

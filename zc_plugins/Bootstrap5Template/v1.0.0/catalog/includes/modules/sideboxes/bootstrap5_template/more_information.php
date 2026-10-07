@@ -6,9 +6,12 @@
  *
  * @copyright Copyright 2003-2020 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
- * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
+ * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: DrByte 2019 Jul 24 Modified in v1.5.7 $
  */
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
 // -----
 // Enabling this sidebox's information to also be used by the mobile-menu.  If the variable
 // $more_information_sidebox_class is 'not empty', then it contains the classes to apply to the

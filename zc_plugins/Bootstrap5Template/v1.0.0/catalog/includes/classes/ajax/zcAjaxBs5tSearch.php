@@ -1,4 +1,5 @@
 <?php
+// @license GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 // -----
 // AJAX product search for the Bootstrap 5 Template, called by jscript/ajax_search.js as
 // ajax.php?act=ajaxBs5tSearch&method=searchProducts.
@@ -6,6 +7,9 @@
 // Based on lat9's AJAX search for the ZCA Bootstrap template. The two notifiers keep
 // their original names, so an observer written for that search works with this one.
 //
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
 class zcAjaxBs5tSearch
 {
     // -----

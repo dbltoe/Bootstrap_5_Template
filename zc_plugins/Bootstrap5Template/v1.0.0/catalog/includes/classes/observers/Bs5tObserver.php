@@ -1,9 +1,13 @@
 <?php
+// @license GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 // -----
 // Part of the ZCA Bootstrap template, @zcadditions, @lat9, @marco-pm
 //
 // BOOTSTRAP 4.0.0
 //
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
 class Bs5tObserver extends base
 {
     protected $products_id;

@@ -7,10 +7,13 @@
  * @package page
  * @copyright Copyright 2003-2007 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
- * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
+ * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: header_php.php 6912 2007-09-02 02:23:45Z drbyte $
  *
  */
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
 // -----
 // all_products: Provide updated processing **ONLY IF** the ZCA bootstrap is the active template.
 //

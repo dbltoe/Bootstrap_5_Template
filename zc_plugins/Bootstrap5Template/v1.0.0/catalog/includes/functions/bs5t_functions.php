@@ -1,10 +1,14 @@
 <?php
+// @license GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
 /**
  * @author ZCAdditions.com, ZCA Bootstrap Template
  *
  * BOOTSTRAP v4.0.0
  *
  */
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
  
 // -----
 // Returns true when the active template is this one, or a child template whose
