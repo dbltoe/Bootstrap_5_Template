@@ -55,7 +55,11 @@ Open:
    admin texts, settings descriptions, recommended-settings notice rebuilt for 3.0.0). Credit to lat9/
    rbarbour kept in manifest, template_info, file headers and the slider-setting wiki link.
 4. Admin colors tool: rework onto CSS variables / live preview (Pro candidate).
-5. Browser audit of logged-in/checkout pages; OPC + PayPal RESTful interop on BS5.
+5. OPC: DONE 2026-10-07 with OPC v2.7.0 in the sandbox (files listed in F:\zcbs5\opc-2.7.0-files.txt):
+   guest checkout end to end in the browser (order #12), AJAX shipping/total update, layouts at 375 and
+   1280, audits clean. Added the one missing override, tpl_modules_checkout_one_shipping.php (OPC's
+   template_default copy uses BS4 custom-control radios). One OPC finding is in PRIVATE-NOTES.md;
+   the sandbox carries a marked patch. PayPal RESTful: still open (needs PayPal sandbox API credentials).
 6. Release kit: readme.html (plugin + package root), changelog.txt, LICENSE, tests/ upgrade guard
    check, security scan, GitHub repo, forum thread (Library submissions on hold).
 7. Upstream reports: in PRIVATE-NOTES.md (gitignored), on hold per John.
