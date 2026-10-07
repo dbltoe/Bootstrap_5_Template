@@ -12,6 +12,9 @@
 // /includes/extra_datafiles/site-specific-bootstrap-settings.php and make your edits there.
 // Otherwise, your overrides might get "lost" on a future Bootstrap template update.
 //
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
 
 // -----
 // This control instructs the bs5t_js_zone_list function whether to use a zone's zone_id (false, default)

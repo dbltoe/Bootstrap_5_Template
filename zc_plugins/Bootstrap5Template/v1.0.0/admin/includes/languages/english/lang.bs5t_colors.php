@@ -10,6 +10,8 @@
  * BOOTSTRAP v4.0.0
  */
 return [
+    // The browser tab's title; without it Zen Cart builds one from the file name ("Bs5t Colors").
+    'TITLE' => 'Admin Bootstrap 5 Colors',
     'HEADING_TITLE' => 'Bootstrap 5 Colors',
     'HEADING_SUBTITLE' => 'Currently editing colors for the %s template.',
 
@@ -17,8 +19,8 @@ return [
     'TEXT_NOTE_LIST' =>
         '<li>All changes are saved when you click the <em>Save All</em> button.</li>',
     'TEXT_NOTE_NOTSET_LIST' =>
-        '<li>Any colors added for the template\'s v3.5.2 and later are initialized on an upgrade to <code>not-set</code>, enabling a store to set these values to match its color scheme prior to use.</li>' .
-        '<li>Colors that are currently <code>not-set</code> display with a <em>Use Default?</em> checkbox. Click that checkbox to initialize the color to its default.</li>',
+        '<li>Every color starts at the template\'s default palette, which meets WCAG AAA contrast. Check the contrast of any color you change against the colors shown beside it.</li>' .
+        '<li>A color set to <code>not-set</code> falls back to the page\'s inherited color and shows a <em>Use Default?</em> checkbox. Click that checkbox to set the color to its default.</li>',
 
     'TABLE_HEADING_CONFIGURATION_TITLE' => 'Title',
     'TABLE_HEADING_CONFIGURATION_VALUE' => 'Value',

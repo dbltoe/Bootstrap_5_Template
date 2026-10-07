@@ -95,7 +95,7 @@ class ScriptedInstaller extends ScriptedInstallBase
 
                 ('Responsive Right Column Width', 'BS5T_COLUMN_RIGHT_LAYOUT', '3', 'Set Width of Right Column<br>Default is <b>3</b>, Total columns <b>12</b>.<br>Responsive Left, Center & Right Column Width must sum to 12', $cgi, now(), 202, NULL, 'zen_cfg_select_option([\'0\', \'1\', \'2\', \'3\', \'4\', \'5\', \'6\', \'7\', \'8\', \'9\', \'10\', \'11\', \'12\'],'),
 
-                ('Float the <em>Add Selected to Cart</em> button?', 'BS5T_FLOAT_ADD_SELECTED', 'Always', 'Should the positioning of this button override the setting in <code>Product Listing :: Display Product Add to Cart Button</code>, so that the button is always visible?<br><br>Choose <em>Always</em> (the default), <em>Small Devices Only</em> to override only on small devices or <em>Never</em>.', $cgi, now(), 205, NULL, 'zen_cfg_select_option([\'Always\', \'Small Devices Only\', \'Never\'],'),
+                ('Float the <em>Add Selected to Cart</em> Button?', 'BS5T_FLOAT_ADD_SELECTED', 'Always', 'Should the positioning of this button override the setting in <code>Product Listing :: Display Product Add to Cart Button</code>, so that the button is always visible?<br><br>Choose <em>Always</em> (the default), <em>Small Devices Only</em> to override only on small devices or <em>Never</em>.', $cgi, now(), 205, NULL, 'zen_cfg_select_option([\'Always\', \'Small Devices Only\', \'Never\'],'),
 
                 ('<i>Bootstrap Banner Display</i> - Enable Header Position 1 Carousel Feature', 'BS5T_ACTIVATE_BANNER_ONE_CAROUSEL', 'false', 'Enable the Header Position 1 Banner Carousel.', $cgi, now(), 213, NULL, 'zen_cfg_select_option([\'true\', \'false\'],'),
 
@@ -137,7 +137,7 @@ class ScriptedInstaller extends ScriptedInstallBase
 
                 ('AJAX Search: Image Height', 'BS5T_AJAX_SEARCH_IMAGE_HEIGHT', '50', 'Identify the height of a product\'s image displayed in the AJAX search modal.  Default: <b>50</b>.', $cgi, now(), 1011, NULL, NULL),
 
-                ('AJAX Search: Include descriptions?', 'BS5T_AJAX_SEARCH_INC_DESC', 'false', 'Include product descriptions when using the AJAX search?  Default: <samp>false</samp>.', $cgi, now(), 1022, NULL, 'zen_cfg_select_option([\'false\', \'true\',],'),
+                ('AJAX Search: Include Descriptions?', 'BS5T_AJAX_SEARCH_INC_DESC', 'false', 'Include product descriptions when using the AJAX search?  Default: <samp>false</samp>.', $cgi, now(), 1022, NULL, 'zen_cfg_select_option([\'false\', \'true\',],'),
 
                 ('Home Slider: &quot;Banner Manager&quot; Group', 'BS5T_SLIDER_BANNER_GROUP', 'HomeSlider', 'Identify the <em>Banner Manager</em> group containing the home-page slider images. The feature is unchanged from the ZCA Bootstrap template it was forked from; <a href=\"https://github.com/lat9/ZCA-Bootstrap-Template/wiki/Using-the-Home%E2%80%90Page-Slider-Feature\" target=\"_blank\" rel=\"noreferrer noopener\">this</a> article in that template\x27s GitHub Wiki for additional information about the <em>Home Slider</em> settings.', $cgi, now(), 1100, NULL, NULL),
 

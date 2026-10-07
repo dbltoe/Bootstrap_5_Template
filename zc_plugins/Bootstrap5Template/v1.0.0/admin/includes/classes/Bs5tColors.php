@@ -11,6 +11,10 @@ namespace Zencart\Plugins\Admin\Bootstrap5Template;
 
 use Zencart\Templates\TemplateSelect as TemplateSelect;
 
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
+
 class Bs5tColors
 {
     private \queryFactory $db;
@@ -41,14 +45,24 @@ class Bs5tColors
             return;
         }
 
+        // -----
+        // The templates this tool edits: the Bootstrap 5 Template and any child template built
+        // on it, found through the inheritance chain -- the same test the storefront uses
+        // (bs5t_template_active()). Not the manifests' 'isBootstrap' flag: this template
+        // doesn't set it, and lat9's Bootstrap4 package does, so that test listed the wrong
+        // templates when both were installed and none at all (a fatal) when only this one was.
+        //
+        $resolver = new \Zencart\ResourceLoaders\TemplateResolver();
         $template_info = zen_get_catalog_template_directories();
         foreach ($template_info as $key => $info) {
-            if (!$info['is_plugin_template'] || empty($info['manifest']['template']['isBootstrap'])) {
+            if (!in_array('bootstrap5_template', $resolver->getTemplateInheritanceChain((string)$key), true)) {
                 unset($template_info[$key]);
-                continue;
             }
         }
         $this->bootstrapTemplates = $template_info;
+        if ($template_info === []) {
+            return;     // the page reports ERROR_NO_BOOTSTRAP_TEMPLATES
+        }
 
         $this->setSelectedTemplate();
     }
@@ -100,13 +114,13 @@ class Bs5tColors
     {
         global $template_dir;
 
-        $selected_template = ($template === null) ? ($_SESSION['zca_colors_template'] ?? $template_dir) : $template;
+        $selected_template = ($template === null) ? ($_SESSION['bs5t_colors_template'] ?? $template_dir) : $template;
         if (!in_array($selected_template, array_keys($this->bootstrapTemplates))) {
             $selected_template = array_keys($this->bootstrapTemplates)[0];
         }
 
         $this->selectedTemplate = $selected_template;
-        $_SESSION['zca_colors_template'] = $selected_template;
+        $_SESSION['bs5t_colors_template'] = $selected_template;
 
         $this->setInheritedChildColors();
 

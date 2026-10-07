@@ -1,5 +1,7 @@
-<?php 
+<?php
 /*
+ * @license GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+ *
  * BOOTSTRAP 3.6.4
  *
  * Create a file called "site_specific_styles.php" to contain any changes
