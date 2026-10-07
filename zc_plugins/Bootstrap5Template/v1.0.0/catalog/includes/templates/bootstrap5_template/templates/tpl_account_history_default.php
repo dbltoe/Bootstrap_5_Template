@@ -26,7 +26,7 @@ if ($accountHasHistory === true) {
         <h4 id="order<?php echo $history['orders_id']; ?>-card-header" class="card-header"><?php echo TEXT_ORDER_NUMBER . $history['orders_id']; ?></h4>
         <div id="order<?php echo $history['orders_id']; ?>-card-body" class="card-body p-3">
             <div class="row">
-                <div class="col-sm text-right">
+                <div class="col-sm text-end">
                     <?php echo TEXT_ORDER_STATUS . $history['orders_status_name']; ?>    
                 </div>
             </div>

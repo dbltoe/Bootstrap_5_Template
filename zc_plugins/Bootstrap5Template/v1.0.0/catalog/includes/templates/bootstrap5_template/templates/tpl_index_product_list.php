@@ -49,7 +49,7 @@ $check_for_alpha = $db->Execute($check_for_alpha);
 
 if ($do_filter_list || isset($_GET['alpha_filter_id']) || ($tplSetting->PRODUCT_LIST_ALPHA_SORTER === 'true' && !$check_for_alpha->EOF)) {
     echo
-        zen_draw_form('filter', zen_href_link(FILENAME_DEFAULT), 'get', 'class="form-inline"') .
+        zen_draw_form('filter', zen_href_link(FILENAME_DEFAULT), 'get', 'class="d-flex flex-wrap align-items-center gap-2"') .
         '<label class="inputLabel">' . TEXT_SHOW . '</label>' .
         zen_draw_hidden_field('main_page', FILENAME_DEFAULT);
 ?>

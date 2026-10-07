@@ -119,18 +119,18 @@ if (!$payment_modules->in_special_checkout()) {
 <?php
                 if (strpos($selection[$i]['fields'][$j]['field'], 'type="checkbox"') !== false) {   // intercept checkbox selections
 ?>
-                    <div class="custom-control custom-checkbox">
+                    <div class="form-check">
                         <?= $selection[$i]['fields'][$j]['field'] ?>
-                        <label class="custom-control-label"<?= isset($selection[$i]['fields'][$j]['tag']) ? ' for="'.$selection[$i]['fields'][$j]['tag'].'"': '' ?>>
+                        <label class="form-check-label"<?= isset($selection[$i]['fields'][$j]['tag']) ? ' for="'.$selection[$i]['fields'][$j]['tag'].'"': '' ?>>
                             <?= $selection[$i]['fields'][$j]['title'] ?>
                         </label>
                     </div>
 <?php
                 } elseif (strpos($selection[$i]['fields'][$j]['field'], 'type="radio"') !== false) {    // intercept radio selections
 ?>
-                    <div class="custom-control custom-radio">
+                    <div class="form-check">
                         <?= $selection[$i]['fields'][$j]['field'] ?>
-                        <label class="custom-control-label"<?= isset($selection[$i]['fields'][$j]['tag']) ? ' for="'.$selection[$i]['fields'][$j]['tag'].'"': '' ?>>
+                        <label class="form-check-label"<?= isset($selection[$i]['fields'][$j]['tag']) ? ' for="'.$selection[$i]['fields'][$j]['tag'].'"': '' ?>>
                             <?= $selection[$i]['fields'][$j]['title'] ?>
                         </label>
                     </div>
@@ -191,7 +191,7 @@ if (!$payment_modules->in_special_checkout()) {
                     $radio_value = (isset($_SESSION['payment']) && $selection[$i]['id'] == $_SESSION['payment']);
 ?>
                         <div class="card-header">
-                            <div class="custom-control custom-radio custom-control-inline">
+                            <div class="form-check form-check-inline">
                                 <?= zen_draw_radio_field('payment', $selection[$i]['id'], $radio_value, 'id="pmt-'.$selection[$i]['id'].'"') ?>
 <?php
                 }
@@ -201,7 +201,7 @@ if (!$payment_modules->in_special_checkout()) {
 <?php
             }
 ?>
-                                <label for="pmt-<?= $selection[$i]['id'] ?>" class="custom-control-label radioButtonLabel"><?= $selection[$i]['module'] ?></label>
+                                <label for="pmt-<?= $selection[$i]['id'] ?>" class="form-check-label radioButtonLabel"><?= $selection[$i]['module'] ?></label>
                             </div>
                         </div>
 <?php
@@ -270,9 +270,9 @@ if (!$payment_modules->in_special_checkout()) {
                 <div class="card-body p-3">
                     <?= TEXT_CONDITIONS_DESCRIPTION;?>
 
-                    <div class="custom-control custom-checkbox">
+                    <div class="form-check">
                         <?= zen_draw_checkbox_field('conditions', '1', (($_SESSION['conditions'] ?? false) === '1'), 'id="conditions" required oninput="this.setCustomValidity(\'\')" oninvalid="this.setCustomValidity(\'' . ERROR_CONDITIONS_NOT_ACCEPTED . '\')"') ?>
-                        <label class="custom-control-label checkboxLabel" for="conditions"><?= TEXT_CONDITIONS_CONFIRM ?></label>
+                        <label class="form-check-label checkboxLabel" for="conditions"><?= TEXT_CONDITIONS_CONFIRM ?></label>
                     </div>
                 </div>
             </div>

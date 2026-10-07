@@ -11,9 +11,9 @@ if ($tplSetting->BS5T_AJAX_SEARCH_ENABLE === 'true') {
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-body container-fluid">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="<?= TEXT_MODAL_CLOSE ?>"><i class="fas fa-times"></i></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= TEXT_MODAL_CLOSE ?>"></button>
                     <h5 class="modal-title mb-1" id="search-modal-title"><?= TEXT_AJAX_SEARCH_TITLE ?></h5>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <form class="search-form">
                             <label for="search-input"><?= BUTTON_SEARCH_ALT ?>:</label>
                             <input type="text" id="search-input" class="form-control" placeholder="<?= TEXT_AJAX_SEARCH_PLACEHOLDER ?>">

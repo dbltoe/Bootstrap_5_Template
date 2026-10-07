@@ -41,7 +41,7 @@ if (isset($order)) {
             <?= SUB_HEADING_TITLE . ORDER_HEADING_DIVIDER . sprintf(HEADING_ORDER_NUMBER, (int)$_POST['order_id']) ?>
         </h2>
         <div class="card-body">
-            <div class="text-right"><?= HEADING_ORDER_DATE . ' ' . zen_date_long($order->info['date_purchased']) ?></div>
+            <div class="text-end"><?= HEADING_ORDER_DATE . ' ' . zen_date_long($order->info['date_purchased']) ?></div>
 <?php 
     if ($display_products === true) { 
         $display_tax_column = (count($order->info['tax_groups']) > 1);
@@ -202,7 +202,7 @@ echo zen_draw_form('order_status', zen_href_link(FILENAME_ORDER_STATUS, 'action=
         <h2 class="card-header"><?= HEADING_TITLE ?></h2>
         <div class="card-body">
             <p><?= TEXT_LOOKUP_INSTRUCTIONS ?></p>
-            <div class="form-group row">
+            <div class="mb-3 row">
                 <label class="inputLabel" for="order_id" class="col-sm-2 col-form-label"><?= ENTRY_ORDER_NUMBER ?></label>
                 <div class="col-sm-2">
                     <?= zen_draw_input_field('order_id', $orderID, 'size="10" id="order_id" required', 'number') ?> 
@@ -217,7 +217,7 @@ echo zen_draw_form('order_status', zen_href_link(FILENAME_ORDER_STATUS, 'action=
             <?= zen_draw_input_field($spam_input_name, '', ' size="40" id="CUAS" style="visibility:hidden; display:none;" autocomplete="off"') ?>
             <?= $extra_validation_html ?>
 
-            <div class="text-right"><?= zen_image_submit(BUTTON_IMAGE_CONTINUE, BUTTON_CONTINUE_ALT) ?></div>
+            <div class="text-end"><?= zen_image_submit(BUTTON_IMAGE_CONTINUE, BUTTON_CONTINUE_ALT) ?></div>
         </div>
     </div>
 <?= '</form>' ?>

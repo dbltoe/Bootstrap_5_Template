@@ -53,7 +53,7 @@ if ($display_condensed_address === true) {
 <?php
     if ($opc_disable_address_change === false) {
 ?>
-    <div class="text-right" id="opc-<?= $which ?>-edit"><?= zen_image_button(BUTTON_IMAGE_EDIT_SMALL, BUTTON_EDIT_SMALL_ALT) ?></div>
+    <div class="text-end" id="opc-<?= $which ?>-edit"><?= zen_image_button(BUTTON_IMAGE_EDIT_SMALL, BUTTON_EDIT_SMALL_ALT) ?></div>
 <?php
     }
 ?>
@@ -93,13 +93,13 @@ if (zen_config('ACCOUNT_GENDER') === 'true') {
     $male_id = "gender-male-$which";
     $female_id = "gender-female-$which";
     echo 
-        '<span class="custom-control custom-radio custom-control-inline">' .
+        '<span class="form-check form-check-inline">' .
             zen_draw_radio_field ($field_name, 'm', ($address['gender'] === 'm'), "id=\"$male_id\"") .
-            "<label class=\"custom-control-label radioButtonLabel\" for=\"$male_id\">" . MALE . '</label>' .
+            "<label class=\"form-check-label radioButtonLabel\" for=\"$male_id\">" . MALE . '</label>' .
         '</span>' .
-        '<span class="custom-control custom-radio custom-control-inline">' .
+        '<span class="form-check form-check-inline">' .
             zen_draw_radio_field ($field_name, 'f', ($address['gender'] === 'f'), "id=\"$female_id\"") .
-            "<label class=\"custom-control-label radioButtonLabel\" for=\"$female_id\">" . FEMALE . '</label>' .
+            "<label class=\"form-check-label radioButtonLabel\" for=\"$female_id\">" . FEMALE . '</label>' .
         '</span>' .
         (!empty(ENTRY_GENDER_TEXT) ? '<span class="alert">' . ENTRY_GENDER_TEXT . '</span>': ''); 
 

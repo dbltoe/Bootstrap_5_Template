@@ -58,7 +58,7 @@ if ($messageStack->size('contact') > 0) {
     <div id="contactUsForm" class="card">
         <h2 class="card-header"><?= $form_title ?></h2>
         <div class="card-body">
-            <div class="required-info text-right my-3"><?= FORM_REQUIRED_INFORMATION ?></div>
+            <div class="required-info text-end my-3"><?= FORM_REQUIRED_INFORMATION ?></div>
 <?php
 // show dropdown if set
     if (zen_config('CONTACT_US_LIST') !== '') {

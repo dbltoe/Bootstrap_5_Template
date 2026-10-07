@@ -39,7 +39,7 @@ if ($messageStack->size('addressbook') > 0) {
     <div id="addressBookEntries-card" class="card mb-3">
         <h4 id="addressBookEntries-card-header" class="card-header"><?= ADDRESS_BOOK_TITLE ?></h4>
         <div id="addressBookEntries-card-body" class="card-body p-3">
-            <div class="required-info text-right"><?= sprintf(TEXT_MAXIMUM_ENTRIES, MAX_ADDRESS_BOOK_ENTRIES) ?></div>
+            <div class="required-info text-end"><?= sprintf(TEXT_MAXIMUM_ENTRIES, MAX_ADDRESS_BOOK_ENTRIES) ?></div>
 <?php
 /**
  * Used to loop thru and display address book entries

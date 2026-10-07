@@ -20,7 +20,7 @@
         <div id="myPassword-card" class="card mb-3">
             <h4 id="myPassword-card-header" class="card-header"><?php echo HEADING_TITLE; ?></h4>
             <div d="myPassword-card-body" class="card-body p-3">
-                <div class="required-info text-right"><?php echo FORM_REQUIRED_INFORMATION; ?></div>
+                <div class="required-info text-end"><?php echo FORM_REQUIRED_INFORMATION; ?></div>
 <?php
 if ($messageStack->size('account_password') > 0) {
     echo $messageStack->output('account_password');

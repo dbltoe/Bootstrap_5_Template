@@ -10,9 +10,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h3 class="modal-title mx-auto" id="shippingEstimatorModalLabel"><?= CART_SHIPPING_OPTIONS ?></h3>
-                <button type="button" class="close m-0 p-0" data-dismiss="modal" aria-label="<?= TEXT_MODAL_CLOSE ?>">
-                    <span aria-hidden="true">&times;</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= TEXT_MODAL_CLOSE ?>"></button>
             </div>
       
             <div class="modal-body">
@@ -20,7 +18,7 @@
             </div>
       
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal"><?= TEXT_MODAL_CLOSE ?></button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= TEXT_MODAL_CLOSE ?></button>
             </div>
         </div>
     </div>

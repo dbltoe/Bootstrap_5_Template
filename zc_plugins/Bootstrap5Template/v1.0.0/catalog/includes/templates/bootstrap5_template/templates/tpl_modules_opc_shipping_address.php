@@ -15,9 +15,9 @@ if ($is_virtual_order === true) {
         echo zen_draw_checkbox_field('shipping_billing', '1', false, 'id="shipping_billing" style="display: none;"');
     } else {
 ?>
-<div id="checkoutOneShippingFlag" class="custom-control custom-checkbox mb-3" style="display: none;">
+<div id="checkoutOneShippingFlag" class="form-check mb-3" style="display: none;">
     <?= zen_draw_checkbox_field('shipping_billing', '1', $shipping_billing, 'id="shipping_billing"') ?>
-    <label class="custom-control-label checkboxLabel" for="shipping_billing"><?= TEXT_USE_BILLING_FOR_SHIPPING ?></label>
+    <label class="form-check-label checkboxLabel" for="shipping_billing"><?= TEXT_USE_BILLING_FOR_SHIPPING ?></label>
 </div>
 <?php
     }
@@ -40,9 +40,9 @@ if ($is_virtual_order === true) {
 <?php
         if ($show_add_address === true) {
 ?>
-            <div class="custom-control custom-checkbox">
+            <div class="form-check">
                 <?= zen_draw_checkbox_field("add_address['ship']", '1', false, 'id="opc-add-ship"' . $parameters) ?>
-                <label class="checkboxLabel custom-control-label" for="opc-add-ship" title="<?= TITLE_ADD_TO_ADDRESS_BOOK ?>"><?= TEXT_ADD_TO_ADDRESS_BOOK ?></label>
+                <label class="checkboxLabel form-check-label" for="opc-add-ship" title="<?= TITLE_ADD_TO_ADDRESS_BOOK ?>"><?= TEXT_ADD_TO_ADDRESS_BOOK ?></label>
             </div>
 <?php
         }

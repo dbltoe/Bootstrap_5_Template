@@ -18,15 +18,13 @@ $modal_image_alt = sprintf(MODAL_ADDL_IMAGE_PLACEHOLDER_ALT, $modal_products_nam
             <div class="modal-body">
                 <div class="modal-header">
                     <h5 class="modal-title" id="myModalLabel"><?php echo $modal_products_name; ?></h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="<?php echo TEXT_MODAL_CLOSE; ?>">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo TEXT_MODAL_CLOSE; ?>"></button>
                 </div>
                 <div class="p-2"></div>
                 <img class="showimage img-responsive" alt="<?php echo $modal_image_alt; ?>" title="<?php echo $modal_products_name; ?>" src="<?php echo $products_image_large; ?>">
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal"><?php echo TEXT_MODAL_CLOSE; ?></button>
+                <button type="button" class="btn btn-default" data-bs-dismiss="modal"><?php echo TEXT_MODAL_CLOSE; ?></button>
             </div>
         </div>
     </div>

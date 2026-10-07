@@ -39,7 +39,7 @@ if ($_SESSION['cart']->count_contents() > 0) {
 }
 
 if ($_SESSION['cart']->count_contents() > 0) {
-    $content .= '<div class="cartBoxTotal font-weight-bold text-right pr-3">' . $currencies->format($_SESSION['cart']->show_total()) . '</div>';
+    $content .= '<div class="cartBoxTotal fw-bold text-end pe-3">' . $currencies->format($_SESSION['cart']->show_total()) . '</div>';
     $content .= '<div class="p-3"></div>';
 }
 

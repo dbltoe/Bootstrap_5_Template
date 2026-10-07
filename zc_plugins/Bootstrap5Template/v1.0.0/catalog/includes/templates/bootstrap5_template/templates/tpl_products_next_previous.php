@@ -27,10 +27,10 @@ if ($products_found_count > 1) {
     </div>
 
     <div class="d-none d-sm-block" role="group">
-        <a class="p-2 btn button_prev mr-2" href="<?php echo zen_href_link(zen_get_info_page($previous), "cPath=$cPath&products_id=$previous"); ?>">
+        <a class="p-2 btn button_prev me-2" href="<?php echo zen_href_link(zen_get_info_page($previous), "cPath=$cPath&products_id=$previous"); ?>">
             <?php echo $previous_image . ($previous_button === '' ? '' : BUTTON_PREVIOUS_ALT); ?>
         </a>
-        <a class="p-2 btn button_return_to_product_list mr-2" href="<?php echo zen_href_link(FILENAME_DEFAULT, "cPath=$cPath"); ?>">
+        <a class="p-2 btn button_return_to_product_list me-2" href="<?php echo zen_href_link(FILENAME_DEFAULT, "cPath=$cPath"); ?>">
             <?php echo BUTTON_RETURN_TO_PROD_LIST_ALT; ?>
         </a>
         <a class="p-2 btn button_next" href="<?php echo zen_href_link(zen_get_info_page($next_item), "cPath=$cPath&products_id=$next_item"); ?>">

@@ -34,7 +34,7 @@ if ($offer_account_creation) {
             <p class="card-title"><?= TEXT_GUEST_ADD_PWD_TO_CREATE_ACCT ?></p>
             
             <?= zen_draw_form('guest-pwd', zen_href_link(FILENAME_CHECKOUT_SUCCESS, 'action=create_account', 'SSL'), 'post') ?>
-                <div class="form-group row">
+                <div class="mb-3 row">
                     <label class="inputLabel" for="password-new" class="col-sm-2 col-form-label"><?= ENTRY_PASSWORD ?></label>
                     <div class="col-sm-4">
                         <?= zen_draw_password_field('password', '', 'id="password-new" autocomplete="off" placeholder="' . ENTRY_PASSWORD_TEXT . '"') ?>
@@ -49,24 +49,24 @@ if ($offer_account_creation) {
 <?php
     if (zen_config('ACCOUNT_NEWSLETTER_STATUS') !== '0') {
 ?>
-                <div class="custom-control custom-checkbox">
+                <div class="form-check">
                     <?= zen_draw_checkbox_field('newsletter', '1', false, 'id="newsletter-checkbox"') ?>
-                    <label class="custom-control-label checkboxLabel" for="newsletter-checkbox"> <?= ENTRY_NEWSLETTER ?></label>
+                    <label class="form-check-label checkboxLabel" for="newsletter-checkbox"> <?= ENTRY_NEWSLETTER ?></label>
                 </div>
                 <?= (!empty(ENTRY_NEWSLETTER_TEXT) ? '<span class="alert">' . ENTRY_NEWSLETTER_TEXT . '</span>': '') ?>
 <?php 
     } 
 ?>
-                <div class="custom-control custom-radio custom-control-inline ml-3">
+                <div class="form-check form-check-inline ms-3">
                     <?= zen_draw_radio_field('email_format', 'HTML', ($email_format === 'HTML'),'id="email-format-html"') ?>
-                    <label class="custom-control-label radioButtonLabel" for="email-format-html"><?= ENTRY_EMAIL_HTML_DISPLAY ?></label>
+                    <label class="form-check-label radioButtonLabel" for="email-format-html"><?= ENTRY_EMAIL_HTML_DISPLAY ?></label>
                 </div>
-                <div class="custom-control custom-radio custom-control-inline">
+                <div class="form-check form-check-inline">
                     <?= zen_draw_radio_field('email_format', 'TEXT', ($email_format === 'TEXT'), 'id="email-format-text"') ?>
-                    <label class="custom-control-label radioButtonLabel" for="email-format-text"><?= ENTRY_EMAIL_TEXT_DISPLAY ?></label>
+                    <label class="form-check-label radioButtonLabel" for="email-format-text"><?= ENTRY_EMAIL_TEXT_DISPLAY ?></label>
                 </div>
                 
-                <div class="text-right"><?= zen_image_submit(BUTTON_IMAGE_CREATE_ACCOUNT, BUTTON_CREATE_ACCOUNT_ALT) ?></div>
+                <div class="text-end"><?= zen_image_submit(BUTTON_IMAGE_CREATE_ACCOUNT, BUTTON_CREATE_ACCOUNT_ALT) ?></div>
             <?= '</form>' ?>
         </div>
     </div>

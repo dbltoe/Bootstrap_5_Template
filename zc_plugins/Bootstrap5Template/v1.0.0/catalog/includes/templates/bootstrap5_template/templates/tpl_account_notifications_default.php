@@ -25,9 +25,9 @@
     <div id="globalNotifications-card" class="card mb-3">
         <h3 id="globalNotifications-card-header" class="card-header"><?php echo GLOBAL_NOTIFICATIONS_TITLE; ?></h3>
         <div id="globalNotifications-card-body" class="card-body p-3">
-            <div class="custom-control custom-checkbox">
+            <div class="form-check">
                 <?php echo zen_draw_checkbox_field('product_global', '1', ($global->fields['global_product_notifications'] === '1'), 'id="globalnotify"'); ?>
-                <label class="custom-control-label" for="globalnotify"><?php echo GLOBAL_NOTIFICATIONS_DESCRIPTION; ?></label>
+                <label class="form-check-label" for="globalnotify"><?php echo GLOBAL_NOTIFICATIONS_DESCRIPTION; ?></label>
             </div>
 
             <div id="productNotifications-btn-toolbar" class="btn-toolbar justify-content-end my-3" role="toolbar">
@@ -54,9 +54,9 @@ if ($flag_global_notifications !== '1') {
          */
         foreach ($notificationsArray as $notifications) {
 ?>
-            <div class="custom-control custom-checkbox">
+            <div class="form-check">
                 <?php echo zen_draw_checkbox_field('notify[]', $notifications['products_id'], true, 'id="notify-' . $notifications['counter'] . '"')?>
-                <label class="custom-control-label" for="notify-<?php echo $notifications['counter']; ?>"><?php echo $notifications['products_name']; ?></label>
+                <label class="form-check-label" for="notify-<?php echo $notifications['counter']; ?>"><?php echo $notifications['products_name']; ?></label>
             </div>
 <?php
         }

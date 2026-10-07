@@ -45,7 +45,7 @@ if ($_SESSION['opc']->isGuestCheckout()) {
 <?php
     }
 ?>
-       <div class="opc-buttons text-right">
+       <div class="opc-buttons text-end">
             <div class="d-flex justify-content-around mt-2">
                 <div id="opc-guest-cancel"><?= zen_image_button(BUTTON_IMAGE_CANCEL, BUTTON_CANCEL_CHANGES_ALT, $cancel_title) ?></div>
                 <div id="opc-guest-save"><?= zen_image_button(BUTTON_IMAGE_UPDATE, BUTTON_SAVE_CHANGES_ALT, $save_title) ?></div>

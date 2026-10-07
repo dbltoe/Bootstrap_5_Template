@@ -25,7 +25,7 @@ if (!$token_error) {
     <?= zen_draw_hidden_field('reset_token', $reset_token) ?>
         <div class="content mb-3">
             <div class="card-body p-3">
-                <div class="required-info text-right"><?= FORM_REQUIRED_INFORMATION ?></div>
+                <div class="required-info text-end"><?= FORM_REQUIRED_INFORMATION ?></div>
 
                 <label class="inputLabel" for="password-new"><?= ENTRY_PASSWORD_NEW ?></label>
                 <?= zen_draw_password_field('password_new','','id="password-new" autocomplete="new-password" placeholder="' . ENTRY_PASSWORD_NEW_TEXT . '" required') ?>

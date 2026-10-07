@@ -49,7 +49,7 @@ if (($_GET['action'] ?? false) === 'success') {
     <div id="contactUs-card" class="card">
         <h2 id="contactUs-card-header" class="card-header"><?= HEADING_TITLE ?></h2>
         <div id="contactUs-card-body" class="card-body">
-            <div id="contactUs-required-info" class="required-info text-right my-3"><?= FORM_REQUIRED_INFORMATION ?></div>
+            <div id="contactUs-required-info" class="required-info text-end my-3"><?= FORM_REQUIRED_INFORMATION ?></div>
 <?php
     // show dropdown if set
     if (zen_config('CONTACT_US_LIST') !== '') {

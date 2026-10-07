@@ -1,0 +1,5 @@
+manifest.php
+catalog/includes/functions/bs5t_functions.php
+catalog/includes/modules/pages/site_map/header_php_site_map_bs5_template.php
+catalog/includes/modules/pages/page_not_found/header_php_page_not_found_bs5_template.php
+catalog/includes/templates/bootstrap5_template/common/html_header.php

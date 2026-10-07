@@ -17,8 +17,8 @@
 if ($flagHasCartContents) {
     if ($_SESSION['cart']->count_contents() > 0) {
 ?>
-    <div id="shoppingCartDefault-helpLink" class="helpLink float-right p-3">
-        <a data-toggle="modal" href="#cartHelpModal"><?= TEXT_CART_MODAL_HELP ?></a>
+    <div id="shoppingCartDefault-helpLink" class="helpLink float-end p-3">
+        <a data-bs-toggle="modal" href="#cartHelpModal"><?= TEXT_CART_MODAL_HELP ?></a>
     </div>
 
     <?php require $template->get_template_dir('tpl_info_shopping_cart.php', DIR_WS_TEMPLATE, $current_page_base, 'modalboxes') . '/tpl_info_shopping_cart.php'; ?>
@@ -49,7 +49,7 @@ if ($flagHasCartContents) {
 <?php 
     if (!empty($totalsDisplay)) {
 ?>
-    <div id="shoppingCartDefault-cartTotalsDisplay" class="cartTotalsDisplay text-center font-weight-bold p-3"><?= $totalsDisplay ?></div>
+    <div id="shoppingCartDefault-cartTotalsDisplay" class="cartTotalsDisplay text-center fw-bold p-3"><?= $totalsDisplay ?></div>
 <?php
     }
 
@@ -97,11 +97,11 @@ if ($flagHasCartContents) {
         }
         if ($product['checkBoxDelete'] ) {
             $checkbox_field = zen_draw_checkbox_field('cart_delete[]', $product['id'], false, 'id="del-r-' . $product['id'] . '"');
-            $checkbox_field = str_replace('custom-control-input', 'form-check-input', $checkbox_field);
+            $checkbox_field = str_replace('form-check-input', 'form-check-input', $checkbox_field);
 ?>
                     <div class="form-check mt-1">
                         <?= $checkbox_field ?>
-                        <label class="form-check-label sr-only" for="del-r-<?= $product['id'] ?>"><?= ARIA_DELETE_ITEM_FROM_CART ?></label>
+                        <label class="form-check-label visually-hidden" for="del-r-<?= $product['id'] ?>"><?= ARIA_DELETE_ITEM_FROM_CART ?></label>
                     </div>
 <?php
         }
@@ -113,7 +113,7 @@ if ($flagHasCartContents) {
 
                 <td class="productsCell">
                     <a href="<?= $product['linkProductsName'] ?>">
-                        <span class="d-none d-sm-block float-left mr-3"><?= $product['productsImage'] ?></span>
+                        <span class="d-none d-sm-block float-start me-3"><?= $product['productsImage'] ?></span>
                         <?= $product['productsName'] . ' ' . $product['flagStockCheck'] ?>
                     </a>
 
@@ -147,11 +147,11 @@ if ($flagHasCartContents) {
         }
         if ($product['checkBoxDelete'] ) {
             $checkbox_field = zen_draw_checkbox_field('cart_delete[]', $product['id'], false, 'id="del-' . $product['id'] . '"');
-            $checkbox_field = str_replace('custom-control-input', 'form-check-input', $checkbox_field);
+            $checkbox_field = str_replace('form-check-input', 'form-check-input', $checkbox_field);
 ?>
                     <div class="form-check mt-1">
                         <?= $checkbox_field ?>
-                        <label class="form-check-label sr-only" for="del-<?= $product['id'] ?>"><?= ARIA_DELETE_ITEM_FROM_CART ?></label>
+                        <label class="form-check-label visually-hidden" for="del-<?= $product['id'] ?>"><?= ARIA_DELETE_ITEM_FROM_CART ?></label>
                     </div>
 <?php
         }
@@ -176,7 +176,7 @@ if ($flagHasCartContents) {
 ?>
                 </td>
                 <td colspan="5">
-                    <div id="cartTotal" class="text-right font-weight-bold"><?= SUB_TITLE_SUB_TOTAL ?> <?= $cartShowTotal ?></div>
+                    <div id="cartTotal" class="text-end fw-bold"><?= SUB_TITLE_SUB_TOTAL ?> <?= $cartShowTotal ?></div>
                 </td>
             </tr>
         </table>
@@ -200,14 +200,14 @@ if ($flagHasCartContents) {
 ?>
     <script>
     jQuery(document).ready(function () {
-        jQuery('#shippingEstimatorModal').modal('show');
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('shippingEstimatorModal')).show();
     });
     </script>
 <?php
         }
 ?>
     <div id="shoppingCartDefault-shoppingEstimator-btn-toolbar" class="btn-toolbar my-3" role="toolbar">
-        <?= zen_image_button(BUTTON_IMAGE_SHIPPING_ESTIMATOR, BUTTON_SHIPPING_ESTIMATOR_ALT, 'data-toggle="modal" data-target="#shippingEstimatorModal"') ?>
+        <?= zen_image_button(BUTTON_IMAGE_SHIPPING_ESTIMATOR, BUTTON_SHIPPING_ESTIMATOR_ALT, 'data-bs-toggle="modal" data-bs-target="#shippingEstimatorModal"') ?>
     </div>
 <?php
         require $template->get_template_dir('tpl_shipping_estimator.php', DIR_WS_TEMPLATE, $current_page_base, 'modalboxes') . '/tpl_shipping_estimator.php';

@@ -39,11 +39,11 @@ if (!isset($_GET['cPath'], $cPath)) {
     $excluded_get_params[] = 'cPath';
 }
 echo
-    zen_draw_form('sorter_form', zen_href_link($_GET['main_page']), 'get', 'class="form-inline"') .
+    zen_draw_form('sorter_form', zen_href_link($_GET['main_page']), 'get', 'class="d-flex flex-wrap align-items-center gap-2"') .
         zen_post_all_get_params($excluded_get_params) .
         zen_hide_session_id();
 ?>
-    <div class="form-group">
+    <div class="mb-3">
         <label for="disp-order-sorter"><?= TEXT_INFO_SORT_BY ?></label>
         <?= zen_draw_pull_down_menu('disp_order', $display_order_options, $disp_order, 'id="disp-order-sorter" class="mx-2" onchange="this.form.submit();"') ?>
     </div>

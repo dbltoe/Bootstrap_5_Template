@@ -58,7 +58,7 @@ if (zen_is_logged_in() && !zen_in_guest_checkout()) {
 <?php
     }
 ?>
-            <div class="font-weight-bold" id="seShipTo"><?= CART_SHIPPING_METHOD_TO ?></div>
+            <div class="fw-bold" id="seShipTo"><?= CART_SHIPPING_METHOD_TO ?></div>
             <address><?= zen_address_format($order->delivery['format_id'], $order->delivery, 1, ' ', '<br>') ?></address>
 <?php
 } elseif ($_SESSION['cart']->get_content_type() !== 'virtual') {
@@ -88,7 +88,7 @@ if (zen_is_logged_in() && !zen_in_guest_checkout()) {
 <?php
     }
 ?>
-            <div class="text-right mt-2 mb-2"><?= zen_image_submit(BUTTON_IMAGE_UPDATE, BUTTON_UPDATE_ALT) ?></div>
+            <div class="text-end mt-2 mb-2"><?= zen_image_submit(BUTTON_IMAGE_UPDATE, BUTTON_UPDATE_ALT) ?></div>
 <?php
 }
 ?>
@@ -119,7 +119,7 @@ if ($_SESSION['cart']->get_content_type() === 'virtual') {
                 <thead>
                     <tr>
                         <th scope="col" id="seProductsHeading"><?= CART_SHIPPING_METHOD_TEXT ?></th>
-                        <th scope="col" id="seTotalHeading" class="text-right"><?= CART_SHIPPING_METHOD_RATES ?></th>
+                        <th scope="col" id="seTotalHeading" class="text-end"><?= CART_SHIPPING_METHOD_RATES ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -149,13 +149,13 @@ if ($_SESSION['cart']->get_content_type() === 'virtual') {
 
         foreach ($next_module['methods'] as $next_method) {
             $thisquoteid = $next_module['id'] . '_' . $next_method['id'];
-            $extra_class = ($selected_shipping['id'] === $thisquoteid) ? 'font-weight-bold' : '';
+            $extra_class = ($selected_shipping['id'] === $thisquoteid) ? 'fw-bold' : '';
 ?>
                     <tr<?= $extra ?>>
                         <td class="<?= $extra_class ?>">
                             <?= $next_module['module'] ?>&nbsp;(<?= $next_method['title'] ?>)
                         </td>
-                        <td class="cartTotalDisplay text-right <?= $extra_class ?>">
+                        <td class="cartTotalDisplay text-end <?= $extra_class ?>">
                             <?= $currencies->format(zen_add_tax($next_method['cost'], $next_module['tax'] ?? 0)) ?>
                         </td>
 <?php

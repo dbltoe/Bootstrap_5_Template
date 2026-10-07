@@ -31,14 +31,14 @@ if ($banners->EOF) {
 
 $carousel_group_id = 'carouselGroup' . (int)$banner_group;
 ?>
-<div id="<?= $carousel_group_id ?>" class="carousel banner-carousel slide" data-ride="carousel">
+<div id="<?= $carousel_group_id ?>" class="carousel banner-carousel slide" data-bs-ride="carousel">
     <ol class="carousel-indicators">
 <?php
 $num_banners = $banners->RecordCount();
 $slide_to_class = ' class="active"';
 for ($slide_to = 0; $slide_to < $num_banners; $slide_to++) {
 ?>
-        <li data-target="#<?= $carousel_group_id ?>" data-slide-to="<?= $slide_to ?>"<?= $slide_to_class ?>></li>
+        <li data-bs-target="#<?= $carousel_group_id ?>" data-bs-slide-to="<?= $slide_to ?>"<?= $slide_to_class ?>></li>
 <?php
     $slide_to_class = '';
 }
@@ -62,12 +62,12 @@ foreach ($banners as $row) {
 }
 ?>
     </div>
-    <a class="carousel-control-prev" role="button" data-slide="prev" data-target="#<?= $carousel_group_id ?>">
+    <a class="carousel-control-prev" role="button" data-bs-slide="prev" data-bs-target="#<?= $carousel_group_id ?>">
         <span><i class="fas fa-lg fa-chevron-left" aria-hidden="true"></i></span>
-        <span class="sr-only"><?= BUTTON_PREVIOUS_ALT ?></span>
+        <span class="visually-hidden"><?= BUTTON_PREVIOUS_ALT ?></span>
     </a>
-    <a class="carousel-control-next" role="button" data-slide="next" data-target="#<?= $carousel_group_id ?>">
+    <a class="carousel-control-next" role="button" data-bs-slide="next" data-bs-target="#<?= $carousel_group_id ?>">
         <span><i class="fas fa-lg fa-chevron-right" aria-hidden="true"></i></span>
-        <span class="sr-only"><?= BUTTON_NEXT_ALT ?></span>
+        <span class="visually-hidden"><?= BUTTON_NEXT_ALT ?></span>
     </a>
 </div>

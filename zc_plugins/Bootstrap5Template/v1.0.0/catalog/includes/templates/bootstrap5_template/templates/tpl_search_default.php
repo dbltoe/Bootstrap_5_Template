@@ -25,8 +25,8 @@ $search_result_page = (defined('FILENAME_SEARCH_RESULT')) ? FILENAME_SEARCH_RESU
 
         <h1 id="addressBookDefault-pageHeading" class="pageHeading"><?php echo HEADING_TITLE_1; ?></h1>
 
-        <div id="advancedSearchDefault-helpLink" class="helpLink float-right p-3">
-            <a data-toggle="modal" href="#searchHelpModal"><?php echo TEXT_SEARCH_HELP_LINK; ?></a>
+        <div id="advancedSearchDefault-helpLink" class="helpLink float-end p-3">
+            <a data-bs-toggle="modal" href="#searchHelpModal"><?php echo TEXT_SEARCH_HELP_LINK; ?></a>
             <?php require $template->get_template_dir('tpl_search_help.php', DIR_WS_TEMPLATE, $current_page_base, 'modalboxes') . '/tpl_search_help.php'; ?>
         </div>
         <div class="clearfix"></div>
@@ -40,8 +40,8 @@ if ($messageStack->size('search') > 0) {
             <div id="searchTerms-card-body" class="card-body">
                 <?php echo zen_draw_input_field('keyword', $sData['keyword'], 'placeholder="' . KEYWORD_FORMAT_STRING . '" autofocus aria-label="' . KEYWORD_FORMAT_STRING . '"'); ?>
 
-                <div class="custom-control custom-checkbox mt-3">
-                    <?php echo zen_draw_checkbox_field('search_in_description', '1', $sData['search_in_description'], 'id="search-in-description"') . '<label class="custom-control-label" for="search-in-description">' . TEXT_SEARCH_IN_DESCRIPTION . '</label>'; ?>
+                <div class="form-check mt-3">
+                    <?php echo zen_draw_checkbox_field('search_in_description', '1', $sData['search_in_description'], 'id="search-in-description"') . '<label class="form-check-label" for="search-in-description">' . TEXT_SEARCH_IN_DESCRIPTION . '</label>'; ?>
                 </div>
             </div>
         </div>
@@ -51,8 +51,8 @@ if ($messageStack->size('search') > 0) {
             <div id="limitToCategory-card-body" class="card-body">
                 <?php echo zen_draw_pull_down_menu('categories_id', zen_get_categories([['id' => '', 'text' => TEXT_ALL_CATEGORIES]], '0' ,'', '1'), $sData['categories_id'], 'id="searchCategoryId" aria-label="' . PLEASE_SELECT . '"'); ?>
 
-                <div class="custom-control custom-checkbox mt-3">
-                    <?php echo zen_draw_checkbox_field('inc_subcat', '1', $sData['inc_subcat'], 'id="inc-subcat"'); ?><label class="custom-control-label" for="inc-subcat"><?php echo ENTRY_INCLUDE_SUBCATEGORIES; ?></label>
+                <div class="form-check mt-3">
+                    <?php echo zen_draw_checkbox_field('inc_subcat', '1', $sData['inc_subcat'], 'id="inc-subcat"'); ?><label class="form-check-label" for="inc-subcat"><?php echo ENTRY_INCLUDE_SUBCATEGORIES; ?></label>
                 </div>
             </div>
         </div>

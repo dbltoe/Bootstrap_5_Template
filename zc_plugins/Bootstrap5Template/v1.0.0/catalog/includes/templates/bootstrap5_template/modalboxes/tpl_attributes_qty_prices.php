@@ -23,9 +23,7 @@ if ($processing_completed === true) {
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="attributesQtyPricesModalLabel"><?= TEXT_ATTRIBUTES_QTY_PRICES_HELP ?></h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="<?= TEXT_MODAL_CLOSE ?>">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= TEXT_MODAL_CLOSE ?>"></button>
       </div>
       <div class="modal-body">
 <?php
@@ -118,7 +116,7 @@ foreach ($products_options_names_lookup as $next_option) {
                 }
 
                 $attribute_quantity .= '<td class="text-center">' . $zc_disp_qty . '</td>';
-                $attribute_quantity_price .= '<td class="text-right">' . $currencies->display_price($attribute_table_cost[$i + 1], zen_get_tax_rate($products_tax_class_id)) . '</td>';
+                $attribute_quantity_price .= '<td class="text-end">' . $currencies->display_price($attribute_table_cost[$i + 1], zen_get_tax_rate($products_tax_class_id)) . '</td>';
                 $cnt_qty_prices++;
             }
 ?>
@@ -184,7 +182,7 @@ if ($show_onetime === 'true') {
                 }
                 for ($i = 0, $n = $size; $i < $n; $i += 2) {
                     $attribute_quantity .= '<td class="text-center">' . $attribute_table_cost[$i] . '</td>';
-                    $attribute_quantity_price .= '<td class="text-right">' . $currencies->display_price($attribute_table_cost[$i + 1], zen_get_tax_rate($products_tax_class_id)) . '</td>';
+                    $attribute_quantity_price .= '<td class="text-end">' . $currencies->display_price($attribute_table_cost[$i + 1], zen_get_tax_rate($products_tax_class_id)) . '</td>';
                     $cnt_qty_prices++;
                 }
 ?>
@@ -213,7 +211,7 @@ if ($show_onetime === 'true') {
 ?>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal"><?= TEXT_MODAL_CLOSE ?></button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= TEXT_MODAL_CLOSE ?></button>
       </div>
     </div>
   </div>

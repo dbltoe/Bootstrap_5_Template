@@ -284,9 +284,9 @@ class Bs5tObserver extends base
             case 'NOTIFY_ZEN_DRAW_SELECTION_FIELD':
                 $selection = $p2;
                 if (str_contains($selection, 'class="')) {
-                    $selection = str_replace('class="', 'class="custom-control-input ', $selection);
+                    $selection = str_replace('class="', 'class="form-check-input ', $selection);
                 } else {
-                    $selection = str_replace('<input ', '<input class="custom-control-input" ', $selection);
+                    $selection = str_replace('<input ', '<input class="form-check-input" ', $selection);
                 }
                 $p2 = $selection;
                 break;
@@ -304,9 +304,9 @@ class Bs5tObserver extends base
             case 'NOTIFY_ZEN_DRAW_PULL_DOWN_MENU':
                 $field = $p2;
                 if (str_contains($field, 'class="')) {
-                    $field = str_replace('class="', 'class="custom-select ', $field);
+                    $field = str_replace('class="', 'class="form-select ', $field);
                 } else {
-                    $field = str_replace('<select ', '<select class="custom-select" ', $field);
+                    $field = str_replace('<select ', '<select class="form-select" ', $field);
                 }
                 $p2 = $field;
                 break;
@@ -326,7 +326,7 @@ class Bs5tObserver extends base
                 break;
 
             case 'NOTIFY_ORDER_COUPON_LINK':
-                $zc_coupon_link = '<a data-toggle="modal" data-id="'. $p1['coupon_id']. '" href="#couponHelpModal">';
+                $zc_coupon_link = '<a data-bs-toggle="modal" data-id="'. $p1['coupon_id']. '" href="#couponHelpModal">';
                 $p2 = $zc_coupon_link;
                 break;
 
@@ -362,7 +362,7 @@ class Bs5tObserver extends base
             // zc158 adds this notification to the core, possibly hand-edited for zc157 installations.
             //
             case 'NOTIFY_OT_COUPON_GENERATE_POPUP_LINK':
-                $p2 = '<a data-toggle="modal" data-id="' . $p1['coupon_id'] . '" href="#couponHelpModal">' . $p1['coupon_code'] . '</a>';
+                $p2 = '<a data-bs-toggle="modal" data-id="' . $p1['coupon_id'] . '" href="#couponHelpModal">' . $p1['coupon_code'] . '</a>';
                 break;
 
             default:

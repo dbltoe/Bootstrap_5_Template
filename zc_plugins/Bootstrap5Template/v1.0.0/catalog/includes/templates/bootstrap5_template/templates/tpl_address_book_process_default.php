@@ -37,7 +37,7 @@ if (isset($_GET['edit'])) {
 <?php
 if (isset($_GET['delete'])) {
 ?>
-    <div class="required-info text-right"><?php echo DELETE_ADDRESS_DESCRIPTION; ?></div>
+    <div class="required-info text-end"><?php echo DELETE_ADDRESS_DESCRIPTION; ?></div>
 
     <address><?php echo zen_address_label($_SESSION['customer_id'], $_GET['delete'], true, ' ', '<br>'); ?></address>
     <br class="clearBoth">

@@ -15,7 +15,7 @@ $_SESSION['zca_bootstrap_ot_colspan'] = ($display_tax_column) ? '3' : '2';
 <div class="table-responsive card mb-3">
     <h4 class="card-header"><?= HEADING_PRODUCTS ?></h4>
     <div class="card-body">
-        <div class="text-right mb-2">
+        <div class="text-end mb-2">
             <?= bs5t_button_link(zen_href_link(FILENAME_SHOPPING_CART), BUTTON_EDIT_SMALL_ALT, 'small_edit d-block') ?>
         </div>
         <table class="cartTableDisplay table table-bordered table-striped">
@@ -31,7 +31,7 @@ if ($display_tax_column === true) {
 <?php
 }
 ?>
-                    <th scope="col" id="ccTotalHeading" class="text-right"><?= TABLE_HEADING_TOTAL ?></th>
+                    <th scope="col" id="ccTotalHeading" class="text-end"><?= TABLE_HEADING_TOTAL ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -71,7 +71,7 @@ for ($i = 0, $n = count($order->products); $i < $n; $i++) {
 <?php
     }  // endif tax info display
 ?>
-                    <td class="cartTotalDisplay productPrice text-right">
+                    <td class="cartTotalDisplay productPrice text-end">
 <?php 
     echo $currencies->display_price($order->products[$i]['final_price'], $order->products[$i]['tax'], $order->products[$i]['qty']);
     if ($order->products[$i]['onetime_charges'] != 0 ) {

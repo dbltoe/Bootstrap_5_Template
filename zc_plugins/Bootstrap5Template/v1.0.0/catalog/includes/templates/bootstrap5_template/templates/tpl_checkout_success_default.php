@@ -121,9 +121,9 @@ if ($flag_show_products_notification === true) {
 <?php
     foreach ($notificationsArray as $notifications) {
 ?>
-                <div class="custom-control custom-checkbox">
+                <div class="form-check">
                     <?= zen_draw_checkbox_field('notify[]', $notifications['products_id'], true, 'id="notify-' . $notifications['counter'] . '"') ?>
-                    <label class="custom-control-label checkboxLabel" for="notify-<?= $notifications['counter'] ?>">
+                    <label class="form-check-label checkboxLabel" for="notify-<?= $notifications['counter'] ?>">
                         <?= $notifications['products_name'] ?>
                     </label>
                 </div>

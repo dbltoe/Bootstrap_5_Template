@@ -8,7 +8,8 @@ $(function() {
     // When a search-icon is clicked, display the search form.
     //
     $('#search-icon, #mobile-search').on('click', function() {
-        $('#search-wrapper').modal();
+        // Bootstrap 5: a bare .modal() only creates the instance; it no longer shows it.
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('search-wrapper')).show();
     });
 
     $('#search-wrapper').on('shown.bs.modal', function() {
@@ -182,7 +183,7 @@ $(function() {
         if (e.key === 'Enter') {
             e.preventDefault();
             doDebouncedSearch.cancel();
-            $('#search-wrapper').modal('dispose');
+            bootstrap.Modal.getInstance(document.getElementById('search-wrapper'))?.dispose();
             window.location.replace(getSearchPageLink(getKeyword()));
         }
     });

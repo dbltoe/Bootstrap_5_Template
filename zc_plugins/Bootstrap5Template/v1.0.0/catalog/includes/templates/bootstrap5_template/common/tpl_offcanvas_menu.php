@@ -10,7 +10,7 @@
  */
 ?>
 <li class="nav-item dropdown d-lg-none">
-    <a class="nav-link dropdown-toggle" href="#" id="categoryDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <a class="nav-link dropdown-toggle" href="#" id="categoryDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
         <?= BOX_HEADING_CATEGORIES ?>
     </a>
     <div class="dropdown-menu">
@@ -112,7 +112,7 @@ if (!$information_sidebox->EOF) {
         if (count($information) > 0) {
 ?>
 <li class="nav-item dropdown d-lg-none">
-    <a class="nav-link dropdown-toggle" href="#" id="infoDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <a class="nav-link dropdown-toggle" href="#" id="infoDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
         <?= BOX_HEADING_INFORMATION ?>
     </a>
     <div class="dropdown-menu" aria-labelledby="infoDropdown">
@@ -154,7 +154,7 @@ if (!$more_information_sidebox->EOF) {
         if (count($more_information) > 0) {
 ?>
 <li class="nav-item dropdown d-lg-none">
-    <a class="nav-link dropdown-toggle" href="#" id="moreInfoDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <a class="nav-link dropdown-toggle" href="#" id="moreInfoDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
         <?= BOX_HEADING_MORE_INFORMATION ?>
     </a>
     <div class="dropdown-menu" aria-labelledby="moreInfoDropdown">
@@ -244,7 +244,7 @@ if ($tplSetting->EZPAGES_STATUS_SIDEBOX === '1' || ($tplSetting->EZPAGES_STATUS_
     if (!empty($page_query_list_sidebox)) {
 ?>
 <li class="nav-item dropdown d-lg-none">
-    <a class="nav-link dropdown-toggle" href="#" id="ezpagesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    <a class="nav-link dropdown-toggle" href="#" id="ezpagesDropdown" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
         <?= BOX_HEADING_EZPAGES ?>
     </a>
     <div class="dropdown-menu mb-2">

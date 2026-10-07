@@ -16,9 +16,9 @@ if ($shipping_module_available === true && $display_payment_block === true) {
     <h4 class="card-header"><?= TABLE_HEADING_PRIVACY_CONDITIONS ?></h4>
     <div class="card-body">
         <div class="information mb-2"><?= TEXT_PRIVACY_CONDITIONS_DESCRIPTION ?></div>
-        <div class="custom-control custom-checkbox">
+        <div class="form-check">
             <?= zen_draw_checkbox_field('privacy_conditions', '1', false, 'id="privacy" required') ?>
-            <label class="custom-control-label checkboxLabel" for="privacy"><?= TEXT_PRIVACY_CONDITIONS_CONFIRM ?></label>
+            <label class="form-check-label checkboxLabel" for="privacy"><?= TEXT_PRIVACY_CONDITIONS_CONFIRM ?></label>
         </div>
     </div>
 </div>
@@ -31,9 +31,9 @@ if ($shipping_module_available === true && $display_payment_block === true) {
     <h4 class="card-header"><?= TABLE_HEADING_CONDITIONS ?></h4>
     <div class="card-body">
         <div class="mb-2"><?= TEXT_CONDITIONS_DESCRIPTION ?></div>
-        <div class="custom-control custom-checkbox">
+        <div class="form-check">
             <?= zen_draw_checkbox_field('conditions', '1', false, 'id="conditions" required') ?>
-            <label class="custom-control-label checkboxLabel" for="conditions"><?= TEXT_CONDITIONS_CONFIRM ?></label>
+            <label class="form-check-label checkboxLabel" for="conditions"><?= TEXT_CONDITIONS_CONFIRM ?></label>
         </div>
     </div>
 </div>

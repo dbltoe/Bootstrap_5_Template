@@ -343,9 +343,9 @@ foreach ($products_options_names as $next_option_name) {
             switch ($next_option_name['products_options_images_style']) {
                 case '0':
                     $tmp_radio .=
-                        '<div class="custom-control custom-radio">' . 
+                        '<div class="form-check">' . 
                             zen_draw_radio_field($option_form_name, $products_options_value_id, $selected_attribute, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) .
-                            '<label class="custom-control-label attribsRadioButton zero" for="' . $inputFieldId . '">' .
+                            '<label class="form-check-label attribsRadioButton zero" for="' . $inputFieldId . '">' .
                                 $products_options_details .
                             '</label>' .
                         '</div>' . "\n";
@@ -353,9 +353,9 @@ foreach ($products_options_names as $next_option_name) {
 
                 case '1':
                     $tmp_radio .=
-                        '<div class="custom-control custom-radio mb-2">' .
+                        '<div class="form-check mb-2">' .
                             zen_draw_radio_field($option_form_name, $products_options_value_id, $selected_attribute, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) .
-                            '<label class="custom-control-label attribsRadioButton one" for="' . $inputFieldId . '">' .
+                            '<label class="form-check-label attribsRadioButton one" for="' . $inputFieldId . '">' .
                                 $attributes_image . $products_options_details .
                             '</label>' .
                         '</div>' . "\n";
@@ -363,9 +363,9 @@ foreach ($products_options_names as $next_option_name) {
 
                 case '2':
                     $tmp_radio .=
-                        '<div class="custom-control custom-radio">' .
+                        '<div class="form-check">' .
                             zen_draw_radio_field($option_form_name, $products_options_value_id, $selected_attribute, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) .
-                            '<label class="custom-control-label attribsRadioButton two" for="' . $inputFieldId . '">' .
+                            '<label class="form-check-label attribsRadioButton two" for="' . $inputFieldId . '">' .
                                 $products_options_details .
                             '</label><br>' .
                             $attributes_image .
@@ -380,11 +380,11 @@ foreach ($products_options_names as $next_option_name) {
                     }
 
                     $input_properties = 'class="position-relative" id="' . $inputFieldId . '" ' . $data_properties . $field_disabled;
-                    $tmp_attributes_image .= '<div class="custom-control custom-radio mb-2 attribImg">';
+                    $tmp_attributes_image .= '<div class="form-check mb-2 attribImg">';
                     if (!empty($next_option['attributes_image'])) {
                         $tmp_attributes_image .=
                             zen_draw_radio_field($option_form_name, $products_options_value_id, $selected_attribute, $input_properties) .
-                            '<label class="custom-control-label attribsRadioButton three" for="' . $inputFieldId . '">' .
+                            '<label class="form-check-label attribsRadioButton three" for="' . $inputFieldId . '">' .
                                 zen_image(DIR_WS_IMAGES . $next_option['attributes_image']) .
                                 (zen_config('PRODUCT_IMAGES_ATTRIBUTES_NAMES') === '1' ? '<br>' . $next_option['products_options_values_name'] : '') .
                                 $products_options_details_noname .
@@ -393,7 +393,7 @@ foreach ($products_options_names as $next_option_name) {
                         $tmp_attributes_image .=
                             zen_draw_radio_field($option_form_name,  $products_options_value_id, $selected_attribute, $input_properties) .
                             '<br>' .
-                            '<label class="custom-control-label attribsRadioButton threeA" for="' . $inputFieldId . '">' .
+                            '<label class="form-check-label attribsRadioButton threeA" for="' . $inputFieldId . '">' .
                                 $next_option['products_options_values_name'] . $products_options_details_noname .
                             '</label>';
                     }
@@ -408,7 +408,7 @@ foreach ($products_options_names as $next_option_name) {
                         $tmp_attributes_image_row = 1;
                     }
 
-                    $input_properties = 'class="form-check-input position-static opacity-100 z-0 ml-0 mb-2" id="' . $inputFieldId . '" ' . $data_properties . $field_disabled;
+                    $input_properties = 'class="form-check-input position-static opacity-100 z-0 ms-0 mb-2" id="' . $inputFieldId . '" ' . $data_properties . $field_disabled;
                     $tmp_attributes_image .= '<div class="form-check d-flex flex-column align-items-center attribImg">';
                     if (!empty($next_option['attributes_image'])) {
                         $tmp_attributes_image .=
@@ -437,7 +437,7 @@ foreach ($products_options_names as $next_option_name) {
                         $tmp_attributes_image_row = 1;
                     }
 
-                    $input_properties = 'class="form-check-input position-static opacity-100 z-0 ml-0 mb-2" id="' . $inputFieldId . '" ' . $data_properties . $field_disabled;
+                    $input_properties = 'class="form-check-input position-static opacity-100 z-0 ms-0 mb-2" id="' . $inputFieldId . '" ' . $data_properties . $field_disabled;
                     $tmp_attributes_image .= '<div class="form-check d-flex flex-column align-items-center attribImg">';
                     if (!empty($next_option['attributes_image'])) {
                         $tmp_attributes_image .=
@@ -499,18 +499,18 @@ foreach ($products_options_names as $next_option_name) {
             switch ($next_option_name['products_options_images_style']) {
                 case '0':
                     $tmp_checkbox .=
-                        '<div class="custom-control custom-checkbox">' .
+                        '<div class="form-check">' .
                             zen_draw_checkbox_field($checkbox_form_name, $products_options_value_id, $selected_attribute, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) .
-                            '<label class="custom-control-label attribsCheckbox" for="' . $inputFieldId . '">' .
+                            '<label class="form-check-label attribsCheckbox" for="' . $inputFieldId . '">' .
                                 $products_options_details .
                             '</label>' .
                         '</div>' . "\n";
                     break;
                 case '1':
                     $tmp_checkbox .=
-                        '<div class="custom-control custom-checkbox">' .
+                        '<div class="form-check">' .
                             zen_draw_checkbox_field($checkbox_form_name, $products_options_value_id, $selected_attribute, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) .
-                            '<label class="custom-control-label attribsCheckbox" for="' . $inputFieldId . '">' .
+                            '<label class="form-check-label attribsCheckbox" for="' . $inputFieldId . '">' .
                                 (!empty($next_option['attributes_image']) ? zen_image(DIR_WS_IMAGES . $next_option['attributes_image'], '', '', '' ) . '  ' : '') .
                                 $products_options_details .
                             '</label>' .
@@ -518,9 +518,9 @@ foreach ($products_options_names as $next_option_name) {
                     break;
                 case '2':
                     $tmp_checkbox .=
-                        '<div class="custom-control custom-checkbox">' .
+                        '<div class="form-check">' .
                             zen_draw_checkbox_field($checkbox_form_name, $products_options_value_id, $selected_attribute, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) .
-                            '<label class="custom-control-label attribsCheckbox" for="' . $inputFieldId . '">' .
+                            '<label class="form-check-label attribsCheckbox" for="' . $inputFieldId . '">' .
                                 $products_options_details .
                                 (!empty($next_option['attributes_image']) ? '<br>' . zen_image(DIR_WS_IMAGES . $next_option['attributes_image'], '', '', '' ) : '') .
                             '</label>' .
@@ -537,9 +537,9 @@ foreach ($products_options_names as $next_option_name) {
 
                     if (!empty($next_option['attributes_image'])) {
                         $tmp_attributes_image .=
-                            '<div class="custom-control custom-checkbox attribImg">' .
+                            '<div class="form-check attribImg">' .
                                 zen_draw_checkbox_field($checkbox_form_name, $products_options_value_id, $selected_attribute, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) .
-                                '<label class="custom-control-label attribsCheckbox" for="' . $inputFieldId . '">' .
+                                '<label class="form-check-label attribsCheckbox" for="' . $inputFieldId . '">' .
                                     zen_image(DIR_WS_IMAGES . $next_option['attributes_image']) .
                                     (zen_config('PRODUCT_IMAGES_ATTRIBUTES_NAMES') === '1' ? '<br>' . $next_option['products_options_values_name'] : '') .
                                     $products_options_details_noname .
@@ -547,10 +547,10 @@ foreach ($products_options_names as $next_option_name) {
                             '</div>' . "\n";
                     } else {
                         $tmp_attributes_image .=
-                            '<div class="custom-control custom-checkbox attribImg">' .
+                            '<div class="form-check attribImg">' .
                                 zen_draw_checkbox_field($checkbox_form_name, $products_options_value_id, $selected_attribute, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) .
                                 '<br>' .
-                                '<label class="custom-control-label attribsCheckbox" for="' . $inputFieldId . '">' .
+                                '<label class="form-check-label attribsCheckbox" for="' . $inputFieldId . '">' .
                                     $next_option['products_options_values_name'] .
                                     $products_options_details_noname .
                                 '</label>' .
@@ -568,8 +568,8 @@ foreach ($products_options_names as $next_option_name) {
 
                     if (!empty($next_option['attributes_image'])) {
                         $tmp_attributes_image .=
-                            '<div class="custom-control custom-checkbox attribImg">' .
-                                '<label class="custom-control-label attribsCheckbox" for="' . $inputFieldId . '">' .
+                            '<div class="form-check attribImg">' .
+                                '<label class="form-check-label attribsCheckbox" for="' . $inputFieldId . '">' .
                                     zen_image(DIR_WS_IMAGES . $next_option['attributes_image']) .
                                     (zen_config('PRODUCT_IMAGES_ATTRIBUTES_NAMES') === '1' ? '<br>' . $next_option['products_options_values_name'] : '') .
                                     (!empty($products_options_details_noname) ? '<br>' . $products_options_details_noname : '') .
@@ -578,8 +578,8 @@ foreach ($products_options_names as $next_option_name) {
                             '</div>' . "\n";
                     } else {
                         $tmp_attributes_image .=
-                            '<div class="custom-control custom-checkbox attribImg">' .
-                                '<label class="custom-control-label attribsCheckbox" for="' . $inputFieldId . '">' .
+                            '<div class="form-check attribImg">' .
+                                '<label class="form-check-label attribsCheckbox" for="' . $inputFieldId . '">' .
                                     $next_option['products_options_values_name'] .
                                     (!empty($products_options_details_noname) ? '<br>' . $products_options_details_noname : '') .
                                 '</label><br>' .
@@ -598,21 +598,21 @@ foreach ($products_options_names as $next_option_name) {
 
                     if (!empty($next_option['attributes_image'])) {
                         $tmp_attributes_image .=
-                            '<div class="custom-control custom-checkbox attribImg">' .
+                            '<div class="form-check attribImg">' .
                                 zen_draw_checkbox_field($checkbox_form_name, $products_options_value_id, $selected_attribute, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) .
                                 '<br>' .
                                 zen_image(DIR_WS_IMAGES . $next_option['attributes_image']) .
-                                '<label class="custom-control-label attribsCheckbox" for="' . $inputFieldId . '">' .
+                                '<label class="form-check-label attribsCheckbox" for="' . $inputFieldId . '">' .
                                     (zen_config('PRODUCT_IMAGES_ATTRIBUTES_NAMES') === '1' ? '<br>' . $next_option['products_options_values_name'] : '') .
                                     (!empty($products_options_details_noname) ? '<br>' . $products_options_details_noname : '') .
                                 '</label>' .
                             '</div>' . "\n";
                     } else {
                         $tmp_attributes_image .=
-                            '<div class="custom-control custom-checkbox attribImg">' .
+                            '<div class="form-check attribImg">' .
                                 zen_draw_checkbox_field($checkbox_form_name, $products_options_value_id, $selected_attribute, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) .
                                 '<br>' .
-                                '<label class="custom-control-label attribsCheckbox" for="' . $inputFieldId . '">' .
+                                '<label class="form-check-label attribsCheckbox" for="' . $inputFieldId . '">' .
                                     $next_option['products_options_values_name'] .
                                     (!empty($products_options_details_noname) ? '<br>' . $products_options_details_noname : '') .
                                 '</label>' .
@@ -713,7 +713,7 @@ foreach ($products_options_names as $next_option_name) {
             if (zen_run_normal() && zen_check_show_prices()) {
                 $file_attribute_value = $_SESSION['cart']->contents[$prod_id]['attributes_values'][$products_options_id] ?? '';
                 $tmp_html =
-                    '<input class="form-control-file" type="file" name="id[' . zen_config('TEXT_PREFIX') . $products_options_id . ']"  id="' . $inputFieldId . '" ' . $data_properties . '><br>' . 
+                    '<input class="form-control" type="file" name="id[' . zen_config('TEXT_PREFIX') . $products_options_id . ']"  id="' . $inputFieldId . '" ' . $data_properties . '><br>' . 
                     $file_attribute_value . "\n" .
                     zen_draw_hidden_field(zen_config('UPLOAD_PREFIX') . $number_of_uploads, $products_options_id) . "\n" .
                     zen_draw_hidden_field(zen_config('TEXT_PREFIX') . zen_config('UPLOAD_PREFIX') . $number_of_uploads, $file_attribute_value);
@@ -804,7 +804,7 @@ foreach ($products_options_names as $next_option_name) {
                 $options_name[] = $products_options_name;
             }
             $options_html_id[] = 'drprad-attrib-' . $products_options_id;
-            $options_menu[] = '<div class="custom-control custom-radio">' . zen_draw_radio_field($option_form_name, $products_options_value_id, true, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) . '<label class="custom-control-label attribsRadioButton" for="' . $inputFieldId . '">' . $products_options_details . '</label></div>' . "\n";
+            $options_menu[] = '<div class="form-check">' . zen_draw_radio_field($option_form_name, $products_options_value_id, true, 'id="' . $inputFieldId . '" ' . $data_properties . $field_disabled) . '<label class="form-check-label attribsRadioButton" for="' . $inputFieldId . '">' . $products_options_details . '</label></div>' . "\n";
             break;
 
         // SELECT dropdown

@@ -19,7 +19,7 @@ if ($tplSetting->PRODUCT_LIST_ALPHA_SORTER === 'true') {
 ?>
         <div class="col">
 <?php
-    echo zen_draw_form('filter', zen_href_link(FILENAME_SEARCH_RESULT), 'get', 'class="form-inline"');
+    echo zen_draw_form('filter', zen_href_link(FILENAME_SEARCH_RESULT), 'get', 'class="d-flex flex-wrap align-items-center gap-2"');
     echo '<label class="inputLabel mx-2">' . TEXT_SHOW . '</label>';
 
     /* Redisplay all $_GET variables, except currency */

@@ -34,9 +34,9 @@ foreach ($addresses as $address) {
 <!--bof address book single entries card-->
 <div id="cab-card-<?php echo $address_book_id; ?>" class="card mb-3<?php echo $primary_class; ?>">
     <div class="card-header">
-        <div class="custom-control custom-radio custom-control-inline">
+        <div class="form-check form-check-inline">
             <?php echo zen_draw_radio_field('address', $address_book_id, $selected, 'id="name-' . $address_book_id . '"'); ?>
-            <label for="name-<?php echo $address_book_id; ?>" class="custom-control-label"><?php echo zen_output_string_protected($address['firstname'] . ' ' . $address['lastname']) . $primary_address; ?></label>
+            <label for="name-<?php echo $address_book_id; ?>" class="form-check-label"><?php echo zen_output_string_protected($address['firstname'] . ' ' . $address['lastname']) . $primary_address; ?></label>
         </div>
     </div>
 

@@ -78,7 +78,7 @@ if ($tplSetting->BS5T_PRODUCT_INFO_SHOW_BOOTSTRAP_MODAL_POPUPS === 'Yes' && $tpl
         $buttonText = $num_images . TEXT_MULTIPLE_IMAGES;
 ?>
                 <div class="p-1"></div>
-                <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bootstrap-slide-modal-lg">
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target=".bootstrap-slide-modal-lg">
                     <?= $buttonText ?>
                 </button>
                 <div class="p-3"></div>
@@ -275,12 +275,10 @@ if (zen_config('CUSTOMERS_APPROVAL') === '3' && TEXT_LOGIN_FOR_PRICE_BUTTON_REPL
     } else {
         // show the quantity box
         $the_button =
+            zen_draw_hidden_field('products_id', (int)$_GET['products_id']) .
             '<div class="input-group mb-3">' .
                 '<input class="form-control" type="text" name="cart_quantity" value="' . $products_get_buy_now_qty . '" aria-label="' . ARIA_QTY_ADD_TO_CART . '">' .
-                '<div class="input-group-append">' .
-                    zen_draw_hidden_field('products_id', (int)$_GET['products_id']) .
-                    zen_image_submit(BUTTON_IMAGE_IN_CART, BUTTON_IN_CART_ALT) .
-                '</div>' .
+                zen_image_submit(BUTTON_IMAGE_IN_CART, BUTTON_IN_CART_ALT) .
             '</div>';
     }
     $display_button = zen_get_buy_now_button($_GET['products_id'], $the_button);

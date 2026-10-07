@@ -42,8 +42,8 @@ if ($shipping_module_available === true && $display_payment_block === true) {
         $payment_div_class = '';
         $payment_label_class = '';
         if ($num_selections > 1) {
-            $payment_div_class = ' custom-radio';
-            $payment_label_class = ' class="custom-control-label radioButtonLabel"';
+            $payment_div_class = '';
+            $payment_label_class = ' class="form-check-label radioButtonLabel"';
 ?>
         <p class="important"><?= TEXT_SELECT_PAYMENT_METHOD ?></p>
 <?php
@@ -58,7 +58,7 @@ if ($shipping_module_available === true && $display_payment_block === true) {
 
         foreach ($selection as $current_method) {
 ?>
-        <div class="custom-control<?= $payment_div_class ?> mb-2">
+        <div class="form-check<?= $payment_div_class ?> mb-2">
 <?php
             $payment_id = $current_method['id'];
             if ($num_selections > 1) {

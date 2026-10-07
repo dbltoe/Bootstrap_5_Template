@@ -1,0 +1,45 @@
+/*
+ * Bootstrap 5 Template -- layout helpers Bootstrap 5 dropped.
+ *
+ * The forked template builds the account, checkout and sidebox-carousel layouts on
+ * Bootstrap 4's .card-deck and .card-columns. Bootstrap 5 removed both. Until those
+ * pages are rebuilt on the grid, these rules reproduce Bootstrap 4.6's behavior exactly
+ * (same breakpoint, same spacing), so the pages render as they did. The column COUNTS
+ * per breakpoint stay in stylesheet.css, where the original template set them.
+ */
+
+/* .card-deck: equal-width, equal-height cards in one row from 576px up. */
+.card-deck .card {
+    margin-bottom: 15px;
+}
+@media (min-width: 576px) {
+    .card-deck {
+        display: flex;
+        flex-flow: row wrap;
+        margin-right: -15px;
+        margin-left: -15px;
+    }
+    .card-deck .card {
+        flex: 1 0 0%;
+        margin-right: 15px;
+        margin-bottom: 0;
+        margin-left: 15px;
+    }
+}
+
+/* .card-columns: masonry-style CSS columns. */
+.card-columns .card {
+    margin-bottom: 0.75rem;
+}
+@media (min-width: 576px) {
+    .card-columns {
+        column-count: 3;
+        column-gap: 1.25rem;
+        orphans: 1;
+        widows: 1;
+    }
+    .card-columns .card {
+        display: inline-block;
+        width: 100%;
+    }
+}

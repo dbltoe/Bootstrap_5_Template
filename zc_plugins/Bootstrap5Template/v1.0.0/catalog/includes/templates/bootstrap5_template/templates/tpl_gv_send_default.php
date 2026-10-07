@@ -96,7 +96,7 @@ if ($action === 'doneprocess') {
     }
 ?>
             <?= zen_draw_form('gv_send_send', zen_href_link(FILENAME_GV_SEND, 'action=send', 'SSL', false)) ?>
-                <div class="required-info text-right"><?= FORM_REQUIRED_INFORMATION ?></div>
+                <div class="required-info text-end"><?= FORM_REQUIRED_INFORMATION ?></div>
 
                 <div id="sendGiftCertificate-content" class="content mb-3"><?= HEADING_TEXT ?></div>
 

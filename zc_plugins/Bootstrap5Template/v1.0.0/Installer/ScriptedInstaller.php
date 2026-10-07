@@ -8,15 +8,13 @@ class ScriptedInstaller extends ScriptedInstallBase
     use Zencart\PluginSupport\ScriptedInstallHelpers;
     use Zencart\Traits\InteractsWithPlugins;
 
+    // -----
+    // Unlike the package it was forked from, this installer never removes or writes files
+    // outside zc_plugins/, and never edits core settings' descriptions: it may sit installed
+    // beside other templates (lat9's Bootstrap4 included) without touching them.
+    //
     protected function executeInstall()
     {
-        // -----
-        // @TODO: Is this necessary? Can the two co-exist?
-        //
-        if ($this->purgeOldFiles() === false) {
-            return false;
-        }
-
         // -----
         // Determine (or create) the configuration-group for the
         // template's settings. Passing `null` as the final parameter
@@ -26,12 +24,6 @@ class ScriptedInstaller extends ScriptedInstallBase
         $cgi = $this->getOrCreateConfigGroupId('Bootstrap 5 Template Settings', 'Bootstrap 5 Template Settings', null);
         $this->installTemplateSettings($cgi);
 
-        // -----
-        // Update the descriptions of some of the built-in configuration settings,
-        // indicating their usage with the bootstrap template.
-        //
-        $this->updateConfigurationDescriptions();
-        
         // -----
         // Install (or update) the template's color-related settings.
         //
@@ -45,297 +37,37 @@ class ScriptedInstaller extends ScriptedInstallBase
         return parent::executeUpgrade($oldVersion);
     }
 
-    protected function executeUninstall()
+    // -----
+    // Refuse to uninstall while any language's storefront uses this template, or a child
+    // template built on it: removing it would leave template_select pointing at files that
+    // no longer exist.
+    //
+    protected function validateUninstall(): bool
     {
-        return parent::executeUninstall();
+        $resolver = new \Zencart\ResourceLoaders\TemplateResolver();
+        $in_use = $this->executeInstallerSelectQuery("SELECT DISTINCT template_dir FROM " . TABLE_TEMPLATE_SELECT) ?: [];
+        foreach ($in_use as $row) {
+            if (in_array('bootstrap5_template', $resolver->getTemplateInheritanceChain($row['template_dir']), true)) {
+                $message = 'The Bootstrap 5 Template is still the storefront template (' . $row['template_dir'] . '). '
+                    . 'Choose another template under Tools &gt; Template Selection, then uninstall.';
+                $this->errorContainer->addError(0, $message, false, $message);
+                return false;
+            }
+        }
+        return true;
     }
 
-    protected function purgeOldFiles(): bool
+    // -----
+    // Remove everything the install added: the settings group with its keys, every BS5T_
+    // key (the colors tool files some under other groups) and both admin menu entries.
+    //
+    protected function executeUninstall()
     {
-        // -----
-        // First, look for and remove the non-encapsulated versions' admin-directory
-        // files.
-        //
-        $admin_files = [
-            'includes/' => [
-                'auto_loaders/config.bc.php',
-                'auto_loaders/config/zca_bootstrap_admin.php',
-                'css/colorpicker.css',
-                'extra_datafiles/bs5t_colors.php',
-                'init_includes/init_bc_config.php',
-                'init_includesinit_bc_config_install_or_upgrade.php',
-                'init_includesinit_zca_bootstrap_template_admin.php',
-                'init_includesinit_zca_bootstrap_template_admin_install.php',
-                'init_includesinit_zca_bootstrap_template_admin_update.php',
-                'javascript/colorpicker.js',
-                'languages/english/lang.bs5t_colors.php',
-                'languages/english/lang.zca_bootstrap_uninstall.php',
-                'languages/english/bs5t_colors.php',
-                'languages/english/extra_definitions/lang.bs5t_colors.php',
-                'languages/english/extra_definitions/lang.bs5t_messages.php',
-                'languages/english/extra_definitions/bs5t_colors.php',
-                'languages/english/extra_definitions/bs5t_messages.php',
-            ],
-            '' => [
-                'bs5t_colors.php',
-                'zca_bootstrap_uninstall.php',
-            ],
-        ];
-        $admin_files_status = $this->removeFiles($admin_files, 'admin');
+        $this->deleteConfigurationGroup('Bootstrap 5 Template Settings', true);
+        $this->executeInstallerSql("DELETE FROM " . TABLE_CONFIGURATION . " WHERE configuration_key LIKE 'BS5T\\_%'");
+        zen_deregister_admin_pages(['configBs5Template', 'toolsBs5tColors']);
 
-        // -----
-        // Next, locate and attempt to remove the storefront files.
-        //
-        $catalog_files = [
-            'includes/' => [
-                'auto_loaders/config.bs5_template.php',
-                'classes/ajax/zcAjaxBs5tSearch.php',
-                'classes/observers/Bs5tObserver.php',
-                'classes/bs5t/bs5t_message_stack.php',
-                'classes/bs5t/bs5t_site_map.php',
-                'classes/bs5t/bs5t_split_page_results.php',
-                'extra_datafiles/dist.site-specific-bootstrap-settings.php',
-                'functions/bs5t_functions.php',
-                'init_includes/init_bs5_template.php',
-                'languages/english/bootstrap/lang.account_history_info.php',
-                'languages/english/bootstrap/account_history_info.php',
-                'languages/english/extra_definitions/bootstrap/lang.bs5t_common.php',
-                'languages/english/extra_definitions/bootstrap/lang.zca_bootstrap_id.php',
-                'languages/english/extra_definitions/bootstrap/bs5t_common.php',
-                'languages/english/extra_definitions/bootstrap/zca_bootstrap_id.php',
-                'languages/bootstrap/lang.english.php',
-                'languages/bootstrap/english.php',
-                'modules/bootstrap/attributes.php',
-                'modules/bootstrap/bootstrap_additional_images.php',
-                'modules/bootstrap/bootstrap_slide_additional_images.php',
-                'modules/bootstrap/categories_tabs.php',
-                'modules/bootstrap/category_row.php',
-                'modules/bootstrap/product_listing.php',
-                'modules/bootstrap/centerboxes/also_purchased_products.php',
-                'modules/bootstrap/centerboxes/featured_categories.php',
-                'modules/bootstrap/centerboxes/featured_products.php',
-                'modules/bootstrap/centerboxes/manufacturer_info.php',
-                'modules/bootstrap/centerboxes/new_products.php',
-                'modules/bootstrap/centerboxes/product_notifications.php',
-                'modules/bootstrap/centerboxes/specials_index.php',
-                'modules/bootstrap/centerboxes/upcoming_products.php',
-                'modules/pages/account_history/header_php_account_history_zca_bootstrap.php',
-                'modules/pages/featured_products/header_php_featured_products_zca_bootstrap.php',
-                'modules/pages/page_not_found/header_php_page_not_found_zca_bootstrap.php',
-                'modules/pages/products_all/header_php_products_all_zca_bootstrap.php',
-                'modules/pages/products_new/header_php_products_new_zca_bootstrap.php',
-                'modules/pages/product_reviews/header_php_product_reviews_zca_bootstrap.php',
-                'modules/pages/product_reviews_info/header_php_product_reviews_info_zca_bootstrap.php',
-                'modules/pages/product_reviews_write/header_php_products_reviews_write_zca_bootstrap.php',
-                'modules/pages/shopping_cart/header_php_shopping_cart_zca_bootstrap.php',
-                'modules/pages/shopping_cart/jscript_addr_pulldowns_bootstrap.php',
-                'modules/pages/site_map/header_php_site_map_zca_bootstrap.php',
-                'modules/pages/specials/header_php_specials_zca_bootstrap.php',
-                'modules/sideboxes/bootstrap/information.php',
-                'modules/sideboxes/bootstrap/more_information.php',
-                'modules/sideboxes/bootstrap/search_header.php',
-                'templates/bootstrap/template_info.php',
-                'templates/bootstrap/centerboxes/tpl_modules_also_purchased_products.php',
-                'templates/bootstrap/centerboxes/pl_modules_featured_categories.php',
-                'templates/bootstrap/centerboxes/tpl_modules_featured_products.php',
-                'templates/bootstrap/centerboxes/tpl_modules_manufacturer_info.php',
-                'templates/bootstrap/centerboxes/tpl_modules_no_notifications.php',
-                'templates/bootstrap/centerboxes/tpl_modules_specials_default.php',
-                'templates/bootstrap/centerboxes/tpl_modules_upcoming_products.php',
-                'templates/bootstrap/centerboxes/tpl_modules_whats_new.php',
-                'templates/bootstrap/centerboxes/tpl_modules_yes_notifications.php',
-                'templates/bootstrap/common/html_header.php',
-                'templates/bootstrap/common/html_header_css_loader.php',
-                'templates/bootstrap/common/html_header_js_loader.php',
-                'templates/bootstrap/common/tpl_box_default_left.php',
-                'templates/bootstrap/common/tpl_box_default_right.php',
-                'templates/bootstrap/common/tpl_box_default_single.php',
-                'templates/bootstrap/common/tpl_columnar_display.php',
-                'templates/bootstrap/common/tpl_columnar_display_carousel.php',
-                'templates/bootstrap/common/tpl_footer.php',
-                'templates/bootstrap/common/tpl_header.php',
-                'templates/bootstrap/common/tpl_main_page.php',
-                'templates/bootstrap/common/tpl_offcanvas_menu.php',
-                'templates/bootstrap/common/tpl_tabular_display.php',
-                'templates/bootstrap/common/tpl_zca_banner_carousel.php',
-                'templates/bootstrap/css/bootstrap_color_vars.php',
-                'templates/bootstrap/css/checkout_one.css',
-                'templates/bootstrap/css/checkout_one_confirmation.css',
-                'templates/bootstrap/css/checkout_success.css',
-                'templates/bootstrap/css/dist-site_specific_styles.php',
-                'templates/bootstrap/css/print_stylesheet.css',
-                'templates/bootstrap/css/stylesheet.css',
-                'templates/bootstrap/css/stylesheet_360.css',
-                'templates/bootstrap/css/stylesheet_361.css',
-                'templates/bootstrap/css/stylesheet_364.css',
-                'templates/bootstrap/css/stylesheet_365.css',
-                'templates/bootstrap/css/stylesheet_373.css',
-                'templates/bootstrap/css/stylesheet_374.css',
-                'templates/bootstrap/css/stylesheet_378.css',
-                'templates/bootstrap/css/stylesheet_ajax_search.css',
-                'templates/bootstrap/css/stylesheet_bootstrap.carousel.css',
-                'templates/bootstrap/css/stylesheet_bootstrap.lightbox.css',
-                'templates/bootstrap/css/stylesheet_colors.css',
-                'templates/bootstrap/css/stylesheet_zca_colors.css',
-                'templates/bootstrap/css/stylesheet_zca_colors.php',
-                'templates/bootstrap/images/BS5T_BOOTSTRAP_TEMPLATE.png',
-                'templates/bootstrap/jscript/ajax_search.js',
-                'templates/bootstrap/jscript/ajax_search.min.js',
-                'templates/bootstrap/jscript/jscript_addr_pulldowns_zca_bootstrap.php',
-                'templates/bootstrap/jscript/jscript_bs4_ajax_search.php',
-                'templates/bootstrap/jscript/jscript_bs4_matching_heights.php',
-                'templates/bootstrap/jscript/jscript_framework.php',
-                'templates/bootstrap/jscript/jquery.matchHeight.js',
-                'templates/bootstrap/jscript/jquery.matchHeight.min.js',
-                'templates/bootstrap/jscript/jquery.min.js',
-                'templates/bootstrap/jscript/jscript_sidebox_select_form.php',
-                'templates/bootstrap/jscript/jscript_view_password.js',
-                'templates/bootstrap/jscript/jscript_zca_bootstrap.js',
-                'templates/bootstrap/modalboxes/tpl_ajax_search.php',
-                'templates/bootstrap/modalboxes/tpl_attributes_qty_prices.php',
-                'templates/bootstrap/modalboxes/tpl_bootstrap_images.php',
-                'templates/bootstrap/modalboxes/tpl_coupon_help.php',
-                'templates/bootstrap/modalboxes/tpl_cvv_help.php',
-                'templates/bootstrap/modalboxes/tpl_image.php',
-                'templates/bootstrap/modalboxes/tpl_image_additional.php',
-                'templates/bootstrap/modalboxes/tpl_info_shopping_cart.php',
-                'templates/bootstrap/modalboxes/tpl_search_help.php',
-                'templates/bootstrap/modalboxes/tpl_shipping_estimator.php',
-                'templates/bootstrap/sideboxes/tpl_ajax_search_header.php',
-                'templates/bootstrap/sideboxes/tpl_best_sellers.php',
-                'templates/bootstrap/sideboxes/tpl_brands.php',
-                'templates/bootstrap/sideboxes/tpl_categories.php',
-                'templates/bootstrap/sideboxes/tpl_document_categories.php',
-                'templates/bootstrap/sideboxes/tpl_ezpages.php',
-                'templates/bootstrap/sideboxes/tpl_featured.php',
-                'templates/bootstrap/sideboxes/tpl_information.php',
-                'templates/bootstrap/sideboxes/tpl_more_information.php',
-                'templates/bootstrap/sideboxes/tpl_order_history.php',
-                'templates/bootstrap/sideboxes/tpl_reviews_random.php',
-                'templates/bootstrap/sideboxes/tpl_search.php',
-                'templates/bootstrap/sideboxes/tpl_search_header.php',
-                'templates/bootstrap/sideboxes/tpl_shopping_cart.php',
-                'templates/bootstrap/sideboxes/tpl_specials.php',
-                'templates/bootstrap/sideboxes/tpl_whats_new.php',
-                'templates/bootstrap/templates/tpl_account_default.php',
-                'templates/bootstrap/templates/tpl_account_edit_default.php',
-                'templates/bootstrap/templates/tpl_account_history_default.php',
-                'templates/bootstrap/templates/tpl_account_history_info_default.php',
-                'templates/bootstrap/templates/tpl_account_newsletters_default.php',
-                'templates/bootstrap/templates/tpl_account_notifications_default.php',
-                'templates/bootstrap/templates/tpl_account_password_default.php',
-                'templates/bootstrap/templates/tpl_address_book_default.php',
-                'templates/bootstrap/templates/tpl_address_book_process_default.php',
-                'templates/bootstrap/templates/tpl_address_book_register.php',
-                'templates/bootstrap/templates/tpl_advanced_search_default.php',
-                'templates/bootstrap/templates/tpl_advanced_search_results_default.php',
-                'templates/bootstrap/templates/tpl_ajax_checkout_confirmation_default.php',
-                'templates/bootstrap/templates/tpl_ajax_search_results.php',
-                'templates/bootstrap/templates/tpl_ask_a_question_default.php',
-                'templates/bootstrap/templates/tpl_brands_default.php',
-                'templates/bootstrap/templates/tpl_checkout_confirmation_default.php',
-                'templates/bootstrap/templates/tpl_checkout_one_confirmation_default.php',
-                'templates/bootstrap/templates/tpl_checkout_one_default.php',
-                'templates/bootstrap/templates/tpl_checkout_payment_address_default.php',
-                'templates/bootstrap/templates/tpl_checkout_payment_default.php',
-                'templates/bootstrap/templates/tpl_checkout_shipping_address_default.php',
-                'templates/bootstrap/templates/tpl_checkout_shipping_default.php',
-                'templates/bootstrap/templates/tpl_checkout_success_default.php',
-                'templates/bootstrap/templates/tpl_checkout_success_guest.php',
-                'templates/bootstrap/templates/tpl_conditions_default.php',
-                'templates/bootstrap/templates/tpl_contact_us_default.php',
-                'templates/bootstrap/templates/tpl_cookie_usage_default.php',
-                'templates/bootstrap/templates/tpl_create_account_default.php',
-                'templates/bootstrap/templates/tpl_create_account_register.php',
-                'templates/bootstrap/templates/tpl_create_account_success_default.php',
-                'templates/bootstrap/templates/tpl_create_account_success_register.php',
-                'templates/bootstrap/templates/tpl_customers_authorization_default.php',
-                'templates/bootstrap/templates/tpl_discount_coupon_default.php',
-                'templates/bootstrap/templates/tpl_document_general_info_display.php',
-                'templates/bootstrap/templates/tpl_document_product_info_display.php',
-                'templates/bootstrap/templates/tpl_download_time_out_default.php',
-                'templates/bootstrap/templates/tpl_down_for_maintenance_default.php',
-                'templates/bootstrap/templates/tpl_ezpages_bar_footer.php',
-                'templates/bootstrap/templates/tpl_ezpages_bar_header.php',
-                'templates/bootstrap/templates/tpl_featured_products_default.php',
-                'templates/bootstrap/templates/tpl_gv_faq_default.php',
-                'templates/bootstrap/templates/tpl_gv_redeem_default.php',
-                'templates/bootstrap/templates/tpl_gv_send_default.php',
-                'templates/bootstrap/templates/tpl_index_categories.php',
-                'templates/bootstrap/templates/tpl_index_default.php',
-                'templates/bootstrap/templates/tpl_index_product_list.php',
-                'templates/bootstrap/templates/tpl_index_slider.php',
-                'templates/bootstrap/templates/tpl_login_default.php',
-                'templates/bootstrap/templates/tpl_login_guest.php',
-                'templates/bootstrap/templates/tpl_logoff_default.php',
-                'templates/bootstrap/templates/tpl_modules_additional_images.php',
-                'templates/bootstrap/templates/tpl_modules_address_book_details.php',
-                'templates/bootstrap/templates/tpl_modules_attributes.php',
-                'templates/bootstrap/templates/tpl_modules_categories_tabs.php',
-                'templates/bootstrap/templates/tpl_modules_category_icon_display.php',
-                'templates/bootstrap/templates/tpl_modules_category_row.php',
-                'templates/bootstrap/templates/tpl_modules_checkout_address_book.php',
-                'templates/bootstrap/templates/tpl_modules_common_address_format.php',
-                'templates/bootstrap/templates/tpl_modules_create_account.php',
-                'templates/bootstrap/templates/tpl_modules_downloads.php',
-                'templates/bootstrap/templates/tpl_modules_listing_display_order.php',
-                'templates/bootstrap/templates/tpl_modules_main_product_image.php',
-                'templates/bootstrap/templates/tpl_modules_media_manager.php',
-                'templates/bootstrap/templates/tpl_modules_opc_address_block.php',
-                'templates/bootstrap/templates/tpl_modules_opc_billing_address.php',
-                'templates/bootstrap/templates/tpl_modules_opc_comments.php',
-                'templates/bootstrap/templates/tpl_modules_opc_conditions.php',
-                'templates/bootstrap/templates/tpl_modules_opc_credit_selections.php',
-                'templates/bootstrap/templates/tpl_modules_opc_customer_info.php',
-                'templates/bootstrap/templates/tpl_modules_opc_instructions.php',
-                'templates/bootstrap/templates/tpl_modules_opc_payment_choices.php',
-                'templates/bootstrap/templates/tpl_modules_opc_shipping_address.php',
-                'templates/bootstrap/templates/tpl_modules_opc_shipping_choices.php',
-                'templates/bootstrap/templates/tpl_modules_opc_shopping_cart.php',
-                'templates/bootstrap/templates/tpl_modules_opc_submit_block.php',
-                'templates/bootstrap/templates/tpl_modules_order_totals.php',
-                'templates/bootstrap/templates/tpl_modules_products_quantity_discounts.php',
-                'templates/bootstrap/templates/tpl_modules_product_image.php',
-                'templates/bootstrap/templates/tpl_modules_product_listing.php',
-                'templates/bootstrap/templates/tpl_modules_send_or_spend.php',
-                'templates/bootstrap/templates/tpl_modules_shipping_estimator.php',
-                'templates/bootstrap/templates/tpl_order_status_default.php',
-                'templates/bootstrap/templates/tpl_page_2_default.php',
-                'templates/bootstrap/templates/tpl_page_3_default.php',
-                'templates/bootstrap/templates/tpl_page_4_default.php',
-                'templates/bootstrap/templates/tpl_page_default.php',
-                'templates/bootstrap/templates/tpl_page_not_found_default.php',
-                'templates/bootstrap/templates/tpl_password_forgotten_default.php',
-                'templates/bootstrap/templates/tpl_password_reset_default.php',
-                'templates/bootstrap/templates/tpl_privacy_default.php',
-                'templates/bootstrap/templates/tpl_products_all_default.php',
-                'templates/bootstrap/templates/tpl_products_new_default.php',
-                'templates/bootstrap/templates/tpl_products_next_previous.php',
-                'templates/bootstrap/templates/tpl_product_free_shipping_info_display.php',
-                'templates/bootstrap/templates/pl_product_info_display.php',
-                'templates/bootstrap/templates/tpl_product_info_display_details.php',
-                'templates/bootstrap/templates/tpl_product_info_noproduct.php',
-                'templates/bootstrap/templates/tpl_product_music_info_display.php',
-                'templates/bootstrap/templates/tpl_product_music_info_display_details.php',
-                'templates/bootstrap/templates/tpl_product_music_info_display_extra.php',
-                'templates/bootstrap/templates/tpl_product_reviews_default.php',
-                'templates/bootstrap/templates/tpl_product_reviews_info_default.php',
-                'templates/bootstrap/templates/tpl_product_reviews_write_default.php',
-                'templates/bootstrap/templates/tpl_reviews_default.php',
-                'templates/bootstrap/templates/tpl_search_default.php',
-                'templates/bootstrap/templates/tpl_search_result_default.php',
-                'templates/bootstrap/templates/tpl_shippinginfo_default.php',
-                'templates/bootstrap/templates/tpl_shopping_cart_default.php',
-                'templates/bootstrap/templates/tpl_site_map_default.php',
-                'templates/bootstrap/templates/tpl_specials_default.php',
-                'templates/bootstrap/templates/tpl_ssl_check_default.php',
-                'templates/bootstrap/templates/tpl_time_out_default.php',
-                'templates/bootstrap/templates/tpl_unsubscribe_default.php',
-            ],
-        ];
-        $catalog_files_status = $this->removeFiles($catalog_files, 'catalog');
-
-        return ($admin_files_status === true && $catalog_files_status === true);
+        return parent::executeUninstall();
     }
 
     protected function installTemplateSettings(int $cgi): void
@@ -402,8 +134,6 @@ class ScriptedInstaller extends ScriptedInstallBase
                 ('AJAX Search: Image Width', 'BS5T_AJAX_SEARCH_IMAGE_WIDTH', '50', 'Identify the width of a product\'s image displayed in the AJAX search modal.  Default: <b>50</b>.', $cgi, now(), 1010, NULL, NULL),
 
                 ('AJAX Search: Image Height', 'BS5T_AJAX_SEARCH_IMAGE_HEIGHT', '50', 'Identify the height of a product\'s image displayed in the AJAX search modal.  Default: <b>50</b>.', $cgi, now(), 1011, NULL, NULL),
-
-                ('AJAX Search: Use minified script?', 'BS5T_AJAX_SEARCH_USE_MINIMIZED_SCRIPT', 'true', 'Use the minimized version of the AJAX search script?', $cgi, now(), 1020, NULL, 'zen_cfg_select_option([\'true\', \'false\'],'),
 
                 ('AJAX Search: Include descriptions?', 'BS5T_AJAX_SEARCH_INC_DESC', 'false', 'Include product descriptions when using the AJAX search?  Default: <samp>false</samp>.', $cgi, now(), 1022, NULL, 'zen_cfg_select_option([\'false\', \'true\',],'),
 
@@ -1300,40 +1030,6 @@ class ScriptedInstaller extends ScriptedInstallBase
                 SET configuration_value = '" . BS5T_BOOTSTRAP4_COLORS_CURRENT_VERSION . "',
                     last_modified = now()
               WHERE configuration_key = 'BS5T_BOOTSTRAP_COLORS_VERSION'
-              LIMIT 1"
-        );
-    }
-
-    protected function updateConfigurationDescriptions(): void
-    {
-        $this->executeInstallerSql(
-            "UPDATE " . TABLE_CONFIGURATION . "
-                SET configuration_description = 'Width of the Left Column Boxes<br>px may be included<br>Default = 150px<br><b>This setting is not used by the ZCA Responsive Components or ZCA Bootstrap Themes</b>',
-                    last_modified = now()
-              WHERE configuration_key = 'BOX_WIDTH_LEFT' LIMIT 1"
-        );
-        $this->executeInstallerSql(
-            "UPDATE " . TABLE_CONFIGURATION . "
-                SET configuration_description = 'Width of the Right Column Boxes<br>px may be included<br>Default = 150px<br><b>This setting is not used by the ZCA Responsive Components or ZCA Bootstrap Themes</b>',
-                    last_modified = now()
-              WHERE configuration_key = 'BOX_WIDTH_RIGHT' LIMIT 1"
-        );
-        $this->executeInstallerSql(
-            "UPDATE " . TABLE_CONFIGURATION . "
-                SET configuration_description = 'Width of the Left Column<br>px may be included<br>Default = 150px<br><br><b>This setting is not used by the ZCA Responsive Components or ZCA Bootstrap Themes</b>',
-                    last_modified = now()
-              WHERE configuration_key = 'COLUMN_WIDTH_LEFT' LIMIT 1"
-        );
-        $this->executeInstallerSql(
-            "UPDATE " . TABLE_CONFIGURATION . "
-                SET configuration_description = 'Width of the Right Column<br>px may be included<br>Default = 150px<br><b>This setting is not used by the ZCA Responsive Components or ZCA Bootstrap Themes</b>',
-                    last_modified = now()
-              WHERE configuration_key = 'COLUMN_WIDTH_RIGHT' LIMIT 1"
-        );
-        $this->executeInstallerSql(
-            "UPDATE " . TABLE_CONFIGURATION . "
-                SET configuration_description = 'Select the number of columns of products to show per row in the product listing.<br>Recommended: 3<br>1=[rows] mode.<br><br>For the <code>bootstrap</code> templates, use 0 (fluid columns) or 1 (rows).<br>'
-              WHERE configuration_key = 'PRODUCT_LISTING_COLUMNS_PER_ROW'
               LIMIT 1"
         );
     }

@@ -25,9 +25,9 @@ if (!$flagDisablePaymentAddressChange) {
 <?php
     if ($show_add_address === true) {
 ?>
-            <div class="custom-control custom-checkbox">
+            <div class="form-check">
                 <?php echo zen_draw_checkbox_field("add_address['bill']", '1', false, 'id="opc-add-bill"' . $parameters); ?>
-                <label class="checkboxLabel custom-control-label" for="opc-add-bill" title="<?php echo TITLE_ADD_TO_ADDRESS_BOOK; ?>"><?php echo TEXT_ADD_TO_ADDRESS_BOOK; ?></label>
+                <label class="checkboxLabel form-check-label" for="opc-add-bill" title="<?php echo TITLE_ADD_TO_ADDRESS_BOOK; ?>"><?php echo TEXT_ADD_TO_ADDRESS_BOOK; ?></label>
             </div>
 <?php
     }

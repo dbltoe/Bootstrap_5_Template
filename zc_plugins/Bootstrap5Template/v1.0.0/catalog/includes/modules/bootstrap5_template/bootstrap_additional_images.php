@@ -59,7 +59,7 @@ if ($num_images !== 0) {
     $col = 0;
     $slideNumber = 1;
     foreach ($images_array as $base_image) {
-        $thumb = '<a id="carousel-selector-' . $slideNumber . '" data-slide-to="' . $slideNumber . '" data-target="#productImagesCarousel">';
+        $thumb = '<a id="carousel-selector-' . $slideNumber . '" data-bs-slide-to="' . $slideNumber . '" data-bs-target="#productImagesCarousel">';
         $thumb .= zen_image($base_image, $products_name, $tplSetting->SMALL_IMAGE_WIDTH, $tplSetting->SMALL_IMAGE_HEIGHT);
         $thumb .= '</a>';
         $slideNumber++;

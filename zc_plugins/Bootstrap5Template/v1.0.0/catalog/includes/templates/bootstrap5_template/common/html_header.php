@@ -31,6 +31,15 @@ require DIR_WS_MODULES . zen_get_module_directory('meta_tags.php');
 // Define a set of preloaded css/js files.  Done here in array since it's
 // important that the preload matches the actual <link>/<script> parameters.
 //
+// Bootstrap 5 no longer needs jQuery, but Zen Cart core and the plugins that run on the
+// storefront (OPC, PayPal and others) still do, so it stays -- loaded before Bootstrap so
+// that Bootstrap also registers its $.fn plugins for any third-party script that calls
+// them. jQuery stays on 3.7.1, the version Zen Cart 3.0.0 itself bundles: jQuery 4
+// removes $.trim, $.isFunction and friends, which storefront plugins still call.
+//
+// Integrity hashes were computed from the CDN files and checked against jsDelivr's and
+// cdnjs's published values (2026-10-06).
+//
 $preloads = [
     'jquery' => [
         'link' => 'https://code.jquery.com/jquery-3.7.1.min.js',
@@ -38,30 +47,30 @@ $preloads = [
         'type' => 'script',
     ],
     'bscss' => [
-        'link' => 'https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css',
-        'integrity' => 'sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N',
+        'link' => 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css',
+        'integrity' => 'sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB',
         'type' => 'style',
     ],
     'bsjs' => [
-        'link' => 'https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js',
-        'integrity' => 'sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct',
+        'link' => 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js',
+        'integrity' => 'sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI',
         'type' => 'script',
     ],
     'fa' => [
-        'link' => 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/fontawesome.min.css',
-        'integrity' => 'sha512-UuQ/zJlbMVAw/UU8vVBhnI4op+/tFOpQZVT+FormmIEhRSCnJWyHiBbEVgM4Uztsht41f3FzVWgLuwzUqOObKw==',
+        'link' => 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/fontawesome.min.css',
+        'integrity' => 'sha512-SMQ1DwSGiIDyNoXdQae7kUBADdtQa8Xsb3LxBxzAXExZNCCH/36yQSpZSYo1c6ckFshd1iMp9eD9+s9+tdhmyg==',
         'type' => 'style',
     ],
     'fa-solid' => [
-        'link' => 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/solid.min.css',
-        'integrity' => 'sha512-Hp+WwK4QdKZk9/W0ViDvLunYjFrGJmNDt6sCflZNkjgvNq9mY+0tMbd6tWMiAlcf1OQyqL4gn2rYp7UsfssZPA==',
+        'link' => 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/solid.min.css',
+        'integrity' => 'sha512-E5l6RuM1LLr8r+BTSEtKE9mqwPrO+HQNKbBacr303FoExXNvjq2dX7/0A3sV6OwusCkVmMRZ5zcSDwCziA+n8Q==',
         'type' => 'style',
     ],
 ];
 if (!empty($zca_load_fa_brands)) {
     $preloads['fa-brands'] = [
-        'link' => 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/brands.min.css',
-        'integrity' => 'sha512-DJLNx+VLY4aEiEQFjiawXaiceujj5GA7lIY8CHCIGQCBPfsEG0nGz1edb4Jvw1LR7q031zS5PpPqFuPA8ihlRA==',
+        'link' => 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/brands.min.css',
+        'integrity' => 'sha512-m0oLz1v7KqlXtoyxY2LmR11D1iUnjOykxdeLg2FjtwKwPW78NYG5/XETzS+KDekWZqZIRsQNhPwpQuxtOQ4+nw==',
         'type' => 'style',
     ];
 }
@@ -77,7 +86,7 @@ if (!empty($zca_load_fa_brands)) {
 $zco_notifier->notify('NOTIFY_HTML_HEAD_TAG_START', $current_page_base);
 ?>
     <title><?= META_TAG_TITLE ?></title>
-    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="keywords" content="<?= META_TAG_KEYWORDS ?>">
     <meta name="description" content="<?= META_TAG_DESCRIPTION ?>">
     <meta name="author" content="<?= zen_config('STORE_NAME') ?>">

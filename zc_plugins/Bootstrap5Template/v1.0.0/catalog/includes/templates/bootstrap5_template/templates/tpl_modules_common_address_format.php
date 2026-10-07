@@ -40,7 +40,7 @@ if (!isset($entry) || !is_object($entry)) {
 ?>
 <span class="d-none" id="stBreak">&nbsp;</span>
 
-<div class="required-info text-right"><?= FORM_REQUIRED_INFORMATION ?></div>
+<div class="required-info text-end"><?= FORM_REQUIRED_INFORMATION ?></div>
 
 <?php
 if (zen_config('ACCOUNT_GENDER') === 'true') {
@@ -51,11 +51,11 @@ if (zen_config('ACCOUNT_GENDER') === 'true') {
     }
     $female = !$male;
 ?>
-<div class="custom-control custom-radio custom-control-inline">
-    <?= zen_draw_radio_field('gender', 'm', '1', 'id="gender-male"') . '<label class="custom-control-label radioButtonLabel" for="gender-male">' . MALE . '</label>' ?>
+<div class="form-check form-check-inline">
+    <?= zen_draw_radio_field('gender', 'm', '1', 'id="gender-male"') . '<label class="form-check-label radioButtonLabel" for="gender-male">' . MALE . '</label>' ?>
 </div>
-<div class="custom-control custom-radio custom-control-inline">
-    <?= zen_draw_radio_field('gender', 'f', '', 'id="gender-female"') . '<label class="custom-control-label radioButtonLabel" for="gender-female">' . FEMALE . '</label>' ?>
+<div class="form-check form-check-inline">
+    <?= zen_draw_radio_field('gender', 'f', '', 'id="gender-female"') . '<label class="form-check-label radioButtonLabel" for="gender-female">' . FEMALE . '</label>' ?>
 </div>
 
 <div class="p-2"></div>
@@ -133,8 +133,8 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
 <?php
 if ($current_page_base === FILENAME_ADDRESS_BOOK_PROCESS && (!isset($_GET['edit']) || (int)$_SESSION['customer_default_address_id'] !== (int)$_GET['edit'])) {
 ?>
-<div class="custom-control custom-checkbox">
-    <?= zen_draw_checkbox_field('primary', 'on', false, 'id="primary"') . ' <label class="custom-control-label" for="primary">' . SET_AS_PRIMARY . '</label>' ?>
+<div class="form-check">
+    <?= zen_draw_checkbox_field('primary', 'on', false, 'id="primary"') . ' <label class="form-check-label" for="primary">' . SET_AS_PRIMARY . '</label>' ?>
 </div>
 <?php
 }

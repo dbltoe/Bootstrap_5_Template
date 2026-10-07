@@ -61,7 +61,7 @@ if ($shipping_module_available) {
 <?php
             if (!empty($current_selection['checkbox']) || !empty($current_field['field'])) {
 ?>
-        <div class="mt-3 text-right">
+        <div class="mt-3 text-end">
             <?= zen_image_button(BUTTON_IMAGE_SUBMIT, ALT_TEXT_APPLY_DEDUCTION, $additional_parms, $secondary_class) ?>
         </div>
 <?php

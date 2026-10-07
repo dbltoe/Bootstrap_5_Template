@@ -1,0 +1,342 @@
+body {
+    color: var(--bs5t_body_text_color);
+    background-color: var(--bs5t_body_background_color);
+}
+a {
+    color: var(--bs5t_button_link_color);
+}
+a:hover {
+    color: var(--bs5t_button_link_color_hover);
+}
+.form-control::placeholder,
+.required-info,
+span.alert {
+    color: var(--bs5t_body_placeholder);
+}
+.alert-info {
+    color: var(--bs5t_alert_info_color);
+    background-color: var(--bs5t_alert_info_background_color);
+    border-color: var(--bs5t_alert_info_border_color);
+}
+.rating {
+    background-color: var(--bs5t_body_rating_star_background_color);
+    color: var(--bs5t_body_rating_star_color);
+}
+.btn {
+    color: var(--bs5t_button_text_color);
+    background-color: var(--bs5t_button_background_color);
+    border-color: var(--bs5t_button_border_color);
+}
+.btn:hover {
+    color: var(--bs5t_button_text_color_hover);
+    background-color: var(--bs5t_button_background_color_hover);
+    border-color: var(--bs5t_button_border_color_hover);
+}
+
+#headerWrapper {
+    background-color: var(--bs5t_header_wrapper_background_color);
+}
+#tagline {
+    color: var(--bs5t_header_tagline_text_color);
+}
+
+nav.navbar {
+    background-color: var(--bs5t_header_nav_bar_background_color);
+
+    /* Bootstrap 5 colors navbar links from these component variables, and its
+       ".navbar-nav .nav-link.show" / ".active" rules outrank the selectors below, so an
+       open dropdown's toggle fell back to Bootstrap's dark default on our dark bar. */
+    --bs-navbar-color: var(--bs5t_header_navbar_link_color);
+    --bs-navbar-hover-color: var(--bs5t_header_navbar_link_color_hover);
+    --bs-navbar-active-color: var(--bs5t_header_navbar_link_color);
+    --bs-navbar-disabled-color: var(--bs5t_header_navbar_link_color);
+}
+nav.navbar a.nav-link {
+    color: var(--bs5t_header_navbar_link_color);
+}
+nav.navbar a.nav-link:hover {
+    color: var(--bs5t_header_navbar_link_color_hover);
+    background-color: var(--bs5t_header_navbar_link_background_color_hover);
+}
+nav.navbar .navbar-toggler {
+    color: var(--bs5t_header_navbar_toggler_color);
+    background-color: var(--bs5t_header_navbar_toggler_background_color);
+    border-color: var(--bs5t_header_navbar_toggler_border_color);
+}
+nav.navbar .navbar-toggler:hover {
+    color: var(--bs5t_header_navbar_toggler_color_hover);
+    background-color: var(--bs5t_header_navbar_toggler_background_color_hover);
+    border-color: var(--bs5t_header_navbar_toggler_border_color_hover);
+}
+nav.navbar .btn {
+    color: var(--bs5t_header_navbar_extra_button_text_color);
+    background-color: var(--bs5t_header_navbar_extra_button_background_color);
+    border-color: var(--bs5t_header_navbar_extra_button_border_color);
+}
+nav.navbar .btn:hover {
+    color: var(--bs5t_header_navbar_extra_button_text_color_hover);
+    background-color: var(--bs5t_header_navbar_extra_button_background_color_hover);
+    border-color: var(--bs5t_header_navbar_extra_button_border_color_hover);
+}
+
+#ezpagesBarHeader {
+    background-color: var(--bs5t_header_ezpage_background_color);
+}
+#ezpagesBarHeader a.nav-link {
+    color: var(--bs5t_header_ezpage_link_color);
+}
+#ezpagesBarHeader a.nav-link:hover {
+    color: var(--bs5t_header_ezpage_link_color_hover);
+    background-color: var(--bs5t_header_ezpage_background_color_hover);
+}
+
+#navCatTabs a {
+    color: var(--bs5t_header_tabs_text_color);
+    background-color: var(--bs5t_header_tabs_background_color);
+    border-color: var(--bs5t_header_tabs_border_color);
+}
+#navCatTabs a.activeLink {
+    background-color: var(--bs5t_header_tabs_active_background_color);
+    color: var(--bs5t_header_tabs_active_color);
+    border-color: var(--bs5t_header_tabs_active_border_color);
+}
+#navCatTabs a:hover {
+    color: var(--bs5t_header_tabs_text_color_hover);
+    background-color: var(--bs5t_header_tabs_background_color_hover);
+    border-color: var(--bs5t_header_tabs_border_color_hover);
+}
+#navCatTabs a.activeLink:hover {
+    background-color: var(--bs5t_header_tabs_active_background_color_hover);
+    color: var(--bs5t_header_tabs_active_color_hover);
+    border-color: var(--bs5t_header_tabs_active_border_color_hover);
+}
+
+#navBreadCrumb ol {
+    background-color: var(--bs5t_body_breadcrumbs_background_color);
+}
+#navBreadCrumb li {
+    color: var(--bs5t_body_breadcrumbs_text_color);
+}
+#navBreadCrumb li a {
+    color: var(--bs5t_body_breadcrumbs_link_color);
+}
+#navBreadCrumb li a:hover {
+    color: var(--bs5t_body_breadcrumbs_link_color_hover);
+}
+
+#footerWrapper {
+    color: var(--bs5t_footer_wrapper_text_color);
+    background-color: var(--bs5t_footer_wrapper_background_color);
+}
+.legalCopyright,
+.legalCopyright a {
+    color: var(--bs5t_footer_wrapper_text_color);
+}
+#ezpagesBarFooter {
+    background-color: var(--bs5t_footer_ezpage_background_color);
+}
+#ezpagesBarFooter a.nav-link {
+    color: var(--bs5t_footer_ezpage_link_color);
+}
+#ezpagesBarFooter a.nav-link:hover {
+    color: var(--bs5t_footer_ezpage_link_color_hover);
+    background-color: var(--bs5t_footer_ezpage_background_color_hover);
+}
+
+.leftBoxCard,
+.rightBoxCard {
+    color: var(--bs5t_sidebox_text_color);
+    background-color: var(--bs5t_sidebox_background_color);
+}
+.leftBoxHeading,
+.rightBoxHeading {
+    color: var(--bs5t_sidebox_header_text_color);
+    background-color: var(--bs5t_sidebox_header_background_color);
+}
+.leftBoxHeading a,
+.rightBoxHeading a {
+    color: var(--bs5t_sidebox_header_link_color);
+}
+.leftBoxHeading a:hover,
+.rightBoxHeading a:hover {
+    color: var(--bs5t_sidebox_header_link_color_hover);
+}
+#categoriesContent .badge,
+#documentcategoriesContent .badge {
+    color: var(--bs5t_sidebox_counts_color);
+    background-color: var(--bs5t_sidebox_counts_background_color);
+}
+.leftBoxCard .list-group-item,
+.rightBoxCard .list-group-item {
+    color: var(--bs5t_sidebox_link_color);
+    background-color: var(--bs5t_sidebox_link_background_color);
+}
+.leftBoxCard .list-group-item:hover,
+.rightBoxCard .list-group-item:hover {
+    color: var(--bs5t_sidebox_link_color_hover);
+    background-color: var(--bs5t_sidebox_link_background_color_hover);
+}
+
+.centerBoxWrapper {
+    color: var(--bs5t_centerbox_text_color);
+    background-color: var(--bs5t_centerbox_background_color);
+}
+.centerBoxHeading {
+    color: var(--bs5t_centerbox_header_text_color);
+    background-color: var(--bs5t_centerbox_header_background_color);
+}
+
+#subCategory-card-body {
+    color: var(--bs5t_centerbox_text_color);
+    background-color: var(--bs5t_centerbox_background_color);
+}
+.categoryListBoxContents.card {
+    background-color: var(--bs5t_centerbox_card_background_color);
+}
+.categoryListBoxContents.card:hover {
+    background-color: var(--bs5t_centerbox_card_background_color_hover);
+}
+
+a.page-link {
+    color: var(--bs5t_button_pageination_text_color);
+    background-color: var(--bs5t_button_pageination_color);
+    border-color: var(--bs5t_button_pageination_border_color);
+}
+a.page-link:hover {
+    color: var(--bs5t_button_pageination_text_color_hover);
+    background-color: var(--bs5t_button_pageination_color_hover);
+    border-color: var(--bs5t_button_pageination_border_color_hover);
+}
+.page-item.active span.page-link {
+    color: var(--bs5t_button_pageination_active_text_color);
+    background-color: var(--bs5t_button_pageination_active_color);
+}
+
+.sideBoxContentItem {
+    background-color: var(--bs5t_sidebox_card_background_color);
+}
+.sideBoxContentItem:hover {
+    background-color: var(--bs5t_sidebox_card_background_color_hover);
+}
+.centerBoxContents.card {
+    background-color: var(--bs5t_centerbox_card_background_color);
+}
+.centerBoxContents.card:hover {
+    background-color: var(--bs5t_centerbox_card_background_color_hover);
+}
+.centerBoxContentsListing.card:hover {
+    background-color: var(--bs5t_centerbox_card_background_color_hover);
+}
+
+.productReviewCard:hover {
+    background-color: var(--bs5t_centerbox_card_background_color_hover);
+}
+
+.productBasePrice {
+    color: var(--bs5t_body_products_base_color);
+}
+.normalprice {
+    color: var(--bs5t_body_products_normal_color);
+}
+.productSpecialPrice {
+    color: var(--bs5t_body_products_special_color);
+}
+.productPriceDiscount {
+    color: var(--bs5t_body_products_discount_color);
+}
+.productSalePrice {
+    color: var(--bs5t_body_products_sale_color);
+}
+.productFreePrice {
+    color: var(--bs5t_body_products_free_color);
+}
+
+#addToCart-card-header {
+    color: var(--bs5t_add_to_cart_text_color);
+    background-color: var(--bs5t_add_to_cart_background_color);
+}
+#addToCart-card {
+    border-color: var(--bs5t_add_to_cart_border_color);
+}
+
+.btn.button_add_selected {
+    background: var(--bs5t_button_add_selected_background_color);
+    color: var(--bs5t_button_add_selected_text_color);
+}
+.btn.button_add_selected:hover {
+    background: var(--bs5t_button_add_selected_background_color_hover);
+    color:var(--bs5t_button_add_selected_text_color_hover);
+}
+.btn.button_in_cart {
+    background: var(--bs5t_button_in_cart_background_color);
+    color: var(--bs5t_button_in_cart_text_color);
+}
+.fa-cart-plus {
+    color: var(--bs5t_button_in_cart_background_color);
+}
+.btn.button_in_cart:hover {
+    background: var(--bs5t_button_in_cart_background_color_hover);
+    color: var(--bs5t_button_in_cart_text_color_hover);
+}
+a:hover > .fa-cart-plus {
+    color: var(--bs5t_button_in_cart_background_color_hover);
+}
+
+button.button_continue_checkout,
+a.button_checkout {
+    background-color: var(--bs5t_checkout_continue_background_color);
+    color: var(--bs5t_checkout_continue_color);
+    border-color: var(--bs5t_checkout_continue_border_color);
+}
+button.button_continue_checkout:hover,
+a.button_checkout:hover {
+    background-color: var(--bs5t_checkout_continue_background_color_hover);
+    color: var(--bs5t_checkout_continue_color_hover);
+    border-color: var(--bs5t_checkout_continue_border_color_hover);
+}
+button.button_confirm_order {
+    background-color: var(--bs5t_checkout_confirm_background_color);
+    color: var(--bs5t_checkout_confirm_color);
+    border-color: var(--bs5t_checkout_confirm_border_color);
+}
+button.button_confirm_order:hover {
+    background-color: var(--bs5t_checkout_confirm_background_color_hover);
+    color: var(--bs5t_checkout_confirm_color_hover);
+    border-color: var(--bs5t_checkout_confirm_border_color_hover);
+}
+#checkoutShippingDefault .progress-bar,
+#checkoutPayment .progress-bar,
+#checkoutConfirmationDefault .progress-bar,
+#checkoutSuccessDefault .progress-bar {
+    background-color: var(--bs5t_checkout_progress_bar_background_color)!important;
+}
+
+button.button_sold_out_sm, button.button_sold_out_sm:hover, button.button_sold_out, button.button_sold_out:hover {
+    background-color: var(--bs5t_sold_out_background_color);
+    color: var(--bs5t_sold_out_color);
+    border-color: var(--bs5t_sold_out_border_color);
+}
+
+a.carousel-control-prev,
+a.carousel-control-next {
+    color: var(--bs5t_carousel_prev_next_color);
+}
+a.carousel-control-prev:hover,
+a.carousel-control-next:hover {
+    color: var(--bs5t_carousel_prev_next_color_hover);
+}
+.banner-carousel .carousel-indicators li {
+    background-color: var(--bs5t_carousel_banner_indicators_background_color);
+}
+
+.defaultAddress address {
+    background-color: var(--bs5t_primary_address_address_background_color);
+    color: var(--bs5t_primary_address_address_color);
+}
+.card.primary-address {
+    border-color: var(--bs5t_primary_address_card_border_color);
+}
+.card.primary-address > .card-header{
+    background-color: var(--bs5t_primary_address_card_header_background_color);
+    color: var(--bs5t_primary_address_card_header_color);
+}

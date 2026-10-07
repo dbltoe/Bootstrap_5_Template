@@ -7,16 +7,22 @@
  */
  
 // -----
-// This function returns a boolean value indicating whether (true) or not (false)
-// a ZCA bootstrap encapsulated template is the currently-active template. The definition
-// is present in an encapsulated template's manifest.php.
+// Returns true when the active template is this one, or a child template whose
+// inheritance chain reaches it. Deliberately keyed to THIS template rather than to a
+// generic "isBootstrap" manifest flag: on Zen Cart 3.0.0 every installed plugin's init
+// code runs whichever template is active, so a generic flag would switch on any other
+// installed Bootstrap package (and its Bootstrap 4 markup) on our pages, and vice versa.
 //
 function bs5t_template_active(): bool
 {
     global $template_dir;
+    static $active = [];
 
-    $templateRecord = new \Zencart\ResourceLoaders\TemplateResolver()->getTemplateRecord($template_dir);
-    return !empty($templateRecord['manifest']['template']['isBootstrap']);
+    if (!isset($active[$template_dir])) {
+        $chain = (new \Zencart\ResourceLoaders\TemplateResolver())->getTemplateInheritanceChain((string)$template_dir);
+        $active[$template_dir] = in_array('bootstrap5_template', $chain, true);
+    }
+    return $active[$template_dir];
 }
 
 function bs5t_js_zone_list(string $varname = 'c2z'): string
@@ -83,7 +89,7 @@ function bs5t_get_rating_stars(int|string $rating, string $size = ''): string
     $rating = ($rating < 0) ? 0 : $rating;
     $rating = ($rating > 5) ? 5 : $rating;
     
-    $rating_stars = '<span class="sr-only">' . $rating . ' ' . (($rating === 1) ? ARIA_REVIEW_STAR : ARIA_REVIEW_STARS) . '</span>';
+    $rating_stars = '<span class="visually-hidden">' . $rating . ' ' . (($rating === 1) ? ARIA_REVIEW_STAR : ARIA_REVIEW_STARS) . '</span>';
     $size = ($size != '') ? " fa-$size" : '';
     for ($i = 1; $i <= $rating; $i++) {
         $fa_class = ($i <= $rating) ? 'fas' : 'far';
@@ -122,4 +128,15 @@ function bs5t_back_link(string $extra_classes = '', string $parameters = '', str
     $parameters = ($parameters !== '') ? ' ' . trim($parameters) : '';
     $button_name = ($button_name === '') ? BUTTON_BACK_ALT : $button_name;
     return '<a class="p-2 btn button_back' . $extra_classes . '" href="' . zen_back_link(true) . '"' . $parameters . '>' . $button_name . '</a>';
+}
+
+// -----
+// Bootstrap 5 renamed the left/right alignment utilities to start/end. Several modules
+// build the class at run time ("text-$lc_align"), out of reach of a markup conversion,
+// and Zen Cart's own modules still hand over 'left'/'right'. Only the leading word is
+// mapped: product_listing.php appends a '" width="..."' fragment to its alignment value.
+//
+function bs5t_align(string $align): string
+{
+    return preg_replace_callback('/^(left|right)\b/', fn($m) => $m[1] === 'left' ? 'start' : 'end', $align);
 }

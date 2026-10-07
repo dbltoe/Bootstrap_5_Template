@@ -18,7 +18,7 @@ if ($messageStack->size('create_account') > 0) {
     echo $messageStack->output('create_account');
 }
 ?>
-    <div class="required-info text-right"><?= FORM_REQUIRED_INFORMATION ?></div>
+    <div class="required-info text-end"><?= FORM_REQUIRED_INFORMATION ?></div>
 <?php
 if (zen_config('DISPLAY_PRIVACY_CONDITIONS') === 'true') {
 ?>
@@ -26,9 +26,9 @@ if (zen_config('DISPLAY_PRIVACY_CONDITIONS') === 'true') {
         <h4 class="card-header"><?= TABLE_HEADING_PRIVACY_CONDITIONS ?></h4>
         <div class="card-body">
             <div class="information"><?= TEXT_PRIVACY_CONDITIONS_DESCRIPTION ?></div>
-            <div class="custom-control custom-checkbox mb-3 mt-2">
+            <div class="form-check mb-3 mt-2">
                 <?= zen_draw_checkbox_field('privacy_conditions', '1', false, 'id="privacy" required') ?>
-                <label class="custom-control-label checkboxLabel" for="privacy"><?= TEXT_PRIVACY_CONDITIONS_CONFIRM ?></label>
+                <label class="form-check-label checkboxLabel" for="privacy"><?= TEXT_PRIVACY_CONDITIONS_CONFIRM ?></label>
             </div>
         </div>
     </div>
@@ -55,13 +55,13 @@ if (zen_config('ACCOUNT_COMPANY') === 'true') {
 if (zen_config('ACCOUNT_GENDER') === 'true') {
 ?>
             <label class="inputLabel"><?= ENTRY_GENDER ?></label><br>
-            <div class="custom-control custom-radio custom-control-inline">
+            <div class="form-check form-check-inline">
                 <?= zen_draw_radio_field('gender', 'm', '', 'id="gender-male"') ?>
-                <label class="custom-control-label radioButtonLabel" for="gender-male"><?= MALE ?></label>
+                <label class="form-check-label radioButtonLabel" for="gender-male"><?= MALE ?></label>
             </div>
-            <div class="custom-control custom-radio custom-control-inline">
+            <div class="form-check form-check-inline">
                 <?= zen_draw_radio_field('gender', 'f', '', 'id="gender-female"') ?>
-                <label class="custom-control-label radioButtonLabel" for="gender-female"><?= FEMALE ?></label>
+                <label class="form-check-label radioButtonLabel" for="gender-female"><?= FEMALE ?></label>
             </div>
             <div class="clearfix"></div>
 <?php
@@ -118,13 +118,13 @@ echo zen_draw_input_field('email_address', '', $email_field_length . ' id="email
             <label class="inputLabel" for="email-address-confirm"><?= ENTRY_EMAIL_ADDRESS_CONFIRM ?></label>
             <?= zen_draw_input_field('email_address_confirm', '', $email_field_length . ' id="email-address-confirm" placeholder="' . ENTRY_EMAIL_ADDRESS_TEXT . '"' . $email_required, 'email') ?>
             <label class="inputLabel"><?= ENTRY_EMAIL_FORMAT ?></label><br>
-            <div class="custom-control custom-radio custom-control-inline">
+            <div class="form-check form-check-inline">
                 <?= zen_draw_radio_field('email_format', 'HTML', ($email_format === 'HTML'),'id="email-format-html"') ?>
-                <label class="custom-control-label radioButtonLabel" for="email-format-html"><?= ENTRY_EMAIL_HTML_DISPLAY ?></label>
+                <label class="form-check-label radioButtonLabel" for="email-format-html"><?= ENTRY_EMAIL_HTML_DISPLAY ?></label>
             </div>
-            <div class="custom-control custom-radio custom-control-inline">
+            <div class="form-check form-check-inline">
                 <?= zen_draw_radio_field('email_format', 'TEXT', ($email_format === 'TEXT'), 'id="email-format-text"') ?>
-                <label class="custom-control-label radioButtonLabel" for="email-format-text"><?= ENTRY_EMAIL_TEXT_DISPLAY ?></label>
+                <label class="form-check-label radioButtonLabel" for="email-format-text"><?= ENTRY_EMAIL_TEXT_DISPLAY ?></label>
             </div>
             <div class="clearfix"></div>
 
@@ -145,9 +145,9 @@ if (zen_config('ACCOUNT_NEWSLETTER_STATUS') !== '0') {
     <div class="card mb-3">
         <h4 class="card-header"><?= ENTRY_EMAIL_PREFERENCE ?></h4>
         <div class="card-body">
-            <div class="custom-control custom-checkbox">
+            <div class="form-check">
                 <?= zen_draw_checkbox_field('newsletter', '1', $newsletter, 'id="newsletter-checkbox"') ?>
-                <label class="custom-control-label checkboxLabel" for="newsletter-checkbox"><?= ENTRY_NEWSLETTER ?></label>
+                <label class="form-check-label checkboxLabel" for="newsletter-checkbox"><?= ENTRY_NEWSLETTER ?></label>
                 <?= (!empty(ENTRY_NEWSLETTER_TEXT)) ? '<span class="alert">' . ENTRY_NEWSLETTER_TEXT . '</span>': '' ?>
             </div>
         </div>

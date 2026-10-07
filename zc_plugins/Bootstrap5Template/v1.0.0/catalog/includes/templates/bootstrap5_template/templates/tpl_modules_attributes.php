@@ -72,7 +72,7 @@ if (!empty($options_attributes_image[$i])) {
 <?php
   if ($show_attributes_qty_prices_description) {
 ?>
-    <div><?php echo zen_image(DIR_WS_TEMPLATE_ICONS . 'icon_status_green.gif', TEXT_ATTRIBUTES_QTY_PRICE_HELP_LINK, 10, 10) . '&nbsp;' . '<a data-toggle="modal" href="#attributesQtyPricesModal">' . TEXT_ATTRIBUTES_QTY_PRICE_HELP_LINK . '</a>'; ?></div>
+    <div><?php echo zen_image(DIR_WS_TEMPLATE_ICONS . 'icon_status_green.gif', TEXT_ATTRIBUTES_QTY_PRICE_HELP_LINK, 10, 10) . '&nbsp;' . '<a data-bs-toggle="modal" href="#attributesQtyPricesModal">' . TEXT_ATTRIBUTES_QTY_PRICE_HELP_LINK . '</a>'; ?></div>
     
 <?php require($template->get_template_dir('tpl_attributes_qty_prices.php',DIR_WS_TEMPLATE, $current_page_base,'modalboxes'). '/tpl_attributes_qty_prices.php'); ?>    
 <?php } ?>

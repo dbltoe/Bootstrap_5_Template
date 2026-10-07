@@ -85,7 +85,7 @@ if (count($ordersArray) !== 0) {
     <div id="previousOrders-card" class="card mb-3">
         <h4 id="previousOrders-card-header" class="card-header"><?= OVERVIEW_PREVIOUS_ORDERS ?></h4>
         <div id="previousOrders-card-body" class="card-body p-3">
-            <div id="previousOrders-helpLink" class="helpLink text-right p-3">
+            <div id="previousOrders-helpLink" class="helpLink text-end p-3">
                 <a href="<?= zen_href_link(FILENAME_ACCOUNT_HISTORY, '', 'SSL') ?>"><?= OVERVIEW_SHOW_ALL_ORDERS ?></a>
             </div>
             <div class="card-deck">

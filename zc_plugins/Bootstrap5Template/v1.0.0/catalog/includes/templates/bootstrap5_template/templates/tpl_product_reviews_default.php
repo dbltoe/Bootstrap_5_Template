@@ -103,7 +103,7 @@ if ($reviews_split->number_of_rows > 0) {
                 <footer class="blockquote-footer"><cite title="Source Title"><?= sprintf(TEXT_REVIEW_BY, zen_output_string_protected($reviews['customersName'])) ?></cite></footer>
             </blockquote>
 
-            <div id="productsReview<?= $reviews['id'] ?>-readReviews" class="float-right">
+            <div id="productsReview<?= $reviews['id'] ?>-readReviews" class="float-end">
                 <?= bs5t_button_link(zen_href_link(FILENAME_PRODUCT_REVIEWS_INFO, 'products_id=' . (int)$_GET['products_id'] . '&reviews_id=' . $reviews['id']), BUTTON_READ_REVIEWS_ALT, 'button_read_reviews') ?>
             </div>
         </div>

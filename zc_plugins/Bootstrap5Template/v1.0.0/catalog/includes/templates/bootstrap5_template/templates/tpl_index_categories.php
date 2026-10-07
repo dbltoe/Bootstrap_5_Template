@@ -26,7 +26,7 @@ if ($show_welcome === true) {
     $screen_reader_only = '';
     if ($heading_title === '') {
         $heading_title = HEADING_TITLE_SCREENREADER;
-        $screen_reader_only = ' sr-only';
+        $screen_reader_only = ' visually-hidden';
     }
 ?>
     <h1 id="indexCategories-pageHeading" class="pageHeading<?= $screen_reader_only ?>"><?= $heading_title ?></h1>

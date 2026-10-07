@@ -1,7 +1,7 @@
 $(document).ready(function () {
     $('a.imageModal').on('click', function() {
         $('.showimage').attr('src', $(this).find('img').attr('src'));
-        $('#myModal').modal('show');   
+        bootstrap.Modal.getOrCreateInstance(document.getElementById('myModal')).show();   
     });
     
     if ($('#back-to-top').length) {

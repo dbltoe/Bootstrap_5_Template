@@ -23,7 +23,7 @@ if ($messageStack->size('password_forgotten') > 0) {
         <div id="passwordForgottenDefault-card" class="card mb-3">
             <h4 id="passwordForgottenDefault-card-header" class="card-header"><?php echo HEADING_TITLE; ?></h4>
             <div id="passwordForgottenDefault-card-body" class="card-body p-3">
-                <div id="passwordForgottenDefault-required-info" class="required-info text-right"><?php echo FORM_REQUIRED_INFORMATION; ?></div>
+                <div id="passwordForgottenDefault-required-info" class="required-info text-end"><?php echo FORM_REQUIRED_INFORMATION; ?></div>
 
                 <label for="email-address"><?php echo ENTRY_EMAIL_ADDRESS; ?></label>
                 <?php echo zen_draw_input_field('email_address', '', zen_set_field_length(TABLE_CUSTOMERS, 'customers_email_address', '40') . ' id="email-address" autocomplete="username" placeholder="' . ENTRY_EMAIL_ADDRESS_TEXT . '" required', 'email'); ?>

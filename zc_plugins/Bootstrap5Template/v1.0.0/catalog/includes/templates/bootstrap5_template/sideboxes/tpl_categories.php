@@ -65,7 +65,7 @@ foreach ($box_categories_array as $next_box_cat) {
 
         if (zen_config('SHOW_COUNTS') === 'true') {
             if (($tplSetting->CATEGORIES_COUNT_ZERO === '1' && $next_box_cat['count'] === 0) || $next_box_cat['count'] >= 1) {
-                $content .= '<span class="badge badge-pill">' . $tplSetting->CATEGORIES_COUNT_PREFIX . $next_box_cat['count'] . $tplSetting->CATEGORIES_COUNT_SUFFIX . '</span>';
+                $content .= '<span class="badge rounded-pill">' . $tplSetting->CATEGORIES_COUNT_PREFIX . $next_box_cat['count'] . $tplSetting->CATEGORIES_COUNT_SUFFIX . '</span>';
             }
         }
 

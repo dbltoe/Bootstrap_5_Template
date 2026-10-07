@@ -90,7 +90,7 @@ if ($product_listing_layout_style === 'table') {
                 if (TABLE_HEADING_IMAGE !== '') {
                     $lc_text = TABLE_HEADING_IMAGE;
                 } else {
-                    $lc_text = '<span class="sr-only">' . TABLE_HEADING_IMAGE_SCREENREADER . '</span>';
+                    $lc_text = '<span class="visually-hidden">' . TABLE_HEADING_IMAGE_SCREENREADER . '</span>';
                 }
                 $lc_align = 'center';
                 $zc_col_count_description++;
@@ -104,7 +104,7 @@ if ($product_listing_layout_style === 'table') {
             $lc_text = zen_create_sort_heading($_GET['sort'] ?? '', $col + 1, $lc_text);
         }
 
-        $align_class = ($lc_align === '') ? '' : " text-$lc_align";
+        $align_class = ($lc_align === '') ? '' : " text-" . bs5t_align($lc_align);
         $list_box_contents[0][$col] = [
             //'align' => $lc_align, // not used with Bootstrap template: converted to css class below
             'params' => 'class="productListing-heading' . $align_class . '"',
@@ -187,7 +187,7 @@ if ($num_products_count > 0) {
 //                    if ($product_listing_layout_style == 'columns') $column = 0;
 //                    $rows++;
 //                    $list_box_contents[$rows][] = [
-//                        'params' => 'class="h3 categoryHeader w-100 mx-1 text-left p-2 rounded"',
+//                        'params' => 'class="h3 categoryHeader w-100 mx-1 text-start p-2 rounded"',
 //                        'text' => $listing_current_cat,
 //                    ];
 //                    $column = 0;
@@ -280,10 +280,10 @@ if ($num_products_count > 0) {
                 if ($record['products_qty_box_status'] === '0') {
                     $lc_button = $buy_now_button;
                 } else {
-                    $lc_button = '<div class="input-group my-2"><div class="input-group-prepend">';
+                    $lc_button = '<div class="input-group my-2">';
                     $lc_button .= '<span class="input-group-text">';
                     $lc_button .= TEXT_PRODUCT_LISTING_MULTIPLE_ADD_TO_CART;
-                    $lc_button .= '</span></div>';
+                    $lc_button .= '</span>';
                     $lc_button .= '<input class="form-control" type="text" name="products_id[' . $record['products_id'] . ']" value="0" size="4" aria-label="' . ARIA_QTY_ADD_TO_CART . '">';
                     $lc_button .= '</div>';
                 }
@@ -424,7 +424,7 @@ if ($num_products_count > 0) {
             $product_contents[] = $lc_text; // (used in column/fluid modes)
 
             if ($product_listing_layout_style === 'table') {
-                $align_class = empty($lc_align) ? '' : " text-$lc_align";
+                $align_class = empty($lc_align) ? '' : " text-" . bs5t_align($lc_align);
                 $list_box_contents[$rows][] = [
                     //'align' => $lc_align, // not used with Bootstrap template: converted to css class on next line
                     'params' => 'class="productListing-data' . $align_class . '"',

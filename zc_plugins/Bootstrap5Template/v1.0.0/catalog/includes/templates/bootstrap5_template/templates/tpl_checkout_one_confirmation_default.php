@@ -243,7 +243,7 @@ echo zen_draw_form('checkout_confirmation', $form_action_url, 'post', 'id="check
 //
 echo $payment_process_button;
 ?>
-        <div class="text-right"><?= zen_image_submit(BUTTON_IMAGE_CONFIRM_ORDER, BUTTON_CONFIRM_ORDER_ALT, 'name="btn_submit" id="btn_submit"') ?></div>
+        <div class="text-end"><?= zen_image_submit(BUTTON_IMAGE_CONFIRM_ORDER, BUTTON_CONFIRM_ORDER_ALT, 'name="btn_submit" id="btn_submit"') ?></div>
     </div>
 <?php
 echo '</form>';

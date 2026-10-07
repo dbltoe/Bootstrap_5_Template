@@ -15,7 +15,7 @@ if (zen_config('BS5T_PRODUCT_INFO_SHOW_BOOTSTRAP_MODAL_POPUPS') === 'Yes') {
     require $template->get_template_dir('tpl_image.php', DIR_WS_TEMPLATE, $current_page_base, 'modalboxes'). '/tpl_image.php';
 ?>
 <div id="productMainImage">
-    <a data-toggle="modal" data-target=".image-modal-lg" href="#image-modal-lg">
+    <a data-bs-toggle="modal" data-bs-target=".image-modal-lg" href="#image-modal-lg">
         <?= zen_image($products_image_medium, $products_name, $tplSetting->MEDIUM_IMAGE_WIDTH, $tplSetting->MEDIUM_IMAGE_HEIGHT) ?>
         <div class="p-1"></div>
         <span class="imgLink"><?= TEXT_CLICK_TO_ENLARGE ?></span>

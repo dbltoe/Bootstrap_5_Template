@@ -20,7 +20,7 @@ if (!defined('IMAGE_ADDITIONAL_DISPLAY_LINK_EVEN_WHEN_NO_LARGE')) {
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title" id="bootStrapImagesModalLabel"><?= $products_name ?></h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="<?= TEXT_MODAL_CLOSE ?>"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?= TEXT_MODAL_CLOSE ?>"></button>
             </div>
             <div class="modal-body">
                 <div class="container">
@@ -56,10 +56,10 @@ if ($flag_show_product_info_additional_images !== '0' && $num_images > 0) {
 }
 ?>
                                     <div id="carousel-btn-toolbar" class="btn-toolbar justify-content-between p-3" role="toolbar">
-                                        <a class="carousel-control-prev left pt-3" data-slide="prev" data-target="#productImagesCarousel">
+                                        <a class="carousel-control-prev left pt-3" data-bs-slide="prev" data-bs-target="#productImagesCarousel">
                                             <i class="fas fa-chevron-left" title="<?= BUTTON_PREVIOUS_ALT ?>"></i>
                                         </a>
-                                        <a class="carousel-control-next right pt-3" data-slide="next" data-target="#productImagesCarousel">
+                                        <a class="carousel-control-next right pt-3" data-bs-slide="next" data-bs-target="#productImagesCarousel">
                                             <i class="fas fa-chevron-right" title="<?= BUTTON_NEXT_ALT ?>"></i>
                                         </a>
                                     </div>
@@ -68,7 +68,7 @@ if ($flag_show_product_info_additional_images !== '0' && $num_images > 0) {
 
                                 <ul class="carousel-indicators list-inline mx-auto justify-content-center py-3">
                                     <li class="list-inline-item active">
-                                        <a id="carousel-selector-0" class="selected" data-slide-to="0" data-target="#productImagesCarousel">
+                                        <a id="carousel-selector-0" class="selected" data-bs-slide-to="0" data-bs-target="#productImagesCarousel">
 <?php
 require DIR_WS_MODULES . zen_get_module_directory('main_product_image.php');
 ?>
@@ -103,7 +103,7 @@ if ($flag_show_product_info_additional_images !== '0' && $num_images > 0) {
                     <!--/main slider carousel-->
                 </div>
             </div>
-            <div class="modal-footer"><button type="button" class="btn btn-secondary" data-dismiss="modal"><?= TEXT_MODAL_CLOSE ?></button></div>
+            <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><?= TEXT_MODAL_CLOSE ?></button></div>
         </div>
     </div>
 </div>

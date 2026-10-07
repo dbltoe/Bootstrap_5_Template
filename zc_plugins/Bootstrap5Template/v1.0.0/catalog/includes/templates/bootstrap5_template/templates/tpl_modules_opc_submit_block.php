@@ -14,7 +14,7 @@ if ($shipping_module_available === true && $payment_module_available === true) {
     // page's jscript_main.php.
     //
 ?>
-<div id="checkoutOneSubmit" class="text-right">
+<div id="checkoutOneSubmit" class="text-end">
     <span id="opc-order-confirm"><?php echo zen_image_button(BUTTON_IMAGE_CHECKOUT_ONE_CONFIRM, BUTTON_CHECKOUT_ONE_CONFIRM_ALT); ?></span>
     <span id="opc-order-review"><?php echo zen_image_button(BUTTON_IMAGE_CHECKOUT_ONE_REVIEW, BUTTON_CHECKOUT_ONE_REVIEW_ALT); ?></span>
     <?php echo zen_draw_hidden_field('order_confirmed', '1', 'id="confirm-the-order"') . zen_draw_hidden_field ('current_order_total', '0', 'id="current-order-total"'); ?>
@@ -22,7 +22,7 @@ if ($shipping_module_available === true && $payment_module_available === true) {
 <?php
     if (!empty($order->customer['email_address'])) {
 ?>
-<div id="checkoutOneEmail" class="text-right">
+<div id="checkoutOneEmail" class="text-end">
     <?php echo sprintf(TEXT_CONFIRMATION_EMAILS_SENT_TO, $order->customer['email_address']); ?>
 </div>
 <?php

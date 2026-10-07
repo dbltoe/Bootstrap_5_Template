@@ -46,7 +46,7 @@ foreach ($column_blocks as $display_blocks) {
                         <?= zen_draw_password_field('password', '', 'size="18" id="login-password" autocomplete="off" placeholder="' . ENTRY_REQUIRED_SYMBOL . '"' . ((int)zen_config('ENTRY_PASSWORD_MIN_LENGTH') > 0 ? ' required' : '')) ?>
 
                         <div id="opc-pwf"><?= '<a href="' . zen_href_link(FILENAME_PASSWORD_FORGOTTEN, '', 'SSL') . '">' . TEXT_PASSWORD_FORGOTTEN . '</a>' ?></div>
-                        <div class="text-right"><?= zen_image_submit(BUTTON_IMAGE_LOGIN, BUTTON_LOGIN_ALT) ?></div>
+                        <div class="text-end"><?= zen_image_submit(BUTTON_IMAGE_LOGIN, BUTTON_LOGIN_ALT) ?></div>
                         <?= '</form>' ?>
                     </div>
                 </div>
@@ -95,12 +95,12 @@ foreach ($column_blocks as $display_blocks) {
                     if (!$guest_active) {
                         echo zen_draw_form('guest', zen_href_link(FILENAME_CHECKOUT_ONE, '', 'SSL'), 'post') . zen_draw_hidden_field('guest_checkout', 1);
 ?>
-                    <div class="text-right"><?= zen_image_submit(BUTTON_IMAGE_CHECKOUT, BUTTON_CHECKOUT_ALT) ?></div>
+                    <div class="text-end"><?= zen_image_submit(BUTTON_IMAGE_CHECKOUT, BUTTON_CHECKOUT_ALT) ?></div>
 <?php
                         echo '</form>';
                     } else {
 ?>
-                    <div class="text-right">
+                    <div class="text-end">
                         <?= bs5t_button_link(zen_href_link(FILENAME_CHECKOUT_ONE, '', 'SSL'), BUTTON_GUEST_CHECKOUT_CONTINUE, 'button_continue') ?>
                     </div>
 <?php
@@ -122,7 +122,7 @@ foreach ($column_blocks as $display_blocks) {
                 <div class="card-body">
                     <div class="card-text"><?= TEXT_NEW_CUSTOMER_OPC ?>
                         <?= zen_draw_form('create', zen_href_link(FILENAME_CREATE_ACCOUNT, $gv_no_param, 'SSL'), 'post') ?>
-                            <div class="text-right"><?= zen_image_submit(BUTTON_IMAGE_CREATE_ACCOUNT, BUTTON_CREATE_ACCOUNT_ALT) ?></div>
+                            <div class="text-end"><?= zen_image_submit(BUTTON_IMAGE_CREATE_ACCOUNT, BUTTON_CREATE_ACCOUNT_ALT) ?></div>
                         <?= '</form>' ?>
                     </div>
                 </div>

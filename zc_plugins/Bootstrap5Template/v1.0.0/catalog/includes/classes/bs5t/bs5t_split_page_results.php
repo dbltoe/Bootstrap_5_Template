@@ -215,7 +215,7 @@ class bs5t_splitPageResults extends base
         $aria_label .= sprintf(ARIA_PAGINATION_CURRENTLY_ON, $this->current_page_number);
         return  
             '<nav aria-label="' . $aria_label . '">' . "\n" .
-                '<ul class="pagination float-right">' . "\n" .
+                '<ul class="pagination float-end">' . "\n" .
                     ($outputAsUnorderedList ? $ul_elements : $display_links_string) .
                 '</ul>' . "\n" .
             '</nav>';

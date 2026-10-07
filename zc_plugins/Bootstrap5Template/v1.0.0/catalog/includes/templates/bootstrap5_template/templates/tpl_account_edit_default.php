@@ -26,15 +26,15 @@ if ($messageStack->size('account_edit') > 0){
     <div id="myAccountInfo-card" class="card mb-3">
         <div id="myAccountInfo-card-header" class="card-header"><?= '<h2>' . HEADING_TITLE . '</h2>' ?></div>
         <div id="myAccountInfo-card-body" class="card-body p-3">
-            <div class="required-info text-right"><?= FORM_REQUIRED_INFORMATION ?></div>
+            <div class="required-info text-end"><?= FORM_REQUIRED_INFORMATION ?></div>
 <?php
 if (zen_config('ACCOUNT_GENDER') === 'true') {
 ?>
-            <div class="custom-control custom-radio custom-control-inline">
-                <?= zen_draw_radio_field('gender', 'm', '1', 'id="gender-male"') . '<label class="custom-control-label radioButtonLabel" for="gender-male">' . MALE . '</label>' ?>
+            <div class="form-check form-check-inline">
+                <?= zen_draw_radio_field('gender', 'm', '1', 'id="gender-male"') . '<label class="form-check-label radioButtonLabel" for="gender-male">' . MALE . '</label>' ?>
             </div>
-            <div class="custom-control custom-radio custom-control-inline">
-                <?= zen_draw_radio_field('gender', 'f', '', 'id="gender-female"') . '<label class="custom-control-label radioButtonLabel" for="gender-female">' . FEMALE . '</label>' ?>
+            <div class="form-check form-check-inline">
+                <?= zen_draw_radio_field('gender', 'f', '', 'id="gender-female"') . '<label class="form-check-label radioButtonLabel" for="gender-female">' . FEMALE . '</label>' ?>
             </div>
             <div class="p-2"></div>
 <?php
@@ -96,11 +96,11 @@ if (zen_config('CUSTOMERS_REFERRAL_STATUS') === '2' && $customers_referral != ''
     <div id="details-card" class="card mb-3">
         <h4 id="details-card-header" class="card-header"><?= ENTRY_EMAIL_PREFERENCE ?></h4>
         <div id="details-card-body" class="card-body p-3">
-            <div class="custom-control custom-radio custom-control-inline">
-                <?= zen_draw_radio_field('email_format', 'HTML', $email_pref_html,'id="email-format-html"') . '<label class="custom-control-label" for="email-format-html">' . ENTRY_EMAIL_HTML_DISPLAY . '</label>' ?> 
+            <div class="form-check form-check-inline">
+                <?= zen_draw_radio_field('email_format', 'HTML', $email_pref_html,'id="email-format-html"') . '<label class="form-check-label" for="email-format-html">' . ENTRY_EMAIL_HTML_DISPLAY . '</label>' ?> 
             </div>
-            <div class="custom-control custom-radio custom-control-inline">
-                <?= zen_draw_radio_field('email_format', 'TEXT', $email_pref_text, 'id="email-format-text"') . '<label  class="custom-control-label" for="email-format-text">' . ENTRY_EMAIL_TEXT_DISPLAY . '</label>' ?>
+            <div class="form-check form-check-inline">
+                <?= zen_draw_radio_field('email_format', 'TEXT', $email_pref_text, 'id="email-format-text"') . '<label  class="form-check-label" for="email-format-text">' . ENTRY_EMAIL_TEXT_DISPLAY . '</label>' ?>
             </div>
         </div>
     </div>
