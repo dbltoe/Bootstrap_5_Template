@@ -17,7 +17,7 @@
 // use this common one.  The prefix value is used to designate which page is active
 // for various HTML 'id' attributes.
 //
-$html_id_prefix = $html_id_prefix ?? 'productInfo';
+$html_id_prefix ??= 'productInfo';
 ?>
 <div id="<?= $html_id_prefix ?>" class="centerColumn">
     <?= zen_draw_form('cart_quantity', zen_href_link(zen_get_info_page($_GET['products_id']), zen_get_all_get_params(['action']) . 'action=add_product', $request_type), 'post', 'enctype="multipart/form-data"') . "\n" ?>

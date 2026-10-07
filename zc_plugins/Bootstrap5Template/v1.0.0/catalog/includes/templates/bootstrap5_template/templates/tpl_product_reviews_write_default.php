@@ -78,7 +78,7 @@ if (!empty($products_model)) {
 // changed from $customer to $reviewer.  Since this template still supports
 // zc157 and later, use $reviewer if present; otherwise, fall back to $customer.
 //
-$reviewer = $reviewer ?? $customer;
+$reviewer ??= $customer;
 ?>
             <?= SUB_TITLE_FROM . ' ' . zen_output_string_protected($reviewer->fields['customers_firstname'] . ' ' . $reviewer->fields['customers_lastname']) ?>
         </div>

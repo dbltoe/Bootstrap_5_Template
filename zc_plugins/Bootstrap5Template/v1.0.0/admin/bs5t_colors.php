@@ -87,7 +87,7 @@ switch ($action) {
         break;
 
     case 'downloadcsv':
-        $filename = 'zca_bootstrap_colors_' . $selected_template . '_' . date('Ymd_His') . '.csv';
+        $filename = 'bootstrap5_colors_' . $selected_template . '_' . date('Ymd_His') . '.csv';
         header('Content-Type: text/csv; charset=utf-8');
         header('Content-Disposition: attachment; filename=' . $filename);
         $out = fopen('php://output', 'w');

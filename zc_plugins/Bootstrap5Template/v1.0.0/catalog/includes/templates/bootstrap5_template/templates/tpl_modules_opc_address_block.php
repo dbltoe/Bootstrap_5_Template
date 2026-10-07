@@ -95,11 +95,11 @@ if (zen_config('ACCOUNT_GENDER') === 'true') {
     $female_id = "gender-female-$which";
     echo 
         '<span class="form-check form-check-inline">' .
-            zen_draw_radio_field ($field_name, 'm', ($address['gender'] === 'm'), "id=\"$male_id\"") .
+            zen_draw_radio_field($field_name, 'm', ($address['gender'] === 'm'), "id=\"$male_id\"") .
             "<label class=\"form-check-label radioButtonLabel\" for=\"$male_id\">" . MALE . '</label>' .
         '</span>' .
         '<span class="form-check form-check-inline">' .
-            zen_draw_radio_field ($field_name, 'f', ($address['gender'] === 'f'), "id=\"$female_id\"") .
+            zen_draw_radio_field($field_name, 'f', ($address['gender'] === 'f'), "id=\"$female_id\"") .
             "<label class=\"form-check-label radioButtonLabel\" for=\"$female_id\">" . FEMALE . '</label>' .
         '</span>' .
         (!empty(ENTRY_GENDER_TEXT) ? '<span class="alert">' . ENTRY_GENDER_TEXT . '</span>': ''); 

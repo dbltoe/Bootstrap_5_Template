@@ -19,7 +19,7 @@
 
 <h1 id="createAccountDefault-pageHeading" class="pageHeading"><?php echo HEADING_TITLE; ?></h1>
 
-<div id="createAccountDefault-content" class="content my-3"><?php echo sprintf(TEXT_ORIGIN_LOGIN, zen_href_link(FILENAME_LOGIN, zen_get_all_get_params(array('action')), 'SSL')); ?></div>
+<div id="createAccountDefault-content" class="content my-3"><?php echo sprintf(TEXT_ORIGIN_LOGIN, zen_href_link(FILENAME_LOGIN, zen_get_all_get_params(['action']), 'SSL')); ?></div>
 
 <!--bof your personal details card-->
 <div id="personalDetails-card" class="card mb-3">

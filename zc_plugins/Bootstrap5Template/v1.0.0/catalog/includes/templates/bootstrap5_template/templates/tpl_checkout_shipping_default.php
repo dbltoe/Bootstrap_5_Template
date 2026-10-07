@@ -112,7 +112,7 @@ if (zen_count_shipping_modules() > 0) {
 
                         if ($n > 1 || $n2 > 1) {
 ?>
-                        <div class="float-end"><?php echo $currencies->format(zen_add_tax($quotes[$i]['methods'][$j]['cost'], (isset($quotes[$i]['tax']) ? $quotes[$i]['tax'] : 0))); ?></div>
+                        <div class="float-end"><?php echo $currencies->format(zen_add_tax($quotes[$i]['methods'][$j]['cost'], ($quotes[$i]['tax'] ?? 0))); ?></div>
 <?php
                         } else {
 ?>

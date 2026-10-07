@@ -232,7 +232,7 @@ if (!$payment_modules->in_special_checkout()) {
                 for ($j = 0, $n2 = count($selection[$i]['fields']); $j < $n2; $j++) {
 ?>
                             <label <?= (isset($selection[$i]['fields'][$j]['tag']) ? 'for="'.$selection[$i]['fields'][$j]['tag'] . '" ' : '') ?>class="inputLabelPayment">
-                                <?= isset($selection[$i]['fields'][$j]['title']) ? $selection[$i]['fields'][$j]['title'] : '' ?>
+                                <?= $selection[$i]['fields'][$j]['title'] ?? '' ?>
                             </label>
                             <?= $selection[$i]['fields'][$j]['field'] ?>
                             <div class="p-2"></div>
@@ -262,7 +262,7 @@ if (!$payment_modules->in_special_checkout()) {
             <div id="orderComments-card" class="card mb-3">
                 <h4 class="card-header"><?= HEADING_ORDER_COMMENTS ?></h4>
                 <div class="card-body p-3">
-                    <?= zen_draw_textarea_field('comments', '45', '3', (isset($comments) ? $comments : ''), 'aria-label="' . HEADING_ORDER_COMMENTS . '"') ?>
+                    <?= zen_draw_textarea_field('comments', '45', '3', ($comments ?? ''), 'aria-label="' . HEADING_ORDER_COMMENTS . '"') ?>
                 </div>
             </div>
 <?php

@@ -307,10 +307,10 @@ $(document).ready(function () {
 }
 
 // Add shipping-module "extra" variables so they get transported to the checkout_process page.
-if (isset($_SESSION['shipping']['extras']) && is_array ($_SESSION['shipping']['extras'])) {
-    [$module, $method] = explode ('_', $_SESSION['shipping']['id']);
+if (isset($_SESSION['shipping']['extras']) && is_array($_SESSION['shipping']['extras'])) {
+    [$module, $method] = explode('_', $_SESSION['shipping']['id']);
     foreach ($_SESSION['shipping']['extras'] as $varname => $value) {
-        echo zen_draw_hidden_field ($module . '_' . $varname, $value) . PHP_EOL;
+        echo zen_draw_hidden_field($module . '_' . $varname, $value) . PHP_EOL;
     }
 }
 

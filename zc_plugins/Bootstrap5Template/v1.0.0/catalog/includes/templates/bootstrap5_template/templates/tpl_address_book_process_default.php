@@ -32,7 +32,7 @@ if (isset($_GET['edit'])) {
 ?>
     </h1>
     
-    <?php if ($messageStack->size('addressbook') > 0) echo $messageStack->output('addressbook'); ?>    
+    <?php if ($messageStack->size('addressbook') > 0) { echo $messageStack->output('addressbook'); } ?>    
 
 <?php
 if (isset($_GET['delete'])) {

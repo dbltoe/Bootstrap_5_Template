@@ -19,7 +19,7 @@
 
     <h1 id="accountNewslettersDefault-pageHeading" class="pageHeading"><?php echo HEADING_TITLE; ?></h1>
 
-<?php if ($messageStack->size('newsletter') > 0) echo $messageStack->output('newsletter'); ?>
+<?php if ($messageStack->size('newsletter') > 0) { echo $messageStack->output('newsletter'); } ?>
 
 <!--bof general newsletter card-->
     <div id="generalNewsletter-card" class="card mb-3">

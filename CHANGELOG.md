@@ -1,0 +1,16 @@
+# Changelog
+
+## [1.0.0] - 2026-10-07
+
+First release.
+
+- An encapsulated storefront template for Zen Cart 3.0.0 (PHP 8.3 to 8.5) on Bootstrap 5.3.8 and Font Awesome 7.3.1, with jQuery 3.7.1 kept for Zen Cart and the plugins that still use it. All three load from public CDNs, pinned to exact versions with Subresource Integrity hashes.
+- Forked from lat9's encapsulated ZCA Bootstrap template (Bootstrap 4.6.2, branch `encapsulation`). Every function, class, setting, admin page, settings group and CSS variable is renamed (`bs5t_` / `BS5T_`), and the template recognizes itself through Zen Cart 3.0.0's template inheritance chain rather than a shared `isBootstrap` flag, so both packages can be installed at once.
+- Bootstrap 5 throughout: `data-bs-*` attributes, start/end utilities, `.form-check` / `.form-select`, `.btn-close`, `.visually-hidden`; `.card-deck` and `.card-columns` replaced by the grid (centerboxes flow 1 / 2 / N per row; checkout in two columns from 992px); native Bootstrap 5 modal calls.
+- The "Harbor" palette for all 129 color settings, every pairing at 7:1 (WCAG AAA) at rest and on hover; Bootstrap's link, primary, focus and secondary-text colors follow the settings; form-field outlines reach 3:1.
+- AJAX search rebuilt without jQuery: a real search form (Enter and the Search button work without scripts), aborted stale requests, a live status line, arrow-key navigation, a View All Results link carrying the keyword.
+- One-Page Checkout 2.7.0: the template's OPC templates, plus the shipping-choices override OPC's own copy needed for Bootstrap 5.
+- A Bootstrap 4 compatibility layer (styles plus a `data-toggle` bridge and bare `.modal()` shim) for markup from plugins and core modules.
+- Admin: Configuration > Bootstrap 5 Template Settings and Tools > Bootstrap 5 Colors. Selecting the template in Template Selection reports Zen Cart settings that differ from the template's recommendations and writes the SQL to apply them; nothing is changed automatically.
+- Install never writes outside `zc_plugins/`; uninstall removes every setting and both admin pages, and is refused while the template or a child of it is in use.
+- Fixed from the forked code: `site_map` and `page_not_found` fatals; a stale minified AJAX search script served by default; colors never applied (CSS variable names); navbar dropdown text losing contrast; the best-sellers carousel's stray text; the recommended-settings check never running on 3.0.0; the colors tool failing without the original package installed.

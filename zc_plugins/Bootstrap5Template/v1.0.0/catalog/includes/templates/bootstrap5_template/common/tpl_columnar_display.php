@@ -11,18 +11,18 @@
  * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: DrByte 2020 Dec 27  For v1.5.7 $
  */
-$title = $title ?? '';
+$title ??= '';
 $zco_notifier->notify('NOTIFY_TPL_COLUMNAR_DISPLAY_START', $current_page_base, $list_box_contents, $title);
 
-$card_main_id = $card_main_id ?? '';
+$card_main_id ??= '';
 if ($card_main_id !== '') {
     $card_main_id = ' id="' . trim($card_main_id) . '"';
 }
-$card_main_class = $card_main_class ?? '';
+$card_main_class ??= '';
 if ($card_main_class !== '') {
     $card_main_class = ' ' . trim($card_main_class);
 }
-$card_body_id = $card_body_id ?? '';
+$card_body_id ??= '';
 if ($card_body_id !== '') {
     $card_body_id = ' id="' . $card_body_id . '"';
 }

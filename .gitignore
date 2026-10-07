@@ -1,3 +1,5 @@
 _upstream/
 tests/out/
 _base/
+dist/
+*.zip

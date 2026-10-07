@@ -1,0 +1,23 @@
+Bootstrap 5 Template -- changelog
+=================================
+
+v1.0.0
+------
+The first release.
+
+- A responsive storefront template for Zen Cart 3.0.0 on Bootstrap 5.3.8
+  and Font Awesome 7.3.1, installed and removed from Plugin Manager.
+  Forked from lat9's encapsulated ZCA Bootstrap template (Bootstrap 4).
+- Every page, the account pages and the three-page checkout on Bootstrap
+  5's grid and components; checkout in two columns on large screens.
+- The "Harbor" default palette: every text and background pairing
+  reaches 7:1 (WCAG AAA) at rest and on hover. Change any of its 129
+  colors under Tools > Bootstrap 5 Colors; Bootstrap's own components
+  follow them.
+- AJAX product search rewritten without jQuery: keyboard and screen
+  reader friendly, and Enter still runs the full search page.
+- Templates for One-Page Checkout (tested with OPC 2.7.0).
+- A compatibility layer for plugins that still send Bootstrap 4 markup.
+- Installs beside the ZCA Bootstrap template without either affecting
+  the other. Child templates built on it are supported.
+- Won't uninstall while it, or a child of it, is the storefront template.

@@ -201,7 +201,7 @@ if ($confirmation_required === true) {
 <?php
         } // endif attribute-info
     
-        if (isset ($posStockMessage)) {
+        if (isset($posStockMessage)) {
             echo '<br>' . $posStockMessage[$i];
         }
 ?>

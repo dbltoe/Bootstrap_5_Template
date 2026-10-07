@@ -1,0 +1,54 @@
+<?php
+/**
+ * The manifest: keys Plugin Manager reads, the template entry Zen Cart 3.0.0's
+ * TemplateResolver reads, and the Read Me / GitHub / Forum Support Thread buttons every
+ * free dbltoe plugin has (GitHub and forum render only once their URLs are set).
+ */
+
+require __DIR__ . '/_bootstrap.php';
+
+$PLUGIN = bs5t_plugin_dir();
+$m = require $PLUGIN . '/manifest.php';
+$folder = basename($PLUGIN);
+$desc = $m['pluginDescription'];
+$src = file_get_contents($PLUGIN . '/manifest.php');
+
+section('keys and values');
+foreach (['pluginVersion', 'pluginName', 'pluginDescription', 'pluginAuthor', 'pluginId', 'zcVersions', 'changelog', 'github_repo', 'pluginGroups', 'template'] as $k) {
+    check("has $k", array_key_exists($k, $m));
+}
+check("pluginVersion matches the folder ($folder)", $m['pluginVersion'] === $folder);
+check('the manifest names its own folder', strpos($src, "'zc_plugins/Bootstrap5Template/$folder/'") !== false);
+check('pluginAuthor is exactly "My Zen Cart Host (dbltoe)"', $m['pluginAuthor'] === 'My Zen Cart Host (dbltoe)');
+check('pluginName is "Bootstrap 5 Template" and fits plugin_control.name (varchar 64)', $m['pluginName'] === 'Bootstrap 5 Template');
+check('pluginId is an int (0 until the Library assigns one)', is_int($m['pluginId']));
+check('Zen Cart 3.0.0 only (encapsulated templates are new in 3.0.0)', $m['zcVersions'] === ['v300']);
+check('changelog file exists and mentions this version', is_file($PLUGIN . '/' . $m['changelog'])
+    && strpos(file_get_contents($PLUGIN . '/' . $m['changelog']), $folder) !== false);
+
+section('the template entry');
+check("template key is bootstrap5_template", ($m['template']['key'] ?? null) === 'bootstrap5_template');
+check('base template is template_default', ($m['template']['baseTemplate'] ?? null) === 'template_default');
+check("marks bootstrapVersion 5", ($m['template']['bootstrapVersion'] ?? null) === 5);
+check("does NOT set isBootstrap (other packages read it to switch Bootstrap 4 behavior on)", !array_key_exists('isBootstrap', $m['template']));
+check('the template folder exists', is_dir($PLUGIN . '/catalog/includes/templates/bootstrap5_template'));
+$info = file_get_contents($PLUGIN . '/catalog/includes/templates/bootstrap5_template/template_info.php');
+check('template_info.php names the template and this version', strpos($info, "\$template_name = 'Bootstrap 5 Template';") !== false
+    && strpos($info, "\$template_version = 'Version " . ltrim($folder, 'v') . "';") !== false);
+preg_match("~\\\$template_screenshot = '([^']+)';~", $info, $shot);
+check('the screenshot it names exists', isset($shot[1]) && is_file($PLUGIN . '/catalog/includes/templates/bootstrap5_template/images/' . $shot[1]));
+check('no removesUnencapsulatedVersion (nothing outside zc_plugins is touched)',!array_key_exists('removesUnencapsulatedVersion', $m));
+
+section('the buttons');
+preg_match_all('~<a [^>]*class="btn btn-primary" role="button"[^>]*>([^<]+)</a>~', $desc, $b);
+preg_match("~\\\$bs5tGithubUrl = '([^']*)';~", $src, $gh);
+preg_match("~\\\$bs5tForumUrl = '([^']*)';~", $src, $forum);
+$want = array_merge(['Read Me'], ($gh[1] ?? '') !== '' ? ['GitHub'] : [], ($forum[1] ?? '') !== '' ? ['Forum Support Thread'] : []);
+check('buttons, in order: ' . implode(' | ', $b[1]), $b[1] === $want);
+check('Read Me points at the shipped readme', strpos($desc, 'href="/zc_plugins/Bootstrap5Template/' . $folder . '/readme.html"') !== false);
+check('the forum is a button, never a plain link', preg_match('~<a (?![^>]*btn)[^>]*>Forum Support Thread</a>~', $desc) === 0);
+check('one row, equal spacing', substr_count($desc, '<div') === 1 && substr_count($desc, 'style="margin:0 6px 0 0"') === count($b[1]));
+check('github_repo is the GitHub URL', $m['github_repo'] === ($gh[1] ?? null));
+check('every link opens in a new tab with rel=noopener', substr_count($desc, 'target="_blank" rel="noopener noreferrer"') === count($b[1]));
+
+bs5t_done('manifest verified');

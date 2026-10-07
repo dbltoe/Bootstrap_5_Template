@@ -231,12 +231,10 @@ class Bs5tColors
                     AND configuration_key = '$key'
                   LIMIT 1"
             );
-            if ($this->db->affectedRows() === 1) {
-                $success_count++;
-            } else {
-                error_log("Error in line $line_count - no matching key $configuration_key\n", 3, $logfile);
-                $fail_count++;
-            }
+            // -----
+            // The key was checked against the color keys above, so 0 affected rows means the
+            // value was already set (MySQL counts only changed rows) -- not a failure.
+            $success_count++;
         }
 
         if ($this->isChildTemplate() === true) {

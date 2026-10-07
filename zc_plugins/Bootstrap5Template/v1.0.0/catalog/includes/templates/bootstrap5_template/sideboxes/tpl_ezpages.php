@@ -18,4 +18,3 @@
   } // end FOR loop
 
   $content .= '</div>';
-?>

@@ -13,7 +13,7 @@
  * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: DrByte 2020 Dec 27  For v1.5.7 $
  */
-$title = $title ?? '';
+$title ??= '';
 $zco_notifier->notify('NOTIFY_TPL_COLUMNAR_DISPLAY_CAROUSEL_START', $current_page_base, $list_box_contents, $title);
 
 // -----
@@ -24,15 +24,15 @@ if (!is_array($list_box_contents) || empty($carousel_config)) {
     return;
 }
 
-$card_main_id = $card_main_id ?? '';
+$card_main_id ??= '';
 if ($card_main_id !== '') {
     $card_main_id = ' id="' . trim($card_main_id) . '"';
 }
-$card_main_class = $card_main_class ?? '';
+$card_main_class ??= '';
 if ($card_main_class !== '') {
     $card_main_class = ' ' . trim($card_main_class);
 }
-$card_body_id = $card_body_id ?? '';
+$card_body_id ??= '';
 if ($card_body_id !== '') {
     $card_body_id = ' id="' . $card_body_id . '"';
 }
@@ -85,7 +85,7 @@ $carousel_class_md = 'col-md-' . (12 / $products_per_row_medium);
 // Determine the numeric suffix to be applied to the carousel
 // container's "id=" attribute.
 //
-$centerbox_carousel_count = $centerbox_carousel_count ?? 0;
+$centerbox_carousel_count ??= 0;
 $centerbox_carousel_count++;
 $centerbox_carousel_wrapper_id = 'centerbox-carousel-' . $centerbox_carousel_count;
 ?>

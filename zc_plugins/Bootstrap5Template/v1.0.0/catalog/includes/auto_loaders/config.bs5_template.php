@@ -20,20 +20,20 @@ if (!defined('IS_ADMIN_FLAG')) {
 // /includes/auto_loaders/config.core.php.  See GitHub issue#69 for
 // additional information.
 //
-$autoLoadConfig[132][] = array(
+$autoLoadConfig[132][] = [
     'autoType' => 'init_script',
     'loadFile' => 'init_bs5_template.php'
-);
+];
 
 // -----
 // Load, and instantiate, the template's observer-class.
 //
-$autoLoadConfig[200][] = array(
+$autoLoadConfig[200][] = [
     'autoType' => 'class',
     'loadFile' => 'observers/Bs5tObserver.php'
-);
-$autoLoadConfig[200][] = array(
+];
+$autoLoadConfig[200][] = [
     'autoType' => 'classInstantiate',
     'className' => 'Bs5tObserver',
     'objectName' => 'bs5Template'
-);
+];
