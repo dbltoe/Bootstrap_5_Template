@@ -1,32 +1,48 @@
-#search-wrapper.modal:before {
-    display: inline;
+/*
+ * Bootstrap 5 Template -- AJAX search modal. Colors come from the theme's Bootstrap
+ * variables, so the results follow the palette and dark mode. Hover and keyboard focus
+ * change color and shadow only; nothing moves.
+ */
+#search-icon {
+    color: var(--bs-navbar-color);
+    border: 0;
 }
-#search-wrapper {
-    opacity: 1;
+#search-icon:hover,
+#search-icon:focus-visible {
+    color: var(--bs-navbar-hover-color);
 }
-.sugg {
-    text-align: center;
-    padding: 10px;
+
+.sugg-item {
+    padding: .75rem;
+    color: var(--bs-body-color);
 }
-.sugg-content a {
-    display: inline-block;
-    border: 1px solid #0c6eaf;
-    border-radius: 10px;
-    padding: 5px;
-    text-decoration: none;
-    width: 100%;
+.sugg-item:hover,
+.sugg-item:focus-visible {
+    color: var(--bs-emphasis-color);
+    background-color: var(--bs-tertiary-bg);
+    box-shadow: inset 4px 0 0 var(--bs-primary);
 }
-.sugg-content > a:hover {
-    color: #0080c0;
-    background-color: #dff4ff;
+.sugg-item .min-w-0 {
+    min-width: 0;
 }
 .sugg-img {
+    width: 50px;
     height: 50px;
+    object-fit: contain;
 }
 .sugg-name {
-    height: 4rem;
-    margin-bottom: 0.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
-.sugg-name, .sugg-price {
-    font-weight: bold;
+.sugg-meta {
+    color: var(--bs-secondary-color);
+}
+.sugg-price {
+    font-weight: 600;
+}
+/* The template's price observer wraps prices in w-100/mx-auto spans meant for cards. */
+.sugg-price span {
+    display: block;
+    width: auto !important;
+    padding: 0 !important;
 }

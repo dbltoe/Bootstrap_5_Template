@@ -24,6 +24,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
+# .NET aborts error responses (4xx/5xx) longer than 64 KB by default, which turns a
+# full-size page_not_found (a legitimate 404 with sideboxes) into "connection closed".
+[System.Net.HttpWebRequest]::DefaultMaximumErrorResponseLength = -1
+
 $pages = [ordered]@{
     home          = @{ Url = '/';                                                         Must = 'id="indexHomeBody"' }
     category      = @{ Url = '/index.php?main_page=index&cPath=1_4';                      Must = 'id="productsListing"' }

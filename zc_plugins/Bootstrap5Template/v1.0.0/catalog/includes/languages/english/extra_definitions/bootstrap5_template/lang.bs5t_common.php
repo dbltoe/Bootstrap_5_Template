@@ -97,9 +97,13 @@ $define = [
 // Used by the (optional) AJAX search feature.
 //
     'TEXT_AJAX_SEARCH_TITLE' => 'What can we help you find?',
-    'TEXT_AJAX_SEARCH_PLACEHOLDER' => 'Search here...',
-    'TEXT_AJAX_SEARCH_RESULTS' => 'Total %u results found.',
-    'TEXT_AJAX_SEARCH_VIEW_ALL' => 'View All',
+    'TEXT_AJAX_SEARCH_PLACEHOLDER' => 'Product name or model',
+    'TEXT_AJAX_SEARCH_MIN_CHARS' => 'Type at least %u characters to see matching products.',
+    'TEXT_AJAX_SEARCH_SEARCHING' => 'Searching&hellip;',
+    'TEXT_AJAX_SEARCH_RESULTS' => '%u matching products.',
+    'TEXT_AJAX_SEARCH_NO_RESULTS' => 'No products match. Press Enter to run a full search.',
+    'TEXT_AJAX_SEARCH_ERROR' => 'Search is unavailable right now. Press Enter to run a full search.',
+    'TEXT_AJAX_SEARCH_VIEW_ALL' => 'View All Results',
 
 // -----
 // ARIA label text, used in the common header.

@@ -1,197 +1,174 @@
 // -----
-// AJAX search for the Zen Cart Bootstrap template.
+// As-you-type product search for the Bootstrap 5 Template (no jQuery).
 //
-// BOOTSTRAP v3.8.1
+// The modal (modalboxes/tpl_ajax_search.php) holds a real GET form to the search-results
+// page: Enter submits it natively, so this script only adds the live results. Based on
+// lat9's AJAX search for the ZCA Bootstrap template.
 //
-$(function() {
-    // -----
-    // When a search-icon is clicked, display the search form.
-    //
-    $('#search-icon, #mobile-search').on('click', function() {
-        // Bootstrap 5: a bare .modal() only creates the instance; it no longer shows it.
-        bootstrap.Modal.getOrCreateInstance(document.getElementById('search-wrapper')).show();
-    });
+// - Requests are debounced, and each new one aborts the previous, so a slow response for
+//   an old keyword can never overwrite the results for the current one.
+// - A polite live region announces the count (or "no matches"), not the whole list.
+// - ArrowDown from the field moves into the results; ArrowUp/ArrowDown move between them,
+//   and ArrowUp from the first result returns to the field.
+//
+(function () {
+    'use strict';
 
-    $('#search-wrapper').on('shown.bs.modal', function() {
-        $('#search-input').focus();
-        $('#search-input').trigger('focus');
-    });
+    const DEBOUNCE_MS = 300;
 
-    // -----
-    // Initialize the previous keyword value sent.
-    //
-    $('#search-input').data('last-sent', $('#search-input').val());
-    $('#search-input').data('in-progress', 0);
-
-    // -----
-    // When a cut or paste action is performed in the search-keywords, clear
-    // out the resultant matches, noting that this event will be followed by an
-    // input-event where the cut/paste result is available.
-    //
-    $('#search-input').on('cut paste', function() {
-        $('#search-input').data('last-sent', '');
-        $('#search-content').html('');
-    });
-
-    // -----
-    // A common function to retrieve the main-page search link.
-    //
-    function getSearchPageLink(keyword)
-    {
-        var separator = ($('#search-page').val().indexOf('?') == -1) ? '?' : '&';
-        return $('#search-page').val() + separator + 'keyword=' + encodeURIComponent(keyword);
-    }
-
-    // -----
-    // A common function to retrieve the current search keyword. Safari's "smart quotes" are replaced
-    // with 'vanilla' quotes for matching and then trimmed of starting/ending whitespace.
-    //
-    function getKeyword()
-    {
-        return $('#search-input').val().replace(/”|“/g, '"').replace(/‘|’/g, "'").trim();
-    }
-
-    // -----
-    // A 'generic' debounce function.  The function returned carries an additional 'cancel'
-    // method, enabling a pending (but not-yet-issued) call to be discarded.
-    //
-    function debounce(func, delay)
-    {
-        let timeoutId;
-
-        function debounced(...args) {
-            // Retain the calling context, so that the deferred call is made with the same
-            // 'this' as the original.
-            const context = this;
-
-            // Clear the previous timer to reset the delay window
-            clearTimeout(timeoutId);
-
-            // Start a fresh timer for the current keystroke
-            timeoutId = setTimeout(function () {
-                func.apply(context, args);
-            }, delay);
-        }
-
-        debounced.cancel = function () {
-            clearTimeout(timeoutId);
-        };
-
-        return debounced;
-    }
-
-    // -----
-    // The actual search processing, debounced by the input-event listener below.
-    //
-    // Note: This function takes no arguments; it's invoked from the debounce timer, i.e. after
-    // the triggering event has finished dispatching, so no event object is available (nor useful)
-    // here.  That also allows it to be re-issued from the request-completion handler below.
-    //
-    const MIN_KW_LENGTH = 3;
-    const MAX_KW_LENGTH = 64;
-    function doSearch()
-    {
-        var keyword = getKeyword();
-
-        // -----
-        // If the keyword's length is outside the range that's submitted to the AJAX handler,
-        // don't issue a request and clear any previously-displayed matches, so that results
-        // for an earlier keyword aren't left on display.  This covers, for example, the
-        // customer backspacing from 'ked' to 'ke'; the matches for 'ked' are no longer
-        // applicable to what's been entered.
-        //
-        // The last-sent value is reset at the same time so that returning to a submittable
-        // length re-issues the search, even if the keyword is one that's been sent before.
-        //
-        // Note that no automatic redirect is performed for an over-length keyword, since that
-        // would navigate away from the page without the customer having asked.  Pressing
-        // 'Enter' still runs the full, non-AJAX search on whatever has been entered.
-        //
-        if (keyword.length < MIN_KW_LENGTH || keyword.length > MAX_KW_LENGTH) {
-            $('#search-input').data('last-sent', '');
-            $('#search-content').html('');
+    function init() {
+        const modal = document.getElementById('search-wrapper');
+        const input = document.getElementById('search-input');
+        const form = document.getElementById('search-form');
+        const content = document.getElementById('search-content');
+        const status = document.getElementById('search-status');
+        const spinner = document.getElementById('search-spinner');
+        if (!modal || !input || !form || !content || !status) {
             return;
         }
 
-        // -----
-        // Don't send if the last keyword sent matches the current keyword or if a request is
-        // currently in-progress.  In that last case, the request's completion handler (below)
-        // re-issues the search if the keyword has changed in the interim.
-        //
-        if ($('#search-input').data('last-sent') === keyword || $('#search-input').data('in-progress') === 1) {
-            return;
+        const minLength = parseInt(input.dataset.minLength, 10) || 3;
+        const maxLength = parseInt(input.dataset.maxLength, 10) || 64;
+        const text = modal.dataset;
+        let timer = null;
+        let controller = null;
+        let lastKeyword = '';
+
+        // Safari's "smart quotes" become plain quotes before matching.
+        function keyword() {
+            return input.value.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").trim();
         }
 
-        $('#search-input').data('last-sent', keyword);
-        $('#search-input').data('in-progress', 1);
-        zcJS.ajax({
-            url: 'ajax.php?act=ajaxBootstrapSearch&method=searchProducts',
-            data: {
-                keywords: keyword
-            },
-            cache: false,
-            headers: { 'cache-control': 'no-cache' },
-            error: function (jqXHR, textStatus, errorThrown) {
-                searchRequestFinished();
-            },
-        }).done(function(response) {
-            searchRequestFinished();
+        function setBusy(busy) {
+            spinner?.classList.toggle('d-none', !busy);
+            content.setAttribute('aria-busy', busy ? 'true' : 'false');
+        }
 
-            // -----
-            // If the keyword has changed while this request was in-flight, its results are no
-            // longer applicable to what's currently entered; don't display them.  Either the
-            // completion handler above has just re-issued the search for the current keyword,
-            // or the keyword is no longer of a submittable length and the matches have already
-            // been cleared.
-            //
-            if (keyword !== getKeyword()) {
+        function show(html, message) {
+            content.innerHTML = html;
+            status.textContent = message;
+        }
+
+        function cancelPending() {
+            clearTimeout(timer);
+            if (controller) {
+                controller.abort();
+                controller = null;
+            }
+            setBusy(false);
+        }
+
+        async function search() {
+            const kw = keyword();
+            if (kw.length < minLength || kw.length > maxLength) {
+                cancelPending();
+                lastKeyword = '';
+                show('', kw.length < minLength ? text.textMin : '');
                 return;
             }
+            if (kw === lastKeyword) {
+                return;
+            }
+            lastKeyword = kw;
 
-            $('#search-content').html(response.searchHtml);
-            $('#search-content .sugg-button').attr('href', getSearchPageLink(keyword));
+            if (controller) {
+                controller.abort();
+            }
+            controller = new AbortController();
+            const mine = controller;
+            setBusy(true);
+            status.textContent = text.textSearching;
+
+            try {
+                const response = await fetch('ajax.php?act=ajaxBs5tSearch&method=searchProducts', {
+                    method: 'POST',
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                    },
+                    body: new URLSearchParams({ keywords: kw, securityToken: input.dataset.token || '' }),
+                    credentials: 'same-origin',
+                    cache: 'no-store',
+                    signal: mine.signal,
+                });
+                if (!response.ok) {
+                    throw new Error('HTTP ' + response.status);
+                }
+                const data = await response.json();
+                if (mine !== controller) {
+                    return;     // superseded while the body was being read
+                }
+                if (data.count > 0) {
+                    show(data.searchHtml, text.textResults.replace('%u', data.count));
+                } else if (data.count === 0) {
+                    show('', text.textNone);
+                } else {
+                    show('', '');
+                }
+            } catch (err) {
+                if (err.name === 'AbortError') {
+                    return;
+                }
+                lastKeyword = '';   // let the same keyword be retried
+                show('', text.textError);
+            } finally {
+                if (mine === controller) {
+                    controller = null;
+                    setBusy(false);
+                }
+            }
+        }
+
+        function results() {
+            return Array.from(content.querySelectorAll('a.sugg-item'));
+        }
+
+        input.addEventListener('input', function () {
+            clearTimeout(timer);
+            timer = setTimeout(search, DEBOUNCE_MS);
+        });
+
+        input.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowDown') {
+                const first = results()[0];
+                if (first) {
+                    e.preventDefault();
+                    first.focus();
+                }
+            }
+        });
+
+        content.addEventListener('keydown', function (e) {
+            if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') {
+                return;
+            }
+            const items = results();
+            const i = items.indexOf(document.activeElement);
+            if (i === -1) {
+                return;
+            }
+            e.preventDefault();
+            if (e.key === 'ArrowDown') {
+                items[Math.min(i + 1, items.length - 1)].focus();
+            } else if (i === 0) {
+                input.focus();
+            } else {
+                items[i - 1].focus();
+            }
+        });
+
+        // Enter submits the real form; drop any live search still in flight.
+        form.addEventListener('submit', cancelPending);
+
+        modal.addEventListener('shown.bs.modal', function () {
+            input.focus();
+            input.select();
         });
     }
 
-    // -----
-    // Called when a search request has finished, whether successfully or not.
-    //
-    // Any keystrokes made while that request was in-flight were disregarded by the
-    // 'in-progress' check above.  If the keyword currently entered no longer matches the one
-    // just requested, re-issue the search so that the display catches up with what the
-    // customer has actually typed.
-    //
-    function searchRequestFinished()
-    {
-        $('#search-input').data('in-progress', 0);
-        if (getKeyword() !== $('#search-input').data('last-sent')) {
-            doDebouncedSearch();
-        }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
     }
-
-    // -----
-    // Add a 500ms delay for each request.
-    //
-    const doDebouncedSearch = debounce(doSearch, 500);
-
-    // -----
-    // If the 'Enter' key is pressed, discard any pending (debounced) search request — its
-    // results could never be displayed — and redirect to the non-AJAX search page with the
-    // current keywords.
-    //
-    $('#search-input').on('keydown', function(e) {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            doDebouncedSearch.cancel();
-            bootstrap.Modal.getInstance(document.getElementById('search-wrapper'))?.dispose();
-            window.location.replace(getSearchPageLink(getKeyword()));
-        }
-    });
-
-    // -----
-    // When the search-input field has been manipulated in some way ...
-    //
-    $('#search-input').on('input', function() {
-        doDebouncedSearch();
-    });
-});
+})();

@@ -1,10 +1,8 @@
 <?php
 // -----
-// Part of the Bootstrap template for Zen Cart.  Renders the AJAX version
-// of the search-header.
-//
-// Bootstrap v3.6.0
+// Header search for the Bootstrap 5 Template when the AJAX search is enabled: a button
+// that opens the search modal through Bootstrap's data API (no script needed to open it).
 //
 $content = '<ul class="navbar-nav ms-auto">' . PHP_EOL;
-$content .= '    <li class="nav-item"><a href="javascript:void(0);" role="button" id="search-icon" class="nav-link" aria-label="' . BUTTON_SEARCH_ALT . '"><i class="fas fa-2x fa-search"></i></a></li>' . PHP_EOL;
+$content .= '    <li class="nav-item"><button type="button" id="search-icon" class="nav-link btn btn-link" data-bs-toggle="modal" data-bs-target="#search-wrapper" aria-label="' . BUTTON_SEARCH_ALT . '"><i class="fa-solid fa-2x fa-magnifying-glass" aria-hidden="true"></i></button></li>' . PHP_EOL;
 $content .= '</ul>' . PHP_EOL;

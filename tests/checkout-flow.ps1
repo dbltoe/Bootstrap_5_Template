@@ -23,6 +23,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
+# .NET aborts error responses (4xx/5xx) longer than 64 KB by default, which turns a
+# full-size page_not_found (a legitimate 404 with sideboxes) into "connection closed".
+[System.Net.HttpWebRequest]::DefaultMaximumErrorResponseLength = -1
+
 $envFile = Get-Content 'F:\zcbs5\test-customer.env' | Where-Object { $_ -match '=' }
 $creds = @{}; foreach ($l in $envFile) { $k, $v = $l -split '=', 2; $creds[$k] = $v }
 
