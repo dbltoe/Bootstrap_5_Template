@@ -3,3 +3,5 @@ tests/out/
 _base/
 dist/
 *.zip
+v*-changelog.md
+v*-support-thread.md
