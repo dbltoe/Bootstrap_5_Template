@@ -8,6 +8,9 @@ Forked from lat9's ZCA Bootstrap, branch `encapsulation`, package `zc_plugins/Bo
 ## Decisions (John, 2026-10-06)
 - Our own plugin (not a PR to lat9), forked with credit. Free + Pro.
 - Test bed is the separate sandbox `F:\zcbs5`, never the zclab rig (rig = clean ZC files only).
+- Commits OK in this repo. Notes about upstream packages: PRIVATE-NOTES.md (gitignored).
+- New default palette (not lat9's): "Harbor", defined and AAA-checked in `tools/palette.php`.
+  Change colors there and run `--apply`; never hand-edit hex defaults in the installer.
 
 ## Layout
 - `zc_plugins/Bootstrap5Template/v1.0.0/` — the plugin. Template key `bootstrap5_template`.
@@ -15,7 +18,9 @@ Forked from lat9's ZCA Bootstrap, branch `encapsulation`, package `zc_plugins/Bo
   any hand edit (gitignored), for diffing.
 - `tools/fork-sync.php` — regenerates the renamed (still BS4) base from upstream from ONE rename
   table. `tools/bs4to5.php` — the mechanical BS4→BS5 pass (idempotent).
-  `tools/hand-edited.txt` — files changed by hand after fork-sync (restore these when regenerating).
+  `tools/hand-edited.txt` — files changed by hand after fork-sync (restore these when regenerating;
+  incomplete since the AJAX search/palette work — use `git diff 7c9e749` as the true hand-edit record).
+  `tools/palette.php` — palette tokens, key assignments, AAA pair checks; `--apply` writes defaults.
 - `tests/` — `deploy.ps1` (copy to sandbox, `-Install -Activate`), `sweep.ps1` (27 storefront pages:
   status, body marker, log delta), `checkout-flow.ps1` (login → account pages → cart → checkout →
   order → history), `audit.js` (in-browser contrast/overflow/BS4-class audit; served from the
@@ -26,7 +31,9 @@ ZC 3.0.0 runs EVERY installed plugin's auto_loaders/functions/observers whatever
 So nothing may collide with lat9's Bootstrap4 when both are installed:
 - functions `bs5t_*`, classes `Bs5t*`/`bs5t_*`, config keys `BS5T_*` (incl. former `BS4_*`,
   `SET_COLUMN_*_LAYOUT`, `PRODUCT_INFO_SHOW_*`), admin pages `configBs5Template`/`toolsBs5tColors`,
-  CSS vars `--bs5t_*`.
+  CSS vars `--bs5t_*`, config GROUPS "Bootstrap 5 Template Settings" / "Bootstrap 5 Template Colors"
+  (groups are looked up BY TITLE — sharing lat9's "ZCA Bootstrap Colors" mixed both packages' rows),
+  AJAX handler `zcAjaxBs5tSearch` (act=ajaxBs5tSearch). lat9's AJAX notifier names are kept on purpose.
 - Activity check `bs5t_template_active()` walks the template inheritance chain for OUR key.
   Manifest uses `'bootstrapVersion' => 5`, deliberately NOT `'isBootstrap'` (lat9's code and
   PayPal RESTful read that flag and would emit BS4 markup / switch lat9's init on).
@@ -34,20 +41,21 @@ So nothing may collide with lat9's Bootstrap4 when both are installed:
   `validateUninstall()` refuses while any language uses the template (or a child of it).
 Verified both ways 2026-10-06: ours active + lat9 installed, and lat9 active + ours installed.
 
-## Status (2026-10-06)
-Done and verified on the sandbox: sweep 27/27, checkout flow 19/19 (real order placed), admin
-settings + colors tool render, install/refused-uninstall/uninstall/reinstall clean, modals,
-navbar collapse/dropdowns, mobile no overflow, BS4-compat layer (CSS + data-attr bridge +
-bare `.modal()` shim) tested with injected markup.
+## Status (2026-10-06, end of day)
+Commits: fork base 7c9e749 → BS5 port → AJAX search rebuild → Harbor palette + own colors group.
+Verified on the sandbox with sideboxes enabled via the layout controller: sweep 27/27, checkout flow
+19/19, browser audit (contrast/overflow) clean desktop + mobile, install/uninstall/reinstall clean,
+admin settings + Bootstrap 5 Colors tool (only our 128 rows), AJAX search endpoint + browser behavior.
 
 Open:
-1. Theme pass: AAA contrast — BS5 default link `#0d6efd` and `code` pink are 4.5:1 (AA only);
-   map the template colors onto BS5 component variables; dark mode (`data-bs-theme`).
-2. Rebuild `.card-deck`/`.card-columns` pages on the grid (currently reproduced in
-   `css/stylesheet_bs5t_layout.css`).
-3. Branding pass: "ZCA"/"Bootstrap 4" prose, template_info.php, screenshot, colors-tool title.
-4. Admin colors tool: still BS4-era selectors; rework onto CSS variables (Pro candidate).
+1. Dark mode (`data-bs-theme`) — not started; would need a second color set. Ask John.
+2. Rebuild `.card-deck`/`.card-columns` pages on the grid (now in `css/stylesheet_bs5t_layout.css`).
+3. Branding pass: remaining "ZCA"/"Bootstrap 4" prose, template_info.php, screenshot.
+4. Admin colors tool: rework onto CSS variables / live preview (Pro candidate).
 5. Browser audit of logged-in/checkout pages; OPC + PayPal RESTful interop on BS5.
 6. Release kit: readme.html (plugin + package root), changelog.txt, LICENSE, tests/ upgrade guard
    check, security scan, GitHub repo, forum thread (Library submissions on hold).
 7. Upstream reports: in PRIVATE-NOTES.md (gitignored), on hold per John.
+
+Sandbox notes: activating a template by DB update creates no layout_boxes rows — open the admin
+Layout Boxes Controller once. curl is in spiders.txt (no session → AJAX 418); use a browser UA.
