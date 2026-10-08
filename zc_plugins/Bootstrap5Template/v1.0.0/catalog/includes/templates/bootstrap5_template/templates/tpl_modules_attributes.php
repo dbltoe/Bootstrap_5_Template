@@ -15,13 +15,15 @@
 <!--bof attributes card-->
 <div id="attributes-card" class="card mb-3">
 <?php if ($zv_display_select_option > 0) { ?>
-<h2 id="attributes-card-header" class="card-header"><?php echo TEXT_PRODUCT_OPTIONS; ?></h2>
+<p id="attributes-card-header" class="card-header h2 lh-base mb-0"><?php echo TEXT_PRODUCT_OPTIONS; ?></p>
 <?php } // show please select unless all are readonly ?>
 <?php
 // -----
-// An option's comment heading sits under the card's <h2> when that is shown, else at <h2> itself.
+// "Please Choose:" is a prompt and an option's comment introduces the option, so both are
+// paragraphs (styled as before); each option's name is the <h2>, with its choices right
+// under it. A heading followed straight by another heading is what Siteimprove reports
+// as "content missing after heading".
 //
-$bs5t_comment_tag = ($zv_display_select_option > 0) ? 'h3' : 'h2';
 ?>
 
 <div id="attributes-card-body" class="card-body p-3">
@@ -33,7 +35,7 @@ $bs5t_comment_tag = ($zv_display_select_option > 0) ? 'h3' : 'h2';
   if ($options_comment[$i] != '' and $options_comment_position[$i] == '0') {
 ?>
 
-<<?= $bs5t_comment_tag ?> class="h5"><?php echo $options_comment[$i]; ?></<?= $bs5t_comment_tag ?>>
+<p class="h5 lh-base"><?php echo $options_comment[$i]; ?></p>
 <?php
   }
 ?>

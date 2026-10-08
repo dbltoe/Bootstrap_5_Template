@@ -48,7 +48,7 @@ if (!empty($products_image)) {
 <!--bof products price card-->
             <div id="productsPriceTop-card" class="card mb-3">
                 <div id="productsPriceTop-card-body" class="card-body p-3">
-                    <h2 id="productsPriceTop-productPriceTopPrice" class="productPriceTopPrice"><?= $products_price ?></h2>
+                    <p id="productsPriceTop-productPriceTopPrice" class="productPriceTopPrice h2 lh-base"><?= $products_price ?></p>
                 </div>
             </div>
 <!--eof products price card-->
@@ -94,7 +94,7 @@ if ($reviews_split->number_of_rows > 0) {
         </div>
         <div id="productsReview<?= $reviews['id'] ?>-card-body" class="card-body">
             <div id="productsReview<?= $reviews['id'] ?>-rating" class="rating text-center"> 
-                <h3 class="rating"><?= bs5t_get_rating_stars($reviews['reviewsRating'], 'xs') ?></h3>
+                <p class="rating h3 lh-base"><?= bs5t_get_rating_stars($reviews['reviewsRating'], 'xs') ?></p>
             </div>      
             <blockquote class="blockquote mb-3">
                 <div id="productsReview<?= $reviews['id'] ?>-content" class="content">

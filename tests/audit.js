@@ -58,6 +58,21 @@
     const heads = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(visible).map(h => +h.tagName[1]);
     const skips = heads.filter((lvl, i) => i > 0 && lvl - heads[i - 1] > 1).length;
     const landmarks = 'header, nav, main, footer, aside, [role=banner], [role=navigation], [role=main], [role=contentinfo], [role=complementary], [role=search], [role=region], [role=dialog]';
+    // "Content missing after heading": a heading with no visible text, image or control
+    // before the next heading (a price or a "Please Choose:" prompt marked up as <h2>).
+    const headEls = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(visible);
+    const emptyHeadings = headEls.filter((h, i) => {
+        const next = headEls[i + 1];
+        const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+        let last = h; while (last.lastChild) last = last.lastChild;
+        tw.currentNode = last;
+        for (let n; (n = tw.nextNode());) {
+            if (next && (n === next || next.contains(n))) return true;
+            if (n.nodeType === 3 ? (n.textContent.trim() && visible(n.parentElement) && !n.parentElement.closest('script, style, .visually-hidden'))
+                                 : (n.matches('img, input, select, textarea, button') && visible(n))) return false;
+        }
+        return true;
+    }).map(h => h.tagName.toLowerCase() + ' "' + h.innerText.trim().slice(0, 30) + '"');
     let outside = 0;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = walker.nextNode());) {
@@ -81,6 +96,7 @@
         bs4: bs4found,
         firstHeading: heads.length ? 'h' + heads[0] : null,
         headingSkips: skips,
+        emptyHeadings,
         textOutsideLandmarks: outside,
         smallTargets: small.slice(0, 15),
     };

@@ -79,3 +79,7 @@ catalog/includes/templates/bootstrap5_template/templates/tpl_shopping_cart_defau
 catalog/includes/modules/bootstrap5_template/product_listing_alpha_sorter.php
 admin/includes/css/bs5t_colors.css
 Installer/ScriptedInstaller.php
+catalog/includes/templates/bootstrap5_template/templates/tpl_product_info_display.php
+catalog/includes/templates/bootstrap5_template/templates/tpl_product_reviews_default.php
+catalog/includes/templates/bootstrap5_template/templates/tpl_product_reviews_info_default.php
+catalog/includes/templates/bootstrap5_template/templates/tpl_product_reviews_write_default.php

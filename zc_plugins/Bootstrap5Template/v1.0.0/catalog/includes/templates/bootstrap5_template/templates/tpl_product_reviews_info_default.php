@@ -42,9 +42,9 @@ if (!empty($products_image)) {
         <div class="col-sm">
             <div id="productsPriceTop-card" class="card mb-3">
                 <div id="productsPriceTop-card-body" class="card-body p-3">
-                    <h2 id="productsPriceTop-productPriceTopPrice" class="productPriceTopPrice">
+                    <p id="productsPriceTop-productPriceTopPrice" class="productPriceTopPrice h2 lh-base">
                         <?= $products_price ?>
-                    </h2>
+                    </p>
                 </div>
             </div>
 
@@ -86,7 +86,7 @@ if ($reviews_counter > 1) {
         </div>
         <div id="productsReview-card-body" class="card-body">
             <div id="productsReview-rating" class="rating text-center"> 
-                <h3 class="rating"><?= bs5t_get_rating_stars($review_info->fields['reviews_rating'], 'xs') ?></h3>
+                <p class="rating h3 lh-base"><?= bs5t_get_rating_stars($review_info->fields['reviews_rating'], 'xs') ?></p>
             </div>
             <blockquote class="blockquote mb-0">
                 <div id="productReviewsInfoDefault-content" class="content">
