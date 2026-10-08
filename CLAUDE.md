@@ -74,8 +74,19 @@ Open:
    html_header.php sets data-bs-theme="dark" when the page background's luminance < 0.179, and the
    Bootstrap vars that were fixed Harbor hexes now follow settings (secondary text, code/danger, success,
    secondary/tertiary bg); dark-only border mixes in stylesheet_bs5t_colors.css. Blue's computed values
-   unchanged. Pro keeps: live preview editor, AAA-refusing save, per-visitor dark mode, layout/product-page
-   extras.
+   unchanged.
+4c. Pro plan (John 2026-10-08): TWO paid tiers. (1) Pro, the cheaper one: the five items proposed 10-07 --
+   live color editor (preview + refuse-to-save below AAA), per-visitor dark mode, layout options (sticky/
+   compact header, mega-menu, grid/list), product-page extras (tabs, quick view), self-hosted fonts.
+   (2) Themes: industry looks complete with images -- Auto, Flowers, Jewelry, Clothing, etc. Each theme = a
+   child template plugin (baseTemplate bootstrap5_template; the colors tool already keeps per-child colors).
+   DECIDED (John 2026-10-08): themes REQUIRE Pro; sold one by one AND as an all-themes bundle; BUILD PRO
+   (tier 1) FIRST, themes after. Images: John's UnlimPhotos account (he logs in himself). Its FAQ
+   (unlimphotos.com/frequently-asked-questions.html, read 2026-10-08): the standard license covers images
+   inside a template sold in fewer than 100 copies; "website templates made available for bulk resale"
+   need the Extended license (29 credits per image, or contact them for a larger plan). Licenses are
+   non-transferable. Keep an image ledger per theme (UnlimPhotos ID, license type, date) and settle the
+   Extended-license question with UnlimPhotos in writing before any theme ships.
 4a. DONE 2026-10-07: core's four sidebox templates that used BS4 `sr-only` (manufacturers_select,
    record_company_select, music_genres_select, currencies) overridden with `visually-hidden`, else verbatim.
    Same for core's modules/product_listing_alpha_sorter.php (its "Items starting with ..." label), as
