@@ -77,3 +77,5 @@ catalog/includes/templates/bootstrap5_template/css/stylesheet_bs5t_colors.css
 catalog/includes/templates/bootstrap5_template/templates/tpl_products_next_previous.php
 catalog/includes/templates/bootstrap5_template/templates/tpl_shopping_cart_default.php
 catalog/includes/modules/bootstrap5_template/product_listing_alpha_sorter.php
+admin/includes/css/bs5t_colors.css
+Installer/ScriptedInstaller.php

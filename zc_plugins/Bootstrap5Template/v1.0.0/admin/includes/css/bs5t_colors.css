@@ -1,5 +1,5 @@
 .row-hover:hover {
-    background-color: #d3d3d3;
+    background-color: #e6e6e6;  /* was #d3d3d3: the muted text below needs 7:1 on it too */
 }
 .save-button {position: fixed; bottom: 4rem; right: 2rem;}
 .row-hover > div {padding: .75rem;}
@@ -18,3 +18,60 @@
 .dataTableRow {border-bottom: 1px solid #c0c0c0;}
 
 .flex-column {flex-direction: column;}
+
+/* WCAG AAA on the tool's own content (the admin header and footer are core's). Text
+   colors are the storefront palette's: secondary text #3d4752 and code #a01127 reach
+   7:1 on white, the row stripe and the hover shade; buttons use its primary #08425d
+   (hover #06324a), 10.8:1 and up under white text. Nothing moves on hover. */
+#bs5tColors .text-muted,
+#bs5tColors h1 small {
+    color: #3d4752;
+}
+#bs5tColors code {
+    color: #a01127;
+}
+#bs5tColors .bc-title {
+    overflow-wrap: anywhere;  /* "Key: BS5T_..." pushed a phone-width page sideways */
+}
+#bs5tColors .btn-primary {
+    color: #fff;
+    background-color: #08425d;
+    border-color: #08425d;
+}
+#bs5tColors .btn-primary:hover,
+#bs5tColors .btn-primary:focus,
+#bs5tColors .btn-primary:active,
+#bs5tColors .btn-primary.active {
+    color: #fff;
+    background-color: #06324a;
+    border-color: #06324a;
+}
+
+/* Target size, WCAG 2.5.5 (AAA): fields and buttons at least 44 x 44. Bootstrap 3's
+   34px .form-control and .btn: 20px line + 11px padding a side + 1px borders = 44. */
+#bs5tColors .form-control {
+    height: 44px;
+}
+#bs5tColors .btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding-top: 11px;
+    padding-bottom: 11px;
+}
+/* "Use Default?": the label spans a 44px row, so a click anywhere on it ticks the box. */
+#bs5tColors .bs5t-choose {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+#bs5tColors .bs5t-choose .form-check-input {
+    margin: 0;
+}
+#bs5tColors .bs5t-choose .form-check-label {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+}

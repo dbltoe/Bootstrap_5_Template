@@ -147,7 +147,7 @@ switch ($action) {
     <!-- header_eof //-->
 
     <!-- body //-->
-    <div class="container-fluid">
+    <div id="bs5tColors" class="container-fluid">
         <h1><?= HEADING_TITLE ?> <small><b>(v<?= zen_config('BS5T_BOOTSTRAP_COLORS_VERSION') ?>)</b></small></h1>
         <p class="text-center h4" style="line-height: 1.5"><?= sprintf(HEADING_SUBTITLE, '<em>' . $template_info[$selected_template]['name'] . '</em>') ?></p>
 
@@ -235,7 +235,7 @@ $filter_types = [
                             <div class="input-group">
                                 <input id="filter-val" class="form-control" placeholder="<?= TEXT_PLACEHOLDER_CHOOSE_COLOR ?>">
                                 <span class="input-group-btn">
-                                    <button id="go-cf" type="submit" class="btn btn-info"><?= BUTTON_GO ?></button>
+                                    <button id="go-cf" type="submit" class="btn btn-primary"><?= BUTTON_GO ?></button>
                                 </span>
                             </div>
                         </div>
@@ -306,8 +306,10 @@ foreach ($configuration as $item) {
             $disabled = 'disabled';
             $choose_id = "choose-$cID";
 ?>
-                    <?= zen_draw_label(TEXT_LABEL_NOT_SET_USE_DEFAULT, $choose_id, 'class="control-label"') ?>
-                    <?= zen_draw_checkbox_field('choose', '', false, '', 'id="' . $choose_id . '" class="color-choose" data-cid="' . $cID . '" data-default="' . $cfg_default_color . '"') ?>
+                    <div class="form-check bs5t-choose">
+                        <?= zen_draw_checkbox_field('choose', '', false, '', 'id="' . $choose_id . '" class="form-check-input color-choose" data-cid="' . $cID . '" data-default="' . $cfg_default_color . '"') ?>
+                        <?= zen_draw_label(TEXT_LABEL_NOT_SET_USE_DEFAULT, $choose_id, 'class="form-check-label control-label"') ?>
+                    </div>
 <?php
         }
 ?>
@@ -391,8 +393,7 @@ foreach ($configuration as $item) {
                 .trigger('change');
 
             $('input[name="colors['+cID+']"').trigger('colorpickersliders.updateColor', $(this).data('default'));
-            $(this).prev('label').remove();
-            $(this).remove();
+            $(this).closest('.bs5t-choose').remove();
         });
 
         $('#filter-type').on('change', function(){
