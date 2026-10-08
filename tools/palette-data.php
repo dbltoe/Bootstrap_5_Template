@@ -262,7 +262,7 @@ $assign = [
 ];
 
 // -----
-// [foreground, background, minimum ratio]. Keys or 'token:<name>'.
+// [foreground, background, minimum ratio], as setting keys (also published to the colors tool as PAIRS).
 //
 $T = 7.0;   // AAA, normal text
 $U = 3.0;   // non-text indicator
@@ -347,12 +347,15 @@ $pairs = [
     ['BS5T_CAROUSEL_PREV_NEXT_COLOR', 'BS5T_BODY_BACKGROUND_COLOR', $U],
     ['BS5T_CAROUSEL_PREV_NEXT_COLOR_HOVER', 'BS5T_BODY_BACKGROUND_COLOR', $U],
 
-    // Bootstrap's own variables, mapped from the palette in stylesheet_bs5t_colors.css.
-    ['token:ink-soft', 'token:page', $T],        // --bs-secondary-color (.text-muted, .form-text, .blockquote-footer)
-    ['token:ink-soft', 'token:surface-2', $T],
-    ['token:accent', 'token:page', $T],          // --bs-code-color, .text-danger
-    ['token:success', 'token:page', $T],         // .text-success
-    ['token:link', 'token:primary-t', $T],       // link on tinted hover backgrounds
+    // Bootstrap's own variables, which stylesheet_bs5t_colors.css feeds from these settings:
+    // --bs-secondary-color (.text-muted, .form-text) = placeholder, --bs-tertiary-bg = the
+    // breadcrumb bar, --bs-code-color / .text-danger = special price, .text-success = Free.
+    ['BS5T_BODY_PLACEHOLDER', 'BS5T_BODY_BREADCRUMBS_BACKGROUND_COLOR', $T],
+    ['BS5T_BODY_PRODUCTS_SPECIAL_COLOR', 'BS5T_BODY_BACKGROUND_COLOR', $T],
+    ['BS5T_BODY_PRODUCTS_FREE_COLOR', 'BS5T_BODY_BACKGROUND_COLOR', $T],
+    // Links on tinted backgrounds: the info alert and a hovered sidebox link.
+    ['BS5T_BUTTON_LINK_COLOR', 'BS5T_ALERT_INFO_BACKGROUND_COLOR', $T],
+    ['BS5T_BUTTON_LINK_COLOR', 'BS5T_SIDEBOX_LINK_BACKGROUND_COLOR_HOVER', $T],
 ];
 
 return ['schemes' => $schemes, 'assign' => $assign, 'pairs' => $pairs];

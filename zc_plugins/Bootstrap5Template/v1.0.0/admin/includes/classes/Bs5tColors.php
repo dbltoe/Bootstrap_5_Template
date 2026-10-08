@@ -280,7 +280,7 @@ class Bs5tColors
      */
     public function writeCsv($handle): void
     {
-        fputcsv($handle, [CSV_HEADER_KEY, CSV_HEADER_VALUE, CSV_HEADER_TITLE, CSV_HEADER_DEFAULT], ',', '"', '');
+        fputcsv($handle, [self::csvHeader('KEY'), self::csvHeader('VALUE'), self::csvHeader('TITLE'), self::csvHeader('DEFAULT')], ',', '"', '');
 
         $configuration = $this->db->Execute(
             "SELECT configuration_key, configuration_title, configuration_description
@@ -297,6 +297,16 @@ class Bs5tColors
 
             fputcsv($handle, [$item['configuration_key'], (string)$this->getCurrentColorValue($item['configuration_key']), $item['configuration_title'], $default_color], ',', '"', '');
         }
+    }
+
+    /**
+     * A CSV column heading: the colors tool's language text (CSV_HEADER_KEY ...), or its English
+     * value on pages that don't load that file -- the Pro add-on's Color Editor saves backups too.
+     */
+    protected static function csvHeader(string $name): string
+    {
+        $fallback = ['KEY' => 'Key', 'VALUE' => 'Value', 'TITLE' => 'Title', 'DEFAULT' => 'Default'];
+        return \defined('CSV_HEADER_' . $name) ? (string)\constant('CSV_HEADER_' . $name) : $fallback[$name];
     }
 
     /**
@@ -318,7 +328,7 @@ class Bs5tColors
                 $fail_count++;
                 continue;
             }
-            if ($line_count === 1 && ($data[0] !== CSV_HEADER_KEY || $data[1] !== CSV_HEADER_VALUE)) {
+            if ($line_count === 1 && ($data[0] !== self::csvHeader('KEY') || $data[1] !== self::csvHeader('VALUE'))) {
                 error_log('Incorrect column headers in line ' . $line_count . "\n", 3, $logfile);
                 $fail_count++;
                 continue;
@@ -351,8 +361,19 @@ class Bs5tColors
         if ($handle === false) {
             return null;
         }
-        $this->writeCsv($handle);
-        return (fclose($handle) && filesize(DIR_FS_BACKUP . $filename) > 0) ? $filename : null;
+        try {
+            $this->writeCsv($handle);
+        } catch (\Throwable $e) {
+            // Never leave a half-written file to be listed (and restored) as saved colors.
+            fclose($handle);
+            @unlink(DIR_FS_BACKUP . $filename);
+            throw $e;
+        }
+        if (fclose($handle) && filesize(DIR_FS_BACKUP . $filename) > 0) {
+            return $filename;
+        }
+        @unlink(DIR_FS_BACKUP . $filename);
+        return null;
     }
 
     /**

@@ -294,7 +294,11 @@ if ($backups === []) {
 ?>
                     <tr>
                         <td><?= ($backup['saved'] === 0) ? $file_html : zen_datetime_short(date('Y-m-d H:i:s', $backup['saved'])) ?></td>
-                        <td><?= ($backup['before'] === 'restore') ? TEXT_SAVED_BEFORE_RESTORE : sprintf(TEXT_SAVED_BEFORE_SCHEME, bs5t_scheme_name($backup['before'])) ?></td>
+                        <td><?= match ($backup['before']) {
+                            'restore' => TEXT_SAVED_BEFORE_RESTORE,
+                            'editor' => TEXT_SAVED_BEFORE_EDITOR,      // the Pro add-on's Color Editor
+                            default => sprintf(TEXT_SAVED_BEFORE_SCHEME, bs5t_scheme_name($backup['before'])),
+                        } ?></td>
                         <td class="bs5t-saved-actions">
                             <?= zen_draw_form('restore_' . md5($file), FILENAME_BS5T_COLORS, 'action=restorebackup', 'post', 'class="bs5t-restore"') . zen_draw_hidden_field('file', $file) ?>
                                 <button type="submit" class="btn btn-primary"><?= BUTTON_RESTORE ?></button>

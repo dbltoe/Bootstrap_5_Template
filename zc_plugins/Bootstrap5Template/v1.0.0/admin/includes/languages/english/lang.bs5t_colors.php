@@ -87,6 +87,7 @@ return [
     'TABLE_HEADING_ACTIONS' => 'Actions',
     'TEXT_SAVED_BEFORE_SCHEME' => 'Loading the %s scheme',
     'TEXT_SAVED_BEFORE_RESTORE' => 'Restoring saved colors',
+    'TEXT_SAVED_BEFORE_EDITOR' => 'Saving in the Color Editor',
     'BUTTON_RESTORE' => 'Restore',
     'BUTTON_DOWNLOAD' => 'Download',
     'BUTTON_DELETE' => 'Delete',

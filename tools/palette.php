@@ -141,6 +141,17 @@ if (in_array('--apply', $argv, true)) {
         }
         $out .= "        ],\n";
     }
+    $out .= "    ];\n\n"
+        . "    // [text or foreground key, background key, minimum contrast ratio]: 7 for text\n"
+        . "    // (WCAG AAA), 3 for icons, borders and the navbar's extra button against the bar.\n"
+        . "    public const PAIRS = [\n";
+    foreach ($pairs as [$fg, $bg, $min]) {
+        if (str_starts_with($fg, 'token:') || str_starts_with($bg, 'token:')) {
+            fwrite(STDERR, "not applied: PAIRS are checked against settings, so '$fg' / '$bg' must be setting keys\n");
+            exit(1);
+        }
+        $out .= "        ['$fg', '$bg', " . (int)$min . "],\n";
+    }
     $out .= "    ];\n}\n";
     file_put_contents($root . '/admin/includes/classes/Bs5tColorSchemes.php', $out);
     echo "wrote " . count($schemes) . " schemes to admin/includes/classes/Bs5tColorSchemes.php\n";
