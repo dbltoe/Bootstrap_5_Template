@@ -152,18 +152,16 @@ switch ($action) {
         <p class="text-center h4" style="line-height: 1.5"><?= sprintf(HEADING_SUBTITLE, '<em>' . $template_info[$selected_template]['name'] . '</em>') ?></p>
 
         <div id="csv-row" class="row pt-4 bg-info">
-            <div class="col-md-4">
+            <div class="col-md-5">
                 <?= zen_draw_form('upload_csv', FILENAME_BS5T_COLORS, 'action=uploadcsv', 'post', 'enctype="multipart/form-data" class="form-horizontal"') ?>
-                    <div class="form-group">
-                        <?= zen_draw_label(TEXT_QUERY_FILENAME, 'csv_file', 'class="control-label col-sm-3"') ?>
-                        <div class="col-sm-6">
+                    <div class="form-group bs5t-inline-form">
+                        <?= zen_draw_label(TEXT_QUERY_FILENAME, 'csv_file', 'class="control-label"') ?>
+                        <div class="bs5t-field">
                             <?= zen_draw_file_field('csv_file', '', 'class="form-control" id="csv_file"') ?>
                         </div>
-                        <div class="col-sm-2 text-right">
-                            <button type="submit" class="btn btn-primary">
-                                <?= BUTTON_UPLOAD_CSV ?>
-                            </button>
-                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <?= BUTTON_UPLOAD_CSV ?>
+                        </button>
                     </div>
                 <?= '</form>' ?>
             </div>
@@ -180,18 +178,16 @@ foreach ($template_info as $key => $info) {
 }
 
 ?>
-            <div class="col-md-6">
+            <div class="col-md-5">
                 <?= zen_draw_form('choose', FILENAME_BS5T_COLORS, 'action=choose', 'post', 'class="form-horizontal"') ?>
-                    <div class="form-group">
-                        <?= zen_draw_label(TEXT_CHOOSE_LABEL, 'ln', 'class="control-label col-sm-3"') ?>
-                        <div class="col-sm-6">
+                    <div class="form-group bs5t-inline-form">
+                        <?= zen_draw_label(TEXT_CHOOSE_LABEL, 'ln', 'class="control-label"') ?>
+                        <div class="bs5t-field">
                             <?= zen_draw_pull_down_menu('ln', $template_array, $selected_template, 'class="form-control" id="ln"') ?>
                         </div>
-                        <div class="col-sm-2 text-right">
-                            <button type="submit" class="btn btn-primary">
-                                <?= BUTTON_GO ?>
-                            </button>
-                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <?= BUTTON_GO ?>
+                        </button>
                     </div>
                 <?= '</form>' ?>
             </div>

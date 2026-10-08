@@ -75,3 +75,24 @@
     margin: 0;
     padding: 0;
 }
+
+/* The CSV / template row: in each form the label, field and button share the form's
+   width, the field taking what is left, so a button can no longer spill out of a fixed
+   grid column (Upload CSV covered Download CSV from 992px to about 1300px). */
+#bs5tColors .bs5t-inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    margin-left: 0;
+    margin-right: 0;
+}
+#bs5tColors .bs5t-inline-form .control-label {
+    margin: 0;
+    padding-top: 0;
+    text-align: left;
+}
+#bs5tColors .bs5t-inline-form .bs5t-field {
+    flex: 1 1 12rem;
+    min-width: 0;
+}
