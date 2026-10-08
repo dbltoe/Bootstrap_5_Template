@@ -89,3 +89,7 @@ Sandbox notes: the sandbox is plain http, so https-only code paths never run the
 (https://test3.enightlights.com, ZC 3.0.0 on a real host) is the https check -- it caught a fatal
 DIR_WS_HTTPS_CATALOG base href on 2026-10-07. Activating a template by DB update creates no layout_boxes rows — open the admin
 Layout Boxes Controller once. curl is in spiders.txt (no session → AJAX 418); use a browser UA.
+Every checkout-flow run buys product 1, and STOCK_LIMITED switches it off when it sells out: then
+the sweep fails with "product 410" and category/search/manufacturer redirect to the one product
+left. Not a template bug -- top it up: UPDATE products SET products_quantity=1000, products_status=1
+WHERE products_id=1 (sandbox DB, done 2026-10-07 after 24 test orders).
