@@ -63,6 +63,8 @@ Open:
 4. Admin colors tool: rework onto CSS variables / live preview (Pro candidate).
 4a. DONE 2026-10-07: core's four sidebox templates that used BS4 `sr-only` (manufacturers_select,
    record_company_select, music_genres_select, currencies) overridden with `visually-hidden`, else verbatim.
+   Same for core's modules/product_listing_alpha_sorter.php (its "Items starting with ..." label), as
+   modules/bootstrap5_template/product_listing_alpha_sorter.php -- found by the _test300 audit 2026-10-07.
 5. OPC: DONE 2026-10-07 with OPC v2.7.0 in the sandbox (files listed in F:\zcbs5\opc-2.7.0-files.txt):
    guest checkout end to end in the browser (order #12), AJAX shipping/total update, layouts at 375 and
    1280, audits clean. Added the one missing override, tpl_modules_checkout_one_shipping.php (OPC's
