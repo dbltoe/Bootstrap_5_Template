@@ -61,6 +61,15 @@ Open:
    admin texts, settings descriptions, recommended-settings notice rebuilt for 3.0.0). Credit to lat9/
    rbarbour kept in manifest, template_info, file headers and the slider-setting wiki link.
 4. Admin colors tool: rework onto CSS variables / live preview (Pro candidate).
+4b. Color schemes (John 2026-10-08): FREE ships 9 schemes -- Red, Orange, Yellow, Green, Blue (= Harbor,
+   the default; renamed), Purple, Brown, White, Black. Data in tools/palette-data.php (tokens are ROLES:
+   on-primary, link, on-cta, ...); tools/palette.php checks all 9 (76 pairs each, incl. a 3:1 "extra
+   button stands out from the navbar" design check) and --apply writes only Blue into the installer
+   (proved byte-identical to Harbor). tools/swatches.php -> https://test3.enightlights.com/bs5t-color-schemes.html
+   for John's review. NEXT, after his OK: a Color Scheme dropdown in the colors tool (back up current colors
+   to CSV first, then load the scheme). Black needs a check of Bootstrap's own components (form fields,
+   modals, dropdowns, tables) on a dark page before it ships. Pro keeps: live preview editor, AAA-refusing
+   save, per-visitor dark mode, layout/product-page extras.
 4a. DONE 2026-10-07: core's four sidebox templates that used BS4 `sr-only` (manufacturers_select,
    record_company_select, music_genres_select, currencies) overridden with `visually-hidden`, else verbatim.
    Same for core's modules/product_listing_alpha_sorter.php (its "Items starting with ..." label), as
