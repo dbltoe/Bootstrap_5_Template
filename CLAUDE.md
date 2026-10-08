@@ -85,8 +85,12 @@ Open:
    (unlimphotos.com/frequently-asked-questions.html, read 2026-10-08): the standard license covers images
    inside a template sold in fewer than 100 copies; "website templates made available for bulk resale"
    need the Extended license (29 credits per image, or contact them for a larger plan). Licenses are
-   non-transferable. Keep an image ledger per theme (UnlimPhotos ID, license type, date) and settle the
-   Extended-license question with UnlimPhotos in writing before any theme ships.
+   non-transferable. BUT the binding Terms (unlimphotos.com/terms.html §4.1, read 2026-10-08) are stricter:
+   Standard license PROHIBITS items for resale even where the image plays a minor role; Extended allows
+   them and lists "any other templates"; both are single-seat; no mass/automated downloads (§7). John's
+   account: LIFETIME plan, 35 downloads/day, company JEANDRET. So assume every shipped theme image needs an
+   Extended license (29 credits each) unless UnlimPhotos confirms otherwise in writing. Keep an image ledger
+   per theme (UnlimPhotos ID, license type, date). Download slowly, a few at a time, with John's OK.
 4a. DONE 2026-10-07: core's four sidebox templates that used BS4 `sr-only` (manufacturers_select,
    record_company_select, music_genres_select, currencies) overridden with `visually-hidden`, else verbatim.
    Same for core's modules/product_listing_alpha_sorter.php (its "Items starting with ..." label), as
