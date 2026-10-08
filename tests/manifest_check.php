@@ -33,8 +33,16 @@ check("marks bootstrapVersion 5", ($m['template']['bootstrapVersion'] ?? null) =
 check("does NOT set isBootstrap (other packages read it to switch Bootstrap 4 behavior on)", !array_key_exists('isBootstrap', $m['template']));
 check('the template folder exists', is_dir($PLUGIN . '/catalog/includes/templates/bootstrap5_template'));
 $info = file_get_contents($PLUGIN . '/catalog/includes/templates/bootstrap5_template/template_info.php');
-check('template_info.php names the template and this version', strpos($info, "\$template_name = 'Bootstrap 5 Template';") !== false
-    && strpos($info, "\$template_version = 'Version " . ltrim($folder, 'v') . "';") !== false);
+// template_info.php builds the name and version from its plugin folder, so load it (in its own
+// scope) and compare what it produces with this release.
+$templateInfo = (static function (string $file): array {
+    include $file;
+    return [$template_name ?? null, $template_version ?? null];
+})($PLUGIN . '/catalog/includes/templates/bootstrap5_template/template_info.php');
+check('template_info.php names the template and this version', $templateInfo === [
+    'Bootstrap 5 Plugin Template (Version ' . ltrim($folder, 'v') . ')',
+    'Version ' . ltrim($folder, 'v'),
+]);
 preg_match("~\\\$template_screenshot = '([^']+)';~", $info, $shot);
 check('the screenshot it names exists', isset($shot[1]) && is_file($PLUGIN . '/catalog/includes/templates/bootstrap5_template/images/' . $shot[1]));
 check('no removesUnencapsulatedVersion (nothing outside zc_plugins is touched)',!array_key_exists('removesUnencapsulatedVersion', $m));
