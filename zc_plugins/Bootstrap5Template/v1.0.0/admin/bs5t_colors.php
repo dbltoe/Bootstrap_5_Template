@@ -12,6 +12,7 @@ if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
 }
 use Zencart\Plugins\Admin\Bootstrap5Template\Bs5tColors;
+use Zencart\Plugins\Admin\Bootstrap5Template\Bs5tColorSchemes;
 
 require 'includes/application_top.php';
 
@@ -35,6 +36,15 @@ if (count($template_info) === 0) {
 
 $selected_template = $bc->getSelectedTemplate();
 
+// -----
+// A scheme's name in the admin's language, e.g. 'red' => 'Red'.
+//
+function bs5t_scheme_name(string $scheme): string
+{
+    $constant = 'TEXT_SCHEME_' . strtoupper($scheme);
+    return defined($constant) ? constant($constant) : ucfirst($scheme);
+}
+
 $action = $_GET['action'] ?? '';
 switch ($action) {
     case 'uploadcsv':
@@ -47,27 +57,9 @@ switch ($action) {
 
         $color_list = [];
         $fail_count = 0;
-        $line_count = 0;
         if (!empty($_FILES['csv_file']['tmp_name'])) {
-            $filename = $_FILES['csv_file']['tmp_name'];
-            if (($handle = fopen($filename, 'r')) !== false) {
-                $import_issues_logfile = DIR_FS_LOGS . '/zca_bootstrap_colors_' . $selected_template . '_' . date('Ymd_His') . '.log';
-                while (($data = fgetcsv($handle, 1000, ',', '"', '')) !== false) {
-                    $line_count++;
-                    if (count($data) < 2) {
-                        error_log('Insufficient columns in line ' . $line_count . "\n", 3, $import_issues_logfile);
-                        $fail_count++;
-                        continue;
-                    }
-                    if ($line_count === 1 && ($data[0] !== CSV_HEADER_KEY || $data[1] !== CSV_HEADER_VALUE)) {
-                        error_log('Incorrect column headers in line ' . $line_count . "\n", 3, $import_issues_logfile);
-                        $fail_count++;
-                        continue;
-                    }
-                    $color_list[$data[0]] = $data[1];
-                }
-                fclose($handle);
-            }
+            $import_issues_logfile = DIR_FS_LOGS . '/zca_bootstrap_colors_' . $selected_template . '_' . date('Ymd_His') . '.log';
+            [$color_list, $fail_count] = $bc->readCsv($_FILES['csv_file']['tmp_name'], $import_issues_logfile);
         }
 
         if ($fail_count !== 0) {
@@ -91,25 +83,79 @@ switch ($action) {
         header('Content-Type: text/csv; charset=utf-8');
         header('Content-Disposition: attachment; filename=' . $filename);
         $out = fopen('php://output', 'w');
-        fputcsv($out, [CSV_HEADER_KEY, CSV_HEADER_VALUE, CSV_HEADER_TITLE, CSV_HEADER_DEFAULT], ',', '"', '');
-
-        $configuration = $db->Execute(
-            "SELECT configuration_key, configuration_title, configuration_description
-               FROM " . TABLE_CONFIGURATION . "
-               WHERE configuration_group_id = $gID
-               ORDER BY sort_order");
-        foreach ($configuration as $item) {
-            // -----
-            // Grab the default value from the color's description, e.g. #ffffff.
-            //
-            preg_match('/.*(#[0-9a-fA-F]{6})\./', $item['configuration_description'], $matches);
-            $default_color = $matches[1] ?? 'not found';
-
-            fputcsv($out, [$item['configuration_key'], (string)$bc->getCurrentColorValue($item['configuration_key']), $item['configuration_title'] , $default_color], ',', '"', '');
-        }
-
+        $bc->writeCsv($out);
         fclose($out);
         die();
+        break;
+
+    // -----
+    // Loading a scheme or restoring saved colors replaces every color, so the colors in place
+    // are saved first; if they can't be, nothing is changed.
+    //
+    case 'loadscheme':
+        $scheme = (string)($_POST['scheme'] ?? '');
+        if (!isset(Bs5tColorSchemes::SCHEMES[$scheme])) {
+            $messageStack->add_session(ERROR_SCHEME_UNKNOWN, 'error');
+            zen_redirect(zen_href_link(FILENAME_BS5T_COLORS));
+        }
+        $backup = $bc->backupColors($scheme);
+        if ($backup === null) {
+            $messageStack->add_session(sprintf(ERROR_BACKUP_FAILED, DIR_FS_BACKUP), 'error');
+            zen_redirect(zen_href_link(FILENAME_BS5T_COLORS));
+        }
+        [$success_count, $fail_count] = $bc->applyColors(Bs5tColorSchemes::SCHEMES[$scheme]);
+        $messageStack->add_session(
+            sprintf(SCHEME_LOADED, bs5t_scheme_name($scheme), $success_count, htmlspecialchars($backup, ENT_COMPAT, CHARSET)),
+            ($fail_count === 0) ? 'success' : 'warning'
+        );
+        zen_redirect(zen_href_link(FILENAME_BS5T_COLORS, 'saved=1'));
+        break;
+
+    case 'restorebackup':
+        $restore_path = $bc->getBackupPath((string)($_POST['file'] ?? ''));
+        if ($restore_path === null) {
+            $messageStack->add_session(ERROR_BACKUP_NOT_FOUND, 'error');
+            zen_redirect(zen_href_link(FILENAME_BS5T_COLORS));
+        }
+        $import_issues_logfile = DIR_FS_LOGS . '/zca_bootstrap_colors_' . $selected_template . '_' . date('Ymd_His') . '.log';
+        [$color_list, $fail_count] = $bc->readCsv($restore_path, $import_issues_logfile);
+        if ($fail_count !== 0 || count($color_list) < 2) {
+            $messageStack->add_session(CSV_FILE_MALFORMED, 'error');
+            zen_redirect(zen_href_link(FILENAME_BS5T_COLORS));
+        }
+        $backup = $bc->backupColors('restore');
+        if ($backup === null) {
+            $messageStack->add_session(sprintf(ERROR_BACKUP_FAILED, DIR_FS_BACKUP), 'error');
+            zen_redirect(zen_href_link(FILENAME_BS5T_COLORS));
+        }
+        [$success_count, $fail_count] = $bc->updateFromCsv($color_list, $import_issues_logfile);
+        $messageStack->add_session(
+            sprintf(BACKUP_RESTORED, htmlspecialchars(basename($restore_path), ENT_COMPAT, CHARSET), $success_count, htmlspecialchars($backup, ENT_COMPAT, CHARSET)),
+            ($fail_count === 0) ? 'success' : 'warning'
+        );
+        zen_redirect(zen_href_link(FILENAME_BS5T_COLORS, 'saved=1'));
+        break;
+
+    case 'downloadbackup':
+        $download_path = $bc->getBackupPath((string)($_GET['file'] ?? ''));
+        if ($download_path === null) {
+            $messageStack->add_session(ERROR_BACKUP_NOT_FOUND, 'error');
+            zen_redirect(zen_href_link(FILENAME_BS5T_COLORS));
+        }
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename=' . basename($download_path));
+        readfile($download_path);
+        die();
+        break;
+
+    case 'deletebackup':
+        $delete_path = $bc->getBackupPath((string)($_POST['file'] ?? ''));
+        if ($delete_path === null || !unlink($delete_path)) {
+            $messageStack->add_session(ERROR_BACKUP_NOT_FOUND, 'error');
+        } else {
+            $messageStack->add_session(sprintf(BACKUP_DELETED, htmlspecialchars(basename($delete_path), ENT_COMPAT, CHARSET)), 'success');
+        }
+        zen_redirect(zen_href_link(FILENAME_BS5T_COLORS, 'saved=1'));
         break;
 
     case 'saveall':
@@ -193,6 +239,82 @@ foreach ($template_info as $key => $info) {
             </div>
         </div>
 <?php
+$scheme_array = [];
+foreach (array_keys(Bs5tColorSchemes::SCHEMES) as $scheme) {
+    $scheme_array[] = ['id' => $scheme, 'text' => bs5t_scheme_name($scheme)];
+}
+$matching_scheme = $bc->getMatchingScheme();
+?>
+        <div id="scheme-row" class="row pt-4 mt-3 bg-info">
+            <div class="col-md-6">
+                <?= zen_draw_form('load_scheme', FILENAME_BS5T_COLORS, 'action=loadscheme', 'post', 'class="form-horizontal" id="load-scheme"') ?>
+                    <div class="form-group bs5t-inline-form">
+                        <?= zen_draw_label(TEXT_SCHEME_LABEL, 'scheme', 'class="control-label"') ?>
+                        <div class="bs5t-field">
+                            <?= zen_draw_pull_down_menu('scheme', $scheme_array, $matching_scheme ?? Bs5tColorSchemes::DEFAULT_SCHEME, 'class="form-control" id="scheme"') ?>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <?= BUTTON_LOAD_SCHEME ?>
+                        </button>
+                    </div>
+                <?= '</form>' ?>
+            </div>
+            <div class="col-md-6">
+                <p class="bs5t-scheme-status">
+                    <?= ($matching_scheme === null) ? TEXT_SCHEME_MATCHES_NONE : sprintf(TEXT_SCHEME_MATCHES, '<b>' . bs5t_scheme_name($matching_scheme) . '</b>') ?>
+                    <?= TEXT_SCHEME_NOTE ?>
+                </p>
+            </div>
+        </div>
+<?php
+$backups = $bc->getBackups();
+?>
+        <details id="saved-colors" class="mt-3"<?= (isset($_GET['saved']) && $backups !== []) ? ' open' : '' ?>>
+            <summary><?= sprintf(HEADING_SAVED_COLORS, count($backups)) ?></summary>
+<?php
+if ($backups === []) {
+?>
+            <p class="mt-2"><?= TEXT_SAVED_COLORS_NONE ?></p>
+<?php
+} else {
+?>
+            <p class="mt-2"><?= TEXT_SAVED_COLORS_INTRO ?></p>
+            <table class="table table-condensed">
+                <thead>
+                    <tr>
+                        <th scope="col"><?= TABLE_HEADING_SAVED ?></th>
+                        <th scope="col"><?= TABLE_HEADING_SAVED_BEFORE ?></th>
+                        <th scope="col"><span class="sr-only"><?= TABLE_HEADING_ACTIONS ?></span></th>
+                    </tr>
+                </thead>
+                <tbody>
+<?php
+    foreach ($backups as $file => $backup) {
+        $file_html = htmlspecialchars($file, ENT_COMPAT, CHARSET);
+?>
+                    <tr>
+                        <td><?= ($backup['saved'] === 0) ? $file_html : zen_datetime_short(date('Y-m-d H:i:s', $backup['saved'])) ?></td>
+                        <td><?= ($backup['before'] === 'restore') ? TEXT_SAVED_BEFORE_RESTORE : sprintf(TEXT_SAVED_BEFORE_SCHEME, bs5t_scheme_name($backup['before'])) ?></td>
+                        <td class="bs5t-saved-actions">
+                            <?= zen_draw_form('restore_' . md5($file), FILENAME_BS5T_COLORS, 'action=restorebackup', 'post', 'class="bs5t-restore"') . zen_draw_hidden_field('file', $file) ?>
+                                <button type="submit" class="btn btn-primary"><?= BUTTON_RESTORE ?></button>
+                            <?= '</form>' ?>
+                            <a class="btn btn-default" role="button" href="<?= zen_href_link(FILENAME_BS5T_COLORS, 'action=downloadbackup&file=' . rawurlencode($file)) ?>"><?= BUTTON_DOWNLOAD ?></a>
+                            <?= zen_draw_form('delete_' . md5($file), FILENAME_BS5T_COLORS, 'action=deletebackup', 'post', 'class="bs5t-delete"') . zen_draw_hidden_field('file', $file) ?>
+                                <button type="submit" class="btn btn-default"><?= BUTTON_DELETE ?></button>
+                            <?= '</form>' ?>
+                        </td>
+                    </tr>
+<?php
+    }
+?>
+                </tbody>
+            </table>
+<?php
+}
+?>
+        </details>
+<?php
 // -----
 // Run a quick check of the colors' configuration to see if any of the
 // colors are currently 'not-set'. If none are, then the 'column' associated
@@ -211,6 +333,7 @@ unset($not_set_check);
         <p class="pt-2"><b><?= TEXT_NOTES ?></b></p>
         <ul>
             <?= TEXT_NOTE_LIST ?>
+            <?= TEXT_NOTE_SCHEME_LIST ?>
             <?= ($not_set_present === true) ? TEXT_NOTE_NOTSET_LIST : '' ?>
         </ul>
 <?php
@@ -390,6 +513,17 @@ foreach ($configuration as $item) {
 
             $('input[name="colors['+cID+']"').trigger('colorpickersliders.updateColor', $(this).data('default'));
             $(this).closest('.bs5t-choose').remove();
+        });
+
+        // Loading a scheme, restoring or deleting saved colors: say what happens first.
+        $('#load-scheme').on('submit', function(){
+            return confirm(<?= json_encode(TEXT_SCHEME_CONFIRM) ?>.replace('%s', $('#scheme option:selected').text()));
+        });
+        $('.bs5t-restore').on('submit', function(){
+            return confirm(<?= json_encode(TEXT_RESTORE_CONFIRM) ?>);
+        });
+        $('.bs5t-delete').on('submit', function(){
+            return confirm(<?= json_encode(TEXT_DELETE_CONFIRM) ?>);
         });
 
         $('#filter-type').on('change', function(){

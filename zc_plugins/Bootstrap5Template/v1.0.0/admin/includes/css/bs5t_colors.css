@@ -96,3 +96,41 @@
     flex: 1 1 12rem;
     min-width: 0;
 }
+
+/* Color Scheme row and Saved Colors list. */
+#bs5tColors .bs5t-scheme-status {
+    margin: 0 0 15px;
+    line-height: 1.5;
+}
+#bs5tColors #saved-colors summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#bs5tColors #saved-colors p {
+    line-height: 1.5;
+}
+#bs5tColors #saved-colors td {
+    vertical-align: middle;
+}
+#bs5tColors .bs5t-saved-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+#bs5tColors .bs5t-saved-actions form {
+    margin: 0;
+}
+#bs5tColors .btn-default {
+    color: #14181d;
+    background-color: #fff;
+    border-color: #3d4752;
+}
+#bs5tColors .btn-default:hover,
+#bs5tColors .btn-default:focus {
+    color: #14181d;
+    background-color: #e6e6e6;
+    border-color: #3d4752;
+}

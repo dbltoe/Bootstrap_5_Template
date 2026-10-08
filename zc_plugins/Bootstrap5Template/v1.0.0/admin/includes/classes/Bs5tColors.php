@@ -186,21 +186,30 @@ class Bs5tColors
      */
     public function updateFromCsv(array $csv_input, string $logfile): array
     {
+        // -----
+        // Ignore the header line; line numbers in the log count it.
+        //
+        array_shift($csv_input);
+        return $this->applyColors($csv_input, $logfile, 1);
+    }
+
+    /**
+     * Sets the selected template's colors from a key => color list (a scheme, a CSV upload
+     * or a saved backup), returning a numerically-indexed array containing the number of
+     * successful and failed updates.
+     */
+    public function applyColors(array $colors, ?string $logfile = null, int $line_count = 0): array
+    {
         $color_keys = $this->getColorKeys();
 
         $success_count = 0;
-        $line_count = 0;
         $fail_count = 0;
         $template_specific_colors = [];
-        foreach ($csv_input as $key => $value) {
+        $logfile ??= DIR_FS_LOGS . '/bs5t_colors_' . $this->selectedTemplate . '_' . date('Ymd_His') . '.log';
+        foreach ($colors as $key => $value) {
             $line_count++;
-
-            // -----
-            // Ignore the header line.
-            //
-            if ($line_count === 1) {
-                continue;
-            }
+            $key = (string)$key;
+            $value = (string)$value;
 
             $key = zen_db_input($key);
             $value = zen_db_input($value);
@@ -220,6 +229,7 @@ class Bs5tColors
                 if (($this->inheritedColorValues[$key] ?? -1) !== $value) {
                     $template_specific_colors[$key] = $value;
                 }
+                $success_count++;   // set, as the child's own color or by inheriting it
                 continue;
             }
 
@@ -242,6 +252,135 @@ class Bs5tColors
         }
 
         return [$success_count, $fail_count];
+    }
+
+    /**
+     * Returns the name of the color scheme the selected template's colors match exactly,
+     * or null when they match none (the store owner has changed some).
+     */
+    public function getMatchingScheme(): ?string
+    {
+        foreach (Bs5tColorSchemes::SCHEMES as $name => $scheme) {
+            $matches = true;
+            foreach ($scheme as $key => $color) {
+                if (strtolower((string)$this->getCurrentColorValue($key)) !== $color) {
+                    $matches = false;
+                    break;
+                }
+            }
+            if ($matches === true) {
+                return $name;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Writes the selected template's colors as CSV (the layout Upload CSV reads back).
+     */
+    public function writeCsv($handle): void
+    {
+        fputcsv($handle, [CSV_HEADER_KEY, CSV_HEADER_VALUE, CSV_HEADER_TITLE, CSV_HEADER_DEFAULT], ',', '"', '');
+
+        $configuration = $this->db->Execute(
+            "SELECT configuration_key, configuration_title, configuration_description
+               FROM " . TABLE_CONFIGURATION . "
+              WHERE configuration_group_id = {$this->groupId}
+              ORDER BY sort_order"
+        );
+        foreach ($configuration as $item) {
+            // -----
+            // Grab the default value from the color's description, e.g. #ffffff.
+            //
+            preg_match('/.*(#[0-9a-fA-F]{6})\./', $item['configuration_description'], $matches);
+            $default_color = $matches[1] ?? 'not found';
+
+            fputcsv($handle, [$item['configuration_key'], (string)$this->getCurrentColorValue($item['configuration_key']), $item['configuration_title'], $default_color], ',', '"', '');
+        }
+    }
+
+    /**
+     * Reads a colors CSV, returning [key => color list, number of malformed lines]. An
+     * entry for the header line is kept first, as updateFromCsv() expects.
+     */
+    public function readCsv(string $filename, string $logfile): array
+    {
+        $color_list = [];
+        $fail_count = 0;
+        $line_count = 0;
+        if (($handle = fopen($filename, 'r')) === false) {
+            return [[], 0];
+        }
+        while (($data = fgetcsv($handle, 1000, ',', '"', '')) !== false) {
+            $line_count++;
+            if (count($data) < 2) {
+                error_log('Insufficient columns in line ' . $line_count . "\n", 3, $logfile);
+                $fail_count++;
+                continue;
+            }
+            if ($line_count === 1 && ($data[0] !== CSV_HEADER_KEY || $data[1] !== CSV_HEADER_VALUE)) {
+                error_log('Incorrect column headers in line ' . $line_count . "\n", 3, $logfile);
+                $fail_count++;
+                continue;
+            }
+            $color_list[$data[0]] = $data[1];
+        }
+        fclose($handle);
+        return [$color_list, $fail_count];
+    }
+
+    // -----
+    // Saved colors: before a scheme is loaded or saved colors are restored, the colors in
+    // place are written to the admin's backups folder (which core's .htaccess closes to the
+    // web) as bs5t_colors_{template}_{Ymd_His}_before_{scheme|restore}.csv.
+    //
+    protected const BACKUP_PATTERN = '/^bs5t_colors_(.+)_(\d{8}_\d{6})_before_([a-z]+)\.csv$/';
+
+    /**
+     * Saves the selected template's current colors, returning the backup's file name, or
+     * null when it could not be written (the caller then changes nothing).
+     */
+    public function backupColors(string $before): ?string
+    {
+        $filename = 'bs5t_colors_' . $this->selectedTemplate . '_' . date('Ymd_His') . '_before_' . $before . '.csv';
+        if (preg_match(self::BACKUP_PATTERN, $filename) !== 1) {
+            return null;
+        }
+        // 'x': never overwrite an earlier backup.
+        $handle = @fopen(DIR_FS_BACKUP . $filename, 'x');
+        if ($handle === false) {
+            return null;
+        }
+        $this->writeCsv($handle);
+        return (fclose($handle) && filesize(DIR_FS_BACKUP . $filename) > 0) ? $filename : null;
+    }
+
+    /**
+     * Returns the selected template's saved colors, newest first, as
+     * [filename => ['saved' => timestamp, 'before' => scheme name or 'restore']].
+     */
+    public function getBackups(): array
+    {
+        $backups = [];
+        foreach (glob(DIR_FS_BACKUP . 'bs5t_colors_*.csv') ?: [] as $path) {
+            $filename = basename($path);
+            if (preg_match(self::BACKUP_PATTERN, $filename, $m) !== 1 || $m[1] !== $this->selectedTemplate) {
+                continue;
+            }
+            $saved = \DateTime::createFromFormat('Ymd_His', $m[2]);
+            $backups[$filename] = ['saved' => ($saved === false) ? 0 : $saved->getTimestamp(), 'before' => $m[3]];
+        }
+        uasort($backups, static fn(array $a, array $b): int => $b['saved'] <=> $a['saved']);
+        return $backups;
+    }
+
+    /**
+     * Returns the full path of one of the selected template's saved colors, or null if the
+     * name isn't one (so a posted name can never reach outside the backups folder).
+     */
+    public function getBackupPath(string $filename): ?string
+    {
+        return isset($this->getBackups()[$filename]) ? DIR_FS_BACKUP . $filename : null;
     }
 
     /**

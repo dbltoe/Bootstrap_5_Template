@@ -66,10 +66,16 @@ Open:
    on-primary, link, on-cta, ...); tools/palette.php checks all 9 (76 pairs each, incl. a 3:1 "extra
    button stands out from the navbar" design check) and --apply writes only Blue into the installer
    (proved byte-identical to Harbor). tools/swatches.php -> https://test3.enightlights.com/bs5t-color-schemes.html
-   for John's review. NEXT, after his OK: a Color Scheme dropdown in the colors tool (back up current colors
-   to CSV first, then load the scheme). Black needs a check of Bootstrap's own components (form fields,
-   modals, dropdowns, tables) on a dark page before it ships. Pro keeps: live preview editor, AAA-refusing
-   save, per-visitor dark mode, layout/product-page extras.
+   for John's review. DONE 2026-10-08: Color Scheme dropdown in the colors tool. --apply also GENERATES
+   admin/includes/classes/Bs5tColorSchemes.php (never hand-edit). Loading a scheme or restoring first writes
+   the current colors to DIR_FS_BACKUP as bs5t_colors_{tpl}_{Ymd_His}_before_{scheme|restore}.csv ('x' mode,
+   aborts if it can't); Saved Colors = Restore/Download/Delete, names validated against the listing.
+   Black checked on _test300 (home, product, cart, login, contact, search, listing, site map; 375 + 1280):
+   html_header.php sets data-bs-theme="dark" when the page background's luminance < 0.179, and the
+   Bootstrap vars that were fixed Harbor hexes now follow settings (secondary text, code/danger, success,
+   secondary/tertiary bg); dark-only border mixes in stylesheet_bs5t_colors.css. Blue's computed values
+   unchanged. Pro keeps: live preview editor, AAA-refusing save, per-visitor dark mode, layout/product-page
+   extras.
 4a. DONE 2026-10-07: core's four sidebox templates that used BS4 `sr-only` (manufacturers_select,
    record_company_select, music_genres_select, currencies) overridden with `visually-hidden`, else verbatim.
    Same for core's modules/product_listing_alpha_sorter.php (its "Items starting with ..." label), as

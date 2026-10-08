@@ -23,20 +23,28 @@
     --bs-primary-rgb: var(--bs5t_button_background_color_rgb, 8, 66, 93);
     --bs-focus-ring-color: rgba(var(--bs-primary-rgb), .4);
 
-    /* Bootstrap's defaults for these reach only ~4.5:1 (AA). Palette values, all >= 7:1. */
-    --bs-secondary-color: #3d4752;
-    --bs-secondary-color-rgb: 61, 71, 82;
-    --bs-code-color: #a01127;
-    --bs-danger: #a01127;
-    --bs-danger-rgb: 160, 17, 39;
-    --bs-success: #155c37;
-    --bs-success-rgb: 21, 92, 55;
-    --bs-secondary-bg: #e3e9ef;
-    --bs-tertiary-bg: #f2f5f8;
+    /* Bootstrap's defaults for these reach only ~4.5:1 (AA), and are light-page colors.
+       Each follows the color setting that plays the same role in every scheme (secondary
+       text, sale price, Free price, pagination fill, breadcrumb bar), all >= 7:1. */
+    --bs-secondary-color: var(--bs5t_body_placeholder, #3d4752);
+    --bs-secondary-color-rgb: var(--bs5t_body_placeholder_rgb, 61, 71, 82);
+    --bs-code-color: var(--bs5t_body_products_special_color, #a01127);
+    --bs-danger: var(--bs5t_body_products_special_color, #a01127);
+    --bs-danger-rgb: var(--bs5t_body_products_special_color_rgb, 160, 17, 39);
+    --bs-success: var(--bs5t_body_products_free_color, #155c37);
+    --bs-success-rgb: var(--bs5t_body_products_free_color_rgb, 21, 92, 55);
+    --bs-secondary-bg: var(--bs5t_button_pageination_color, #e3e9ef);
+    --bs-tertiary-bg: var(--bs5t_body_breadcrumbs_background_color, #f2f5f8);
     --bs-border-color: #c3ccd5;
 
     /* Form-field outlines must reach 3:1 against the page (WCAG 1.4.11); #c3ccd5 does not. */
     --bs5t-input-border-color: #6b7784;
+}
+/* On a dark page (html_header.php sets data-bs-theme="dark"), borders are mixed from the
+   page's own text and background: decorative lines faint, field outlines >= 3:1. */
+:root[data-bs-theme=dark] {
+    --bs-border-color: color-mix(in srgb, var(--bs-body-color) 25%, var(--bs-body-bg));
+    --bs5t-input-border-color: color-mix(in srgb, var(--bs-body-color) 50%, var(--bs-body-bg));
 }
 .form-control,
 .form-select,

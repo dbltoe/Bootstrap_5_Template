@@ -74,9 +74,28 @@ if (!empty($zca_load_fa_brands)) {
         'type' => 'style',
     ];
 }
+
+// -----
+// A dark page background (the Black color scheme, or a store's own dark colors) switches
+// Bootstrap's own components to their dark set: select arrows, close buttons, alert tints
+// and the like, which no color setting reaches. 0.179 is the luminance at which black and
+// white text contrast equally with the background.
+//
+$bs5t_theme = '';
+if (preg_match('/^#([0-9a-f]{6})$/i', (string)($tplSetting->BS5T_BODY_BACKGROUND_COLOR ?? ''), $bs5t_bg)) {
+    $bs5t_luminance = 0;
+    foreach (array_combine([0.2126, 0.7152, 0.0722], str_split($bs5t_bg[1], 2)) as $bs5t_weight => $bs5t_channel) {
+        $bs5t_channel = hexdec($bs5t_channel) / 255;
+        $bs5t_luminance += $bs5t_weight * (($bs5t_channel <= 0.03928) ? $bs5t_channel / 12.92 : (($bs5t_channel + 0.055) / 1.055) ** 2.4);
+    }
+    if ($bs5t_luminance < 0.179) {
+        $bs5t_theme = ' data-bs-theme="dark"';
+    }
+    unset($bs5t_bg, $bs5t_luminance, $bs5t_weight, $bs5t_channel);
+}
 ?>
 <!DOCTYPE html>
-<html <?= HTML_PARAMS ?>>
+<html <?= HTML_PARAMS . $bs5t_theme ?>>
   <head>
     <meta charset="<?= CHARSET ?>">
 <?php

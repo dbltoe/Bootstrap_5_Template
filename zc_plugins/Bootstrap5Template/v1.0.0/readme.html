@@ -55,7 +55,7 @@ nav ol{columns:2;column-gap:2em;padding-left:1.4em}
 <p>A responsive storefront template for Zen Cart 3.0.0, built on <strong>Bootstrap 5.3</strong> and <strong>Font Awesome 7</strong>. It's an <em>encapsulated</em> template: everything lives in one folder under <code>zc_plugins/</code>, and it's installed, upgraded and removed from Plugin Manager. It never writes a file outside its own folder.</p>
 <ul>
 <li>Every page of the storefront, the account pages and the three-page checkout, rebuilt on Bootstrap 5's grid and components.</li>
-<li>A new default color palette, <strong>Harbor</strong>, in which every text and background pairing meets <strong>WCAG AAA</strong> contrast, at rest and on hover. Change any color under <strong>Tools &gt; Bootstrap 5 Colors</strong>.</li>
+<li>Nine color schemes (Blue, the default, plus Red, Orange, Yellow, Green, Purple, Brown, White and Black), each with every text and background pairing at <strong>WCAG AAA</strong> contrast, at rest and on hover. Load one, or change any color, under <strong>Tools &gt; Bootstrap 5 Colors</strong>.</li>
 <li>An optional as-you-type product search, rewritten without jQuery, that works from the keyboard and with screen readers.</li>
 <li>Works with <strong>One-Page Checkout</strong>, and keeps markup from plugins written for the Bootstrap 4 template working.</li>
 <li>Can be installed beside lat9's ZCA Bootstrap template (Bootstrap 4) without either one affecting the other.</li>
@@ -116,9 +116,10 @@ nav ol{columns:2;column-gap:2em;padding-left:1.4em}
 </table>
 
 <h2 id="colors">Colors</h2>
-<p><strong>Tools &gt; Bootstrap 5 Colors</strong> lists all 129 of the template's colors: the page, links, buttons, header, navigation bar, category tabs, sideboxes, centerboxes, add-to-cart and checkout buttons, sale prices, and more. Change a value, click <strong>Save All</strong>, and the storefront uses it on the next page load. You can filter the list by title or by color, and <strong>Download CSV</strong> / <strong>Upload CSV</strong> save and restore a whole color scheme.</p>
-<p>The default palette, <strong>Harbor</strong>, is deep harbor blue for the brand, crimson for sale prices, forest green for add-to-cart and amber for the checkout buttons, on a near-white page. Every pairing of text and background in it reaches 7:1 contrast (WCAG AAA), at rest and on hover. If you change a color, check it against the colors it sits on.</p>
-<p>Bootstrap's own components follow your colors too: links, the primary color, form focus rings and muted text all take their values from these settings.</p>
+<p><strong>Tools &gt; Bootstrap 5 Colors</strong> lists all 129 of the template's colors: the page, links, buttons, header, navigation bar, category tabs, sideboxes, centerboxes, add-to-cart and checkout buttons, sale prices, and more. Change a value, click <strong>Save All</strong>, and the storefront uses it on the next page load. You can filter the list by title or by color, and <strong>Download CSV</strong> / <strong>Upload CSV</strong> save and restore a whole set of colors.</p>
+<p><strong>Color Scheme</strong> sets all 129 colors at once. There are nine: <strong>Blue</strong> (the default: deep harbor blue for the brand, crimson for sale prices, forest green for add-to-cart and amber for the checkout buttons, on a white page), <strong>Red</strong>, <strong>Orange</strong>, <strong>Yellow</strong>, <strong>Green</strong>, <strong>Purple</strong>, <strong>Brown</strong>, <strong>White</strong> and <strong>Black</strong> (a dark store). In every scheme each pairing of text and background reaches 7:1 contrast (WCAG AAA), at rest and on hover. The tool says which scheme your colors match, if any. If you change a color, check it against the colors it sits on.</p>
+<p>Before a scheme is loaded, your current colors are saved. <strong>Saved Colors</strong> lists every saved set, newest first, with <strong>Restore</strong>, <strong>Download</strong> and <strong>Delete</strong>; restoring saves the colors it replaces, too, so nothing is lost. The files are kept in your admin's <code>backups</code> folder, which is closed to the web.</p>
+<p>Bootstrap's own components follow your colors too: links, the primary color, form focus rings, muted text and error text all take their values from these settings. When the page background is dark, as in Black, the template switches Bootstrap to its dark mode, so form fields, select arrows, close buttons and alerts are drawn for a dark page.</p>
 <div class="note">A color set to <code>not-set</code> falls back to the page's inherited color. The tool shows a <em>Use Default?</em> checkbox beside it to restore the palette value.</div>
 
 <h2 id="search">AJAX search</h2>
@@ -159,7 +160,7 @@ zc_plugins/MyStoreTemplate/v1.0.0/catalog/includes/templates/my_store/css/styles
 <p>Upload the new version's folder beside the old one in <code>zc_plugins/Bootstrap5Template/</code>, then click <strong>Upgrade</strong> in Plugin Manager. Your settings and colors are kept.</p>
 
 <h2 id="uninstalling">Uninstalling</h2>
-<p>First choose another template in <strong>Tools &gt; Template Selection</strong> (Plugin Manager refuses to uninstall the template while it, or a child template built on it, is in use). Then click <strong>Uninstall</strong>. Uninstalling removes the template's settings, its colors and its two admin pages.</p>
+<p>First choose another template in <strong>Tools &gt; Template Selection</strong> (Plugin Manager refuses to uninstall the template while it, or a child template built on it, is in use). Then click <strong>Uninstall</strong>. Uninstalling removes the template's settings, its colors and its two admin pages. Colors saved by the colors tool stay in your admin's <code>backups</code> folder (files named <code>bs5t_colors_…csv</code>); delete them there if you no longer want them.</p>
 
 <h2 id="troubleshooting">Troubleshooting</h2>
 <table>

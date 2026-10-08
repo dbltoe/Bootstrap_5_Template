@@ -2,7 +2,9 @@
 // object: horizontal overflow, contrast pairs below AAA, and BS4-only class/attribute
 // usage still present in the DOM (ours or injected by another plugin).
 (() => {
-    const parse = c => { const m = c.match(/[\d.]+/g); return m ? m.map(Number) : null; };
+    // color-mix() computes to "color(srgb r g b)" with channels 0-1, not rgb()'s 0-255.
+    const parse = c => { const m = c.match(/[\d.]+/g); if (!m) return null; const v = m.map(Number);
+        return c.startsWith('color(srgb') ? v.map((x, i) => i < 3 ? x * 255 : x) : v; };
     const lum = rgb => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
         return 0.2126 * f(rgb[0]) + 0.7152 * f(rgb[1]) + 0.0722 * f(rgb[2]); };
     const bgOf = el => { for (let e = el; e; e = e.parentElement) { const s = getComputedStyle(e);
