@@ -1,6 +1,6 @@
 <?php
 /**
- * Bootstrap 5 Template -- plugin manifest.
+ * Bootstrap 5 Plugin Template -- plugin manifest.
  *
  * An encapsulated (Zen Cart 3.0.0) storefront template forked from lat9's ZCA Bootstrap
  * (branch `encapsulation`, zc_plugins/Bootstrap4/v4.0.0) and ported to Bootstrap 5.3.
@@ -32,7 +32,8 @@ $bs5tLinks = '<div style="margin:10px 0 0;padding:0 0 0 ' . $bs5tGap . '">'
 
 return [
     'pluginVersion' => 'v1.0.0',
-    'pluginName' => 'Bootstrap 5 Template',
+    // The version comes from this folder's name (v1.0.0), so the name stays right on every release.
+    'pluginName' => 'Bootstrap 5 Plugin Template (Version ' . ltrim(basename(__DIR__), 'v') . ')',
     'pluginDescription' =>
         'A responsive storefront template for Zen Cart 3.0.0 built on Bootstrap 5.3 and Font Awesome 7, '
         . 'installed and removed entirely from the Plugin Manager. Forked from lat9\'s ZCA Bootstrap template, with thanks.'

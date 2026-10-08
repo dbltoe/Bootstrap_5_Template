@@ -10,7 +10,7 @@
  * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: tpl_manufacturer_info.php 3429 2006-04-13 06:11:47Z ajeh $
  *
- * Bootstrap 5 Template: the title is a real <h2> (same look) and each link is its own
+ * Bootstrap 5 Plugin Template: the title is a real <h2> (same look) and each link is its own
  * list-group row, a full-width 44px target; the homepage link says it opens a new window.
  */
 $mi_id = $manufacturer_info_sidebox->fields['manufacturers_id'];

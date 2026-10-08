@@ -50,7 +50,7 @@ if ($Install) {
     # in group 0 (v1.0.0 shipped that way once, from a \x27 in the settings SQL). Prove the
     # install really worked rather than trusting status=1.
     $failures = @()
-    foreach ($title in 'Bootstrap 5 Template Settings', 'Bootstrap 5 Template Colors') {
+    foreach ($title in 'Bootstrap 5 Plugin Template Settings', 'Bootstrap 5 Plugin Template Colors') {
         $n = Invoke-Sql "SELECT COUNT(*) FROM configuration c JOIN configuration_group g USING (configuration_group_id) WHERE g.configuration_group_title='$title' AND c.configuration_key LIKE 'BS5T\_%'"
         "  ${title}: $n rows"
         if ([int]$n -eq 0) { $failures += "no rows in '$title'" }

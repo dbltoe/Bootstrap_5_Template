@@ -1,6 +1,6 @@
 <?php
 /**
- * palette.php -- the Bootstrap 5 Template's color schemes, checked before they ship.
+ * palette.php -- the Bootstrap 5 Plugin Template's color schemes, checked before they ship.
  *
  *   php tools/palette.php                 check every scheme, print failures
  *   php tools/palette.php --scheme=red    check one scheme

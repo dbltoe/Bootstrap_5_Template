@@ -1,5 +1,5 @@
 // -----
-// Bootstrap 5 Template -- Bootstrap 4 compatibility layer (behavior).
+// Bootstrap 5 Plugin Template -- Bootstrap 4 compatibility layer (behavior).
 //
 // The template's own markup is native Bootstrap 5. Storefront plugins written for the
 // Bootstrap 4 ZCA template (One-Page Checkout, payment modules ...) still emit

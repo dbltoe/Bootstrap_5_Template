@@ -2,7 +2,7 @@ DRAFT -- Plugins Library submissions are on hold (John, 2026-09-13) until the ID
 
 ---
 
-**Name:** Bootstrap 5 Template
+**Name:** Bootstrap 5 Plugin Template
 
 **Short description:** A responsive Bootstrap 5.3 storefront template for Zen Cart 3.0.0, installed from Plugin Manager, with an AAA-contrast default palette.
 

@@ -20,7 +20,8 @@ foreach (['pluginVersion', 'pluginName', 'pluginDescription', 'pluginAuthor', 'p
 check("pluginVersion matches the folder ($folder)", $m['pluginVersion'] === $folder);
 check('the manifest names its own folder', strpos($src, "'zc_plugins/Bootstrap5Template/$folder/'") !== false);
 check('pluginAuthor is exactly "My Zen Cart Host (dbltoe)"', $m['pluginAuthor'] === 'My Zen Cart Host (dbltoe)');
-check('pluginName is "Bootstrap 5 Template" and fits plugin_control.name (varchar 64)', $m['pluginName'] === 'Bootstrap 5 Template');
+check('pluginName is "Bootstrap 5 Plugin Template (Version x.y.z)" for this folder and fits plugin_control.name (varchar 64)',
+    $m['pluginName'] === 'Bootstrap 5 Plugin Template (Version ' . ltrim($folder, 'v') . ')' && strlen($m['pluginName']) <= 64);
 check('pluginId is an int (0 until the Library assigns one)', is_int($m['pluginId']));
 check('Zen Cart 3.0.0 only (encapsulated templates are new in 3.0.0)', $m['zcVersions'] === ['v300']);
 check('changelog file exists and mentions this version', is_file($PLUGIN . '/' . $m['changelog'])

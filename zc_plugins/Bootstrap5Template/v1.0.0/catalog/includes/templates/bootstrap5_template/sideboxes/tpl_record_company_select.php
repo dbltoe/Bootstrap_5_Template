@@ -7,7 +7,7 @@
  * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: lat9 2022 Jul 05 Modified in v1.5.8-alpha $
  *
- * Bootstrap 5 Template: core's template_default file, with Bootstrap 5's visually-hidden
+ * Bootstrap 5 Plugin Template: core's template_default file, with Bootstrap 5's visually-hidden
  * in place of the Bootstrap 4 sr-only class.
  */
 $content = '';

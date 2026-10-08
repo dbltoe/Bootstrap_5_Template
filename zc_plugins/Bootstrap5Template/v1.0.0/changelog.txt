@@ -1,4 +1,4 @@
-Bootstrap 5 Template -- changelog
+Bootstrap 5 Plugin Template -- changelog
 =================================
 
 v1.0.0

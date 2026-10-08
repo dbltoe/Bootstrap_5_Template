@@ -7,7 +7,7 @@
  * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: DrByte 2024 Jan 31 Modified in v2.0.0-beta1 $
  *
- * Bootstrap 5 Template: core's template_default file, with Bootstrap 5's visually-hidden
+ * Bootstrap 5 Plugin Template: core's template_default file, with Bootstrap 5's visually-hidden
  * in place of the Bootstrap 4 sr-only class.
  */
 $content = '';

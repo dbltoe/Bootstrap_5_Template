@@ -1,6 +1,6 @@
 # Configuration
 
-## Configuration > Bootstrap 5 Template Settings
+## Configuration > Bootstrap 5 Plugin Template Settings
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -23,7 +23,7 @@
 | Home Slider: "Banner Manager" Group | HomeSlider | The banner group used for the home-page slider. |
 | Home Slider: Image Width / Image Height | 1170! / 400! | Slider image size. |
 
-The read-only **Bootstrap 5 Template Version** shows the installed version.
+The read-only **Bootstrap 5 Plugin Template Version** shows the installed version.
 
 ## Tools > Bootstrap 5 Colors
 

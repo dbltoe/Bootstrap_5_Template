@@ -1,6 +1,6 @@
 <?php
 /**
- * Shared helpers for the Bootstrap 5 Template's release harnesses (tests/*.php).
+ * Shared helpers for the Bootstrap 5 Plugin Template's release harnesses (tests/*.php).
  * No web server, no database: each harness reads the plugin's files and prints
  * "PASS: ..." only when every check held. run_all.ps1 runs them on PHP 8.3-8.5.
  */

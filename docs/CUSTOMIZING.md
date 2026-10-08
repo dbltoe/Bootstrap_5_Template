@@ -17,7 +17,7 @@ zc_plugins/MyStoreTemplate/v1.0.0/catalog/includes/templates/my_store/css/styles
 return [
     'pluginVersion' => 'v1.0.0',
     'pluginName' => 'My Store Template',
-    'pluginDescription' => 'My store\'s changes to the Bootstrap 5 Template.',
+    'pluginDescription' => 'My store\'s changes to the Bootstrap 5 Plugin Template.',
     'pluginAuthor' => 'My Store',
     'pluginId' => 0,
     'zcVersions' => ['v300'],
@@ -33,7 +33,7 @@ return [
 
 `template_info.php` sets `$template_name`, `$template_version`, `$template_author`, `$template_description` and `$template_screenshot`, as in any Zen Cart template.
 
-Install it in Plugin Manager, choose it in Template Selection, and open the Layout Boxes Controller once. Zen Cart 3.0.0 resolves each template file through the inheritance chain, so anything the child doesn't have comes from `bootstrap5_template`. The template recognizes a child through that same chain: its settings, colors, AJAX search and markup all apply, and Plugin Manager won't uninstall the Bootstrap 5 Template while a child of it is in use.
+Install it in Plugin Manager, choose it in Template Selection, and open the Layout Boxes Controller once. Zen Cart 3.0.0 resolves each template file through the inheritance chain, so anything the child doesn't have comes from `bootstrap5_template`. The template recognizes a child through that same chain: its settings, colors, AJAX search and markup all apply, and Plugin Manager won't uninstall the Bootstrap 5 Plugin Template while a child of it is in use.
 
 To change a template file, copy it from `zc_plugins/Bootstrap5Template/v1.0.0/catalog/includes/templates/bootstrap5_template/` to the same relative place under your child's template folder, and edit the copy.
 

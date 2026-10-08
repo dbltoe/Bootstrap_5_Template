@@ -1,6 +1,6 @@
 <?php
 /**
- * palette-data.php -- the Bootstrap 5 Template's color schemes, as data.
+ * palette-data.php -- the Bootstrap 5 Plugin Template's color schemes, as data.
  *
  * Returned to tools/palette.php (checks every scheme, writes the default into the installer)
  * and tools/swatches.php (the side-by-side preview page). Each scheme fills the same set of

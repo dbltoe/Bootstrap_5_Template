@@ -38,7 +38,7 @@ class Bs5tColors
         $sqlGroup =
             "SELECT configuration_group_id
                FROM " . TABLE_CONFIGURATION_GROUP . "
-              WHERE configuration_group_title = 'Bootstrap 5 Template Colors'";
+              WHERE configuration_group_title = 'Bootstrap 5 Plugin Template Colors'";
         $groupID = $this->db->Execute($sqlGroup, 1);
         $this->groupId = ($groupID->EOF) ? null : (int)$groupID->fields['configuration_group_id'];
         if ($this->groupId === null) {
@@ -46,7 +46,7 @@ class Bs5tColors
         }
 
         // -----
-        // The templates this tool edits: the Bootstrap 5 Template and any child template built
+        // The templates this tool edits: the Bootstrap 5 Plugin Template and any child template built
         // on it, found through the inheritance chain -- the same test the storefront uses
         // (bs5t_template_active()). Not the manifests' 'isBootstrap' flag: this template
         // doesn't set it, and lat9's Bootstrap4 package does, so that test listed the wrong

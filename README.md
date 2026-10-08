@@ -1,4 +1,4 @@
-# Bootstrap 5 Template for Zen Cart
+# Bootstrap 5 Plugin Template for Zen Cart
 
 A responsive storefront template for **Zen Cart 3.0.0**, built on **Bootstrap 5.3** and **Font Awesome 7**. It's an encapsulated template: one folder under `zc_plugins/`, installed, upgraded and removed from Plugin Manager, and it never writes outside that folder.
 

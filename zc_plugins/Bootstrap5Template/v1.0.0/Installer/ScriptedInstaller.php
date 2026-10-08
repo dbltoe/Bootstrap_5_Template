@@ -22,7 +22,8 @@ class ScriptedInstaller extends ScriptedInstallBase
         // causes the method to assign the sort-order based on the $cgi
         // value, if created.
         //
-        $cgi = $this->getOrCreateConfigGroupId('Bootstrap 5 Template Settings', 'Bootstrap 5 Template Settings', null);
+        $this->renameLegacyGroups();
+        $cgi = $this->getOrCreateConfigGroupId('Bootstrap 5 Plugin Template Settings', 'Bootstrap 5 Plugin Template Settings', null);
         $this->installTemplateSettings($cgi);
 
         // -----
@@ -54,7 +55,7 @@ class ScriptedInstaller extends ScriptedInstallBase
         ) ?: [];
         foreach ($in_use as $row) {
             if (in_array('bootstrap5_template', $resolver->getTemplateInheritanceChain($row['template_dir']), true)) {
-                $message = 'The Bootstrap 5 Template is still the storefront template (' . $row['template_dir'] . '). '
+                $message = 'The Bootstrap 5 Plugin Template is still the storefront template (' . $row['template_dir'] . '). '
                     . 'Choose another template under Tools &gt; Template Selection, then uninstall.';
                 $this->errorContainer->addError(0, $message, false, $message);
                 return false;
@@ -67,10 +68,27 @@ class ScriptedInstaller extends ScriptedInstallBase
     // Remove everything the install added: the settings group with its keys, every BS5T_
     // key (the colors tool files some under other groups) and both admin menu entries.
     //
+    // -----
+    // The template was called "Bootstrap 5 Template" until 2026-10-08. Groups are looked up by
+    // title, so a store installed under the old name has its groups renamed here instead of
+    // getting a second, empty pair (and the colors tool losing its rows).
+    //
+    protected function renameLegacyGroups(): void
+    {
+        foreach (['Settings', 'Colors'] as $suffix) {
+            $this->executeInstallerSql(
+                "UPDATE " . TABLE_CONFIGURATION_GROUP . "
+                    SET configuration_group_title = 'Bootstrap 5 Plugin Template $suffix',
+                        configuration_group_description = 'Bootstrap 5 Plugin Template $suffix'
+                  WHERE configuration_group_title = 'Bootstrap 5 Template $suffix'"
+            );
+        }
+    }
+
     protected function executeUninstall()
     {
-        $this->deleteConfigurationGroup('Bootstrap 5 Template Settings', true);
-        $this->deleteConfigurationGroup('Bootstrap 5 Template Colors', true);
+        $this->deleteConfigurationGroup('Bootstrap 5 Plugin Template Settings', true);
+        $this->deleteConfigurationGroup('Bootstrap 5 Plugin Template Colors', true);
         $this->executeInstallerSql("DELETE FROM " . TABLE_CONFIGURATION . " WHERE configuration_key LIKE 'BS5T\\_%'");
         zen_deregister_admin_pages(['configBs5Template', 'toolsBs5tColors']);
 
@@ -86,7 +104,7 @@ class ScriptedInstaller extends ScriptedInstallBase
             "INSERT IGNORE INTO " . TABLE_CONFIGURATION . "
                 (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, date_added, sort_order, use_function, set_function)
              VALUES
-                ('Bootstrap 5 Template Version', 'BS5T_BOOTSTRAP_VERSION', '$template_version', 'Displays the template\'s current version.', $cgi, now(), 0, NULL, 'zen_cfg_read_only('),
+                ('Bootstrap 5 Plugin Template Version', 'BS5T_BOOTSTRAP_VERSION', '$template_version', 'Displays the template\'s current version.', $cgi, now(), 0, NULL, 'zen_cfg_read_only('),
 
                 ('Header Container Type', 'BS5T_HEADER_CONTAINER', 'container-fluid', 'Choose the type of <samp>container</samp> used to display the site\'s header. Bootstrap\'s <a href=\"https://getbootstrap.com/docs/5.3/layout/containers/\" target=\"_blank\" rel=\"noreferrer noopener\">containers documentation</a> explains the difference between the two types.', $cgi, now(), 100, NULL, 'zen_cfg_select_option([\'container-fluid\', \'container\',],'),
 
@@ -114,13 +132,13 @@ class ScriptedInstaller extends ScriptedInstallBase
 
                 ('<i>Bootstrap Banner Display</i> - Enable Footer Position 3 Carousel Feature', 'BS5T_ACTIVATE_BANNER_SIX_CAROUSEL', 'false', 'Enable the Footer Position 3 Banner Carousel.', $cgi, now(), 218, NULL, 'zen_cfg_select_option([\'true\', \'false\'],'),
 
-                ('Enable <em>Bootstrap</em> Modal Image Popups', 'BS5T_PRODUCT_INFO_SHOW_BOOTSTRAP_MODAL_POPUPS', 'Yes', 'Should the Bootstrap 5 Template display pop-up product images using its <em>modal</em> dialog? If your store uses an image-display plugin (like <b>Zen ColorBox</b>), set this value to <em>No</em>. Default: <b>Yes</b>', $cgi, now(), 300, NULL, 'zen_cfg_select_option([\'No\', \'Yes\'],'),
+                ('Enable <em>Bootstrap</em> Modal Image Popups', 'BS5T_PRODUCT_INFO_SHOW_BOOTSTRAP_MODAL_POPUPS', 'Yes', 'Should the Bootstrap 5 Plugin Template display pop-up product images using its <em>modal</em> dialog? If your store uses an image-display plugin (like <b>Zen ColorBox</b>), set this value to <em>No</em>. Default: <b>Yes</b>', $cgi, now(), 300, NULL, 'zen_cfg_select_option([\'No\', \'Yes\'],'),
 
                 ('Use Bootstrap Additional Image Carousel', 'BS5T_PRODUCT_INFO_SHOW_BOOTSTRAP_MODAL_SLIDE', '0', 'Default is <b>0</b>, Opens images in an individual modal, <b>1</b> opens images in a single modal with carousel.', $cgi, now(), 301, NULL, 'zen_cfg_select_option([\'0\', \'1\'],'),
 
-                ('Display the Manufacturer Box on Product Pages', 'BS5T_PRODUCT_INFO_SHOW_MANUFACTURER_BOX', '1', 'Used by the Bootstrap 5 Template. Default is <b>1</b>, Displays on Info Page, <b>0</b> Does not Display.', $cgi, now(), 302, NULL, 'zen_cfg_select_option([\'0\', \'1\'],'),
+                ('Display the Manufacturer Box on Product Pages', 'BS5T_PRODUCT_INFO_SHOW_MANUFACTURER_BOX', '1', 'Used by the Bootstrap 5 Plugin Template. Default is <b>1</b>, Displays on Info Page, <b>0</b> Does not Display.', $cgi, now(), 302, NULL, 'zen_cfg_select_option([\'0\', \'1\'],'),
 
-                ('Display the Notifications Box on Product Pages', 'BS5T_PRODUCT_INFO_SHOW_NOTIFICATIONS_BOX', '1', 'Used by the Bootstrap 5 Template. Default is <b>1</b>, Displays on Info Page, <b>0</b> Does not Display.', $cgi, now(), 303, NULL, 'zen_cfg_select_option([\'0\', \'1\'],'),
+                ('Display the Notifications Box on Product Pages', 'BS5T_PRODUCT_INFO_SHOW_NOTIFICATIONS_BOX', '1', 'Used by the Bootstrap 5 Plugin Template. Default is <b>1</b>, Displays on Info Page, <b>0</b> Does not Display.', $cgi, now(), 303, NULL, 'zen_cfg_select_option([\'0\', \'1\'],'),
 
                 ('Product Info Pricing Location', 'BS5T_PRICING_LOCATION', 'Both', 'When a product has attributes, where should a product\'s pricing be displayed relative to the attributes\' display? Default: <samp>Both</samp>.', $cgi, now(), 400, NULL, 'zen_cfg_select_option([\'Both\', \'Above Only\', \'Below Only\'],'),
 
@@ -969,7 +987,7 @@ class ScriptedInstaller extends ScriptedInstallBase
         // -----
         // Determine the configuration-group-id for the template's color settings.
         //
-        $cgi = $this->getOrCreateConfigGroupId('Bootstrap 5 Template Colors', 'Bootstrap 5 Template Colors', null);
+        $cgi = $this->getOrCreateConfigGroupId('Bootstrap 5 Plugin Template Colors', 'Bootstrap 5 Plugin Template Colors', null);
         $this->executeInstallerSql(
             "UPDATE " . TABLE_CONFIGURATION_GROUP . "
                 SET visible = 0
@@ -983,7 +1001,7 @@ class ScriptedInstaller extends ScriptedInstallBase
         // then any colors added on or after v3.5.2 will be added with a 'not-set' value to enable a
         // site to choose the best color for their store's color-scheme prior to use on the storefront.
         //
-        // Bootstrap 5 Template: every color starts at its palette default (tools/palette.php
+        // Bootstrap 5 Plugin Template: every color starts at its palette default (tools/palette.php
         // checks them against WCAG AAA). The forked template's "newly-added colors start as
         // not-set on an upgrade" rule served its own v3.x upgrade history, which this package
         // does not have; its 'added' / 'set_default' entries are inert here.

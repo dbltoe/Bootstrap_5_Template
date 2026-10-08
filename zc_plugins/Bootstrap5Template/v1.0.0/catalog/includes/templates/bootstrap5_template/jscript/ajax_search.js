@@ -1,5 +1,5 @@
 // -----
-// As-you-type product search for the Bootstrap 5 Template (no jQuery).
+// As-you-type product search for the Bootstrap 5 Plugin Template (no jQuery).
 //
 // The modal (modalboxes/tpl_ajax_search.php) holds a real GET form to the search-results
 // page: Enter submits it natively, so this script only adds the live results. Based on

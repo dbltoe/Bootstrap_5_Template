@@ -1,6 +1,6 @@
 <?php
 /**
- * Bootstrap 5 Template -- admin-side observer (auto-loaded by name: zcObserver + Bootstrap5TemplateAdmin).
+ * Bootstrap 5 Plugin Template -- admin-side observer (auto-loaded by name: zcObserver + Bootstrap5TemplateAdmin).
  *
  * Forked from lat9's ZCA Bootstrap template (Copyright 2026 lat9, https://vinosdefrutastropicales.com).
  *
@@ -95,7 +95,7 @@ class zcObserverBootstrap5TemplateAdmin
 
         $logfile_name = DIR_FS_LOGS . '/bootstrap5_template_settings_' . date('YmdHis') . '.log';
         $logfile_data =
-            'The Bootstrap 5 Template was selected on ' . date('Y-m-d H:i:s') . ' (as ' . $templateKey . ') and some of the store\'s settings '
+            'The Bootstrap 5 Plugin Template was selected on ' . date('Y-m-d H:i:s') . ' (as ' . $templateKey . ') and some of the store\'s settings '
             . 'differ from those the template is designed around. To apply the recommended values, paste the following SQL into '
             . 'Tools > Install SQL Patches:' . PHP_EOL . PHP_EOL . $sql_update;
         error_log($logfile_data, 3, $logfile_name);

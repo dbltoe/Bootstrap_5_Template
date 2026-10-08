@@ -3,7 +3,7 @@
 // -----
 // Part of the AJAX Search (for Bootstrap template) by lat9.
 //
-// Bootstrap 5 Template: only the unminified script ships. The fork's ajax_search.min.js
+// Bootstrap 5 Plugin Template: only the unminified script ships. The fork's ajax_search.min.js
 // had fallen behind its source (it predated the debounced search) while the default
 // setting served it, so a second copy is a liability; gzipped, the source is ~2.5 KB.
 //

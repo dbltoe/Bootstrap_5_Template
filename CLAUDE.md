@@ -1,4 +1,4 @@
-# Bootstrap 5 Template (zc_plugins/Bootstrap5Template) — project state
+# Bootstrap 5 Plugin Template (zc_plugins/Bootstrap5Template) — project state
 
 Encapsulated storefront template for **Zen Cart 3.0.0** on Bootstrap 5.3.8 / Font Awesome 7.3.1
 (jQuery 3.7.1 kept for core + storefront plugins). Free template; a Pro add-on is planned.
@@ -37,7 +37,7 @@ ZC 3.0.0 runs EVERY installed plugin's auto_loaders/functions/observers whatever
 So nothing may collide with lat9's Bootstrap4 when both are installed:
 - functions `bs5t_*`, classes `Bs5t*`/`bs5t_*`, config keys `BS5T_*` (incl. former `BS4_*`,
   `SET_COLUMN_*_LAYOUT`, `PRODUCT_INFO_SHOW_*`), admin pages `configBs5Template`/`toolsBs5tColors`,
-  CSS vars `--bs5t_*`, config GROUPS "Bootstrap 5 Template Settings" / "Bootstrap 5 Template Colors"
+  CSS vars `--bs5t_*`, config GROUPS "Bootstrap 5 Plugin Template Settings" / "Bootstrap 5 Plugin Template Colors"
   (groups are looked up BY TITLE — sharing lat9's "ZCA Bootstrap Colors" mixed both packages' rows),
   AJAX handler `zcAjaxBs5tSearch` (act=ajaxBs5tSearch). lat9's AJAX notifier names are kept on purpose.
 - Activity check `bs5t_template_active()` walks the template inheritance chain for OUR key.

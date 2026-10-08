@@ -8,7 +8,7 @@
  * @license https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  * @version $Id: Scott Wilson 2024 Mar 09 Modified in v2.0.0-rc2 $
  *
- * Bootstrap 5 Template: core's module, with Bootstrap 5's visually-hidden in place of
+ * Bootstrap 5 Plugin Template: core's module, with Bootstrap 5's visually-hidden in place of
  * the Bootstrap 4 sr-only class on the label.
  */
 if (!defined('IS_ADMIN_FLAG')) {

@@ -1,8 +1,8 @@
-Thread: NOT CREATED YET. Suggested title "Bootstrap 5 Template [Support Thread]", in the forum's Addon Templates section. John creates it; then put the opening post's permalink (`/threads/N?page=1#post-M`) into manifest.php (`$bs5tForumUrl`), readme.html's support section and README.md, rebuild the package, and re-run tests/run_all.ps1.
+Thread: NOT CREATED YET. Suggested title "Bootstrap 5 Plugin Template [Support Thread]", in the forum's Addon Templates section. John creates it; then put the opening post's permalink (`/threads/N?page=1#post-M`) into manifest.php (`$bs5tForumUrl`), readme.html's support section and README.md, rebuild the package, and re-run tests/run_all.ps1.
 
 ---
 
-**Bootstrap 5 Template for Zen Cart 3.0.0**
+**Bootstrap 5 Plugin Template for Zen Cart 3.0.0**
 
 A responsive storefront template built on **Bootstrap 5.3** and **Font Awesome 7**, as an encapsulated template: one folder under `zc_plugins/`, installed, upgraded and removed from Plugin Manager, and it never writes a file outside that folder.
 

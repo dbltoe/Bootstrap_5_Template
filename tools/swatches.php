@@ -58,7 +58,7 @@ ob_start();
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Bootstrap 5 Template Color Schemes</title>
+<title>Bootstrap 5 Plugin Template Color Schemes</title>
 <style>
 :root { --ui-bg: #f4f5f7; --ui-ink: #14181d; --ui-soft: #3d4752; --ui-line: #c3ccd5; --ui-card: #ffffff; }
 * { box-sizing: border-box; }
@@ -179,7 +179,7 @@ section.scheme { background: var(--ui-card); border: 1px solid var(--ui-line); b
 </head>
 <body>
 <div class="wrap">
-<h1>Bootstrap 5 Template Color Schemes</h1>
+<h1>Bootstrap 5 Plugin Template Color Schemes</h1>
 <p class="lead">Nine ready-made schemes for the free template. Each one sets all <?= count($assign) ?> color settings, and every text and background pair the template can show (<?= count($pairs) ?> pairs, at rest and on hover) is checked against WCAG AAA: 7:1 for text, 3:1 for icons and outlines. Hover over the mock stores, or compare the Hover States row under each.</p>
 <ul class="jump">
 <?php foreach ($schemes as $name => $t): ?>
@@ -248,7 +248,7 @@ section.scheme { background: var(--ui-card); border: 1px solid var(--ui-line); b
 </div>
 </section>
 <?php endforeach; ?>
-<p class="lead">Generated from tools/palette-data.php in the Bootstrap 5 Template repository; the same data the colors tool will load.</p>
+<p class="lead">Generated from tools/palette-data.php in the Bootstrap 5 Plugin Template repository; the same data the colors tool will load.</p>
 </div>
 </body>
 </html>

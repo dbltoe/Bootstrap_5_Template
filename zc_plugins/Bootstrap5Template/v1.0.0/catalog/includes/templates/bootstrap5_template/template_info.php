@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Information File -- Bootstrap 5 Template.
+ * Template Information File -- Bootstrap 5 Plugin Template.
  *
  * Forked from the ZCA Bootstrap template by rbarbour (zcadditions.com), lat9
  * (vinosdefrutastropicales.com) and drbyte (zen-cart.com).
