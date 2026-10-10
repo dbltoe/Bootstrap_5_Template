@@ -193,7 +193,7 @@ switch ($action) {
     <!-- header_eof //-->
 
     <!-- body //-->
-    <div id="bs5tColors" class="container-fluid">
+    <main id="bs5tColors" class="container-fluid">
         <h1><?= HEADING_TITLE ?> <small><b>(v<?= zen_config('BS5T_BOOTSTRAP_COLORS_VERSION') ?>)</b></small></h1>
         <p class="text-center h4" style="line-height: 1.5"><?= sprintf(HEADING_SUBTITLE, '<em>' . $template_info[$selected_template]['name'] . '</em>') ?></p>
 
@@ -406,7 +406,7 @@ foreach ($configuration as $item) {
 ?>
         <div class="row dataTableRow row-hover align-items-center mt-1 py-2">
             <div class="col-sm-4 bc-title">
-                <?= $item['configuration_title'] ?>
+                <span id="ctitle-<?= $cID ?>"><?= $item['configuration_title'] ?></span>
 <?php
     if (!empty(zen_config('ADMIN_CONFIGURATION_KEY_ON'))) {
 ?>
@@ -441,7 +441,7 @@ foreach ($configuration as $item) {
     }
 ?>
                 <div class="col-sm-4 text-center">
-                    <?= zen_draw_input_field("colors[$cID]", $cfgValueColor, 'class="form-control color-val" data-cid="' . $cID . '" data-color-format="hex" size="8" ' . $disabled) ?>
+                    <?= zen_draw_input_field("colors[$cID]", $cfgValueColor, 'class="form-control color-val" data-cid="' . $cID . '" data-color-format="hex" size="8" aria-labelledby="ctitle-' . $cID . '" ' . $disabled) ?>
                 </div>
                 <div class="col-sm-<?= $default_column_width ?> col-md-4">
                     <div class="row px-2"><small class="text-muted">
@@ -487,7 +487,7 @@ foreach ($configuration as $item) {
             <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> <?= BUTTON_SAVE_ALL ?></button>
         </div>
         <?= '</form>' ?>
-    </div>
+    </main>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tinycolor/1.6.0/tinycolor.min.js" integrity="sha512-AvCfbOQzCVi2ctVWF4m89jLwTn/zVPJuS7rhiKyY3zqyCdbPqtvNa0I628GJqPytbowfFjkAGOpq85E5kQc40Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="<?= $zca_bootstrap_colors_path ?>includes/javascript/colorpicker.js?v380"></script>
     <script>
@@ -496,6 +496,13 @@ foreach ($configuration as $item) {
             placement: 'bottom',
             hsvpanel: true,
             previewformat: 'hex',
+            // Don't paint each field in its own color: black or white text on a mid-tone
+            // field can't reach 7:1 (6.04:1 at best on #8a5800). The swatches beside each
+            // field show the colors; the field stays dark text on white.
+            previewontriggerelement: false,
+            // Its default makes each field read-only until a second click (to keep a phone's
+            // keyboard closed), which also blocks typing a hex value; keep the fields editable.
+            preventtouchkeyboardonshow: false,
             onchange: function(triggerelement, color) {
                 let changedColor = $('input[name="colors['+triggerelement.data('cid')+']"]');
                 if ($('input[name="orig['+triggerelement.data('cid')+']"]').val() === color.tiny.toHexString()) {
@@ -506,6 +513,9 @@ foreach ($configuration as $item) {
                 }
             },
         });
+        // The picker sets tabindex="-1" on every field it controls, which takes all of them out
+        // of the Tab order; text fields are focusable without it.
+        $('.color-val').removeAttr('tabindex');
 
         $('.color-choose').on('change', function(){
             let cID = $(this).data('cid');

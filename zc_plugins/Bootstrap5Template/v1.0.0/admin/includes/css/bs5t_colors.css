@@ -134,3 +134,22 @@
     background-color: #e6e6e6;
     border-color: #3d4752;
 }
+
+/* Links inside text are underlined (not told apart by color alone) and use the AAA blue. */
+#bs5tColors p a,
+#bs5tColors li a {
+    color: #08425d;
+    text-decoration: underline;
+}
+#bs5tColors p a:hover,
+#bs5tColors li a:hover {
+    color: #06324a;
+}
+
+/* Zen Cart's admin menu.css gives every .text-muted 60% opacity and 10px text (meant for its
+   header), which faded this tool's Default / Current / Key lines to about 3:1. Full strength
+   here, at a readable size. */
+#bs5tColors .text-muted {
+    opacity: 1;
+    font-size: 12px;
+}
