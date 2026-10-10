@@ -142,6 +142,23 @@ if (in_array('--apply', $argv, true)) {
         $out .= "        ],\n";
     }
     $out .= "    ];\n\n"
+        . "    // Each setting's role (token) in tools/palette-data.php, and every scheme's value for\n"
+        . "    // each role: the Pro add-on's color builder fills roles from one color, then maps them\n"
+        . "    // onto the settings through ROLES.\n"
+        . "    public const ROLES = [\n";
+    foreach ($installerKeys as $k) {
+        $out .= "        '$k' => '" . $assign[$k] . "',\n";
+    }
+    $out .= "    ];\n\n"
+        . "    public const TOKENS = [\n";
+    foreach ($schemes as $name => $tokens) {
+        $out .= "        '$name' => [";
+        foreach ($tokenNames as $t) {
+            $out .= "'$t' => '" . $tokens[$t] . "', ";
+        }
+        $out = rtrim($out, ', ') . "],\n";
+    }
+    $out .= "    ];\n\n"
         . "    // [text or foreground key, background key, minimum contrast ratio]: 7 for text\n"
         . "    // (WCAG AAA), 3 for icons, borders and the navbar's extra button against the bar.\n"
         . "    public const PAIRS = [\n";
