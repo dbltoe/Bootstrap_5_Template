@@ -1,0 +1,10 @@
+# Shipped files use LF line endings on every checkout, whatever core.autocrlf says,
+# so the package built from a checkout matches the one built before it.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff2 binary
+*.zip binary
