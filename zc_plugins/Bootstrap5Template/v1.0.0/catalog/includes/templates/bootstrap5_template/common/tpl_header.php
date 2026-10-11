@@ -67,6 +67,12 @@ if ($_SESSION['cart']->count_contents() > 0) {
 }
 
 require $template->get_template_dir('tpl_offcanvas_menu.php', DIR_WS_TEMPLATE, $current_page_base, 'common') . '/tpl_offcanvas_menu.php';
+
+// -----
+// Where an add-on can add items to the navigation bar (the Pro add-on's category mega-menu);
+// an observer echoes <li class="nav-item"> elements.
+//
+$zco_notifier->notify('NOTIFY_BS5T_NAVBAR_ITEMS');
 ?>
                     </ul>
 <?php
