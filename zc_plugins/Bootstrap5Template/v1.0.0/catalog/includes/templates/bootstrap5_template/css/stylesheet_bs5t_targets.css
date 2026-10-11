@@ -164,3 +164,10 @@ a:has(> svg:only-child) {
 .breadcrumb a {
     text-align: center;
 }
+
+/* Focus not obscured (WCAG 2.4.11 / 2.4.12): the navbar is fixed to the top (60px), so when
+   the keyboard moves focus to an element near the top of the window the browser would scroll
+   it underneath. Scrolling leaves room for the bar instead. */
+html {
+    scroll-padding-top: 4.5rem;
+}
