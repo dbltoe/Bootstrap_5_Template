@@ -136,6 +136,7 @@ a:has(> svg:only-child) {
 
 /* Stand-alone links: product names and images in center boxes and carousels. */
 .centerBoxContents a:not(.btn),
+.centerBoxContentsListing a:not(.btn),   /* listing cards (grid layout): "... more info" was 24px */
 .carousel-grid a:not(.btn) {
     display: flex;
     align-items: center;

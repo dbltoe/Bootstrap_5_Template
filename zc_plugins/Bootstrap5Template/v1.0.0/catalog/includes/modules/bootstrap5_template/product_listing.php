@@ -24,6 +24,13 @@ $error_categories = false;
 $show_submit = zen_run_normal();
 
 $columns_per_row = (int)zen_config('PRODUCT_LISTING_COLUMNS_PER_ROW', 1);
+
+// -----
+// Lets an add-on change the layout for this visitor (the Pro add-on's Grid / List switch):
+// observers receive $columns_per_row by reference; 1 lays the products out in rows, 0 is fluid.
+//
+$zco_notifier->notify('NOTIFY_BS5T_PRODUCT_LISTING_COLUMNS', [], $columns_per_row);
+
 $product_listing_layout_style = (int)$columns_per_row > 1 ? 'columns' : 'table';
 if (empty($columns_per_row)) {
     $product_listing_layout_style = 'fluid';

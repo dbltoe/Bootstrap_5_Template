@@ -32,6 +32,11 @@ switch ($tplSetting->BS5T_FLOAT_ADD_SELECTED) {
 ?>
 <div id="productsListing" class="listingCenterColumn">
 <?php
+// -----
+// Where an add-on can put controls above the products (the Pro add-on's Grid / List switch).
+//
+$zco_notifier->notify('NOTIFY_BS5T_PRODUCT_LISTING_TOOLBAR', $product_listing_layout_style);
+
 if ($show_top_submit_button === true) {
 ?>
     <div id="productsListing-btn-toolbarTop" class="btn-toolbar justify-content-end my-3" role="toolbar">
