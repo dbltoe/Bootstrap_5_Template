@@ -14,7 +14,8 @@
 .btn-sm {
     --bs-btn-padding-y: .65625rem;  /* .875rem text: 21 + 21 + 2 = 44 */
 }
-.btn-close {
+.btn-close,
+.modal-header .btn-close {   /* Bootstrap's own .modal-header rule outranked the first (32px) */
     padding: calc((44px - 1em) / 2);
 }
 .navbar-toggler {
