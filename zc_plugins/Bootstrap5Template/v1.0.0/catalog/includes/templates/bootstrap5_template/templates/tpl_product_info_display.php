@@ -307,6 +307,13 @@ if (zen_config('CUSTOMERS_APPROVAL') === '3' && TEXT_LOGIN_FOR_PRICE_BUTTON_REPL
             <!--eof Add to Cart Box-->
         </div>
     </div>
+<?php
+// -----
+// Where an add-on can add a block under the product's main area (the Pro add-on's product
+// tabs); observers receive the page's id prefix, e.g. 'productInfo'.
+//
+$zco_notifier->notify('NOTIFY_BS5T_PRODUCT_INFO_AFTER_MAIN', $html_id_prefix);
+?>
 
     <div id="<?= $html_id_prefix ?>-moduledDisplayRow" class="row">
 <?php
