@@ -87,3 +87,5 @@ admin/includes/classes/Bs5tColors.php
 admin/includes/languages/english/lang.bs5t_colors.php
 catalog/includes/templates/bootstrap5_template/templates/tpl_modules_product_listing.php
 catalog/includes/templates/bootstrap5_template/common/tpl_header.php
+catalog/includes/templates/bootstrap5_template/templates/tpl_index_slider.php
+catalog/includes/templates/bootstrap5_template/sideboxes/tpl_shopping_cart.php

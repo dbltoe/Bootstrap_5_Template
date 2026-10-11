@@ -46,7 +46,7 @@ if ($_SESSION['cart']->count_contents() > 0) {
 if (zen_is_logged_in() && !zen_in_guest_checkout()) {
     $gv_query = "SELECT amount
                  FROM " . TABLE_COUPON_GV_CUSTOMER . "
-                 WHERE customer_id = " . $_SESSION['customer_id'];
+                 WHERE customer_id = " . (int)$_SESSION['customer_id'];
     $gv_result = $db->Execute($gv_query);
 
     if (!$gv_result->EOF && $gv_result->fields['amount'] > 0 ) {

@@ -77,6 +77,135 @@ report('every printed superglobal is cast, escaped, or one core prints the same 
 
 section('SQL');
 report('no bare table name after FROM / JOIN / INTO / UPDATE', bs5t_hits($php, '~\b(FROM|JOIN|INTO|(?<!KEY )UPDATE)\s+(?!"\s*\.|TABLE_|"\s*$|\$)[a-z_]{3,}\b(?!\s*\()~'));
+/**
+ * The values inside each ->Execute(...) / executeInstallerSql(...) call, read from PHP's own
+ * tokens: every expression joined on with "." and every variable inside a "..." string.
+ * Fixed text and TABLE_ constants are left out. (The same reader as Pro's security scan.)
+ */
+function sql_values(string $code): array
+{
+    $tokens = token_get_all($code);
+    $values = [];
+    $n = count($tokens);
+    for ($i = 0; $i < $n; $i++) {
+        $t = $tokens[$i];
+        if (!is_array($t) || $t[0] !== T_STRING || !in_array($t[1], ['Execute', 'executeInstallerSql'], true)
+            || ($tokens[$i + 1] ?? null) !== '(') {
+            continue;
+        }
+        $depth = 0;
+        $expr = '';
+        $inString = false;
+        $flush = static function () use (&$expr, &$values) {
+            $e = trim(preg_replace('~\s+~', ' ', $expr));
+            if ($e !== '' && preg_match('~^TABLE_[A-Z_]+$~', $e) !== 1) {
+                $values[] = $e;
+            }
+            $expr = '';
+        };
+        for ($j = $i + 1; $j < $n; $j++) {
+            $u = $tokens[$j];
+            $s = is_array($u) ? $u[1] : $u;
+            if ($u === '"') {
+                $inString = !$inString;
+                continue;
+            }
+            if ($inString) {
+                if (is_array($u) && $u[0] === T_VARIABLE) {
+                    $values[] = $s;
+                }
+                continue;
+            }
+            if ($s === '(' || $s === '[') {
+                $depth++;
+                if ($depth === 1) {
+                    continue;
+                }
+            } elseif ($s === ')' || $s === ']') {
+                $depth--;
+                if ($depth === 0) {
+                    $flush();
+                    break;
+                }
+            }
+            if ($depth === 1 && ($s === '.' || $s === ',')) {
+                $flush();
+                continue;
+            }
+            if (is_array($u) && $u[0] === T_CONSTANT_ENCAPSED_STRING && $depth === 1) {
+                continue;
+            }
+            $expr .= $s;
+        }
+    }
+    return $values;
+}
+$inSql = [];
+foreach ($php as $p) {
+    foreach (array_unique(sql_values(bs5t_code($p))) as $v) {
+        $inSql[] = bs5t_rel($p) . '  ' . $v;
+    }
+}
+// Each value traced to its source by hand (2026-10-11). A query variable ($sql, $..._query) was
+// read where it is built: every visitor value in it is cast, bound as an integer or escaped.
+report('every value put into SQL is one of the reviewed ones (' . count($inSql) . ' values)', accept($inSql, [
+    'admin/bs5t_colors.php  $gID' => '(int) from Bs5tColors::getGroupId()',
+    'Bs5tColors.php  $cID' => 'cast with (int) before use',
+    'Bs5tColors.php  $key' => 'zen_db_input()',
+    'Bs5tColors.php  $value' => 'zen_db_input()',
+    'Bs5tColors.php  $sqlGroup' => 'a fixed query of a literal group title',
+    'Bs5tColors.php  $this' => 'the $this->db->Execute($sqlGroup, 1) call itself: 1 is the cache flag',
+    'Bs5tColors.php  1' => 'the cache flag',
+    'Bs5tColors.php  zen_db_input($color)' => 'escaped',
+    'zcAjaxBs5tSearch.php  $select_clause' => 'a fixed column list',
+    'zcAjaxBs5tSearch.php  $from_clause' => 'fixed joins, language cast',
+    'zcAjaxBs5tSearch.php  $where_clause' => 'keywords through core\'s zen_build_keyword_where_clause(), which escapes them as core\'s search does',
+    'zcAjaxBs5tSearch.php  $order_by_clause' => 'a fixed ORDER BY',
+    'zcAjaxBs5tSearch.php  $limit_clause' => 'max(1, (int)...)',
+    'bs5t_split_page_results.php  $count_query' => 'core\'s split-page class, rewritten from the listing query it was given',
+    'bs5t_functions.php  $current_country_id' => 'a zone_country_id read from the database',
+    'attributes.php  $sql' => 'products_id and language bound as integers (bindVars)',
+    'categories_tabs.php  $categories_tab_query' => 'TOPMOST_CATEGORY_PARENT_ID and language cast',
+    'manufacturer_info.php  $manufacturer_info_sidebox_query' => 'products_id and language cast',
+    'product_notifications.php  $check_query' => 'products_id and customer_id cast',
+    'upcoming_products.php  $expected_query' => 'product ids are array keys from zen_get_categories_products_list(); language and limit cast',
+    'product_listing.php  $listing_split->sql_query' => 'core\'s listing query (index_filters), same as core',
+    'header_php_product_reviews_bs5_template.php  $reviews_split->sql_query' => 'built with products_id and language cast, as core',
+    'tpl_reviews_default.php  $reviews_split->sql_query' => 'built with language cast, as core',
+    'search_header.php  $template_dir' => 'core\'s active template name from template_select, used the same way by core',
+    'tpl_offcanvas_menu.php  $template_dir' => 'core\'s active template name, as above',
+    'tpl_offcanvas_menu.php  $display_limit' => 'core\'s zen_get_new_date_range()',
+    'tpl_offcanvas_menu.php  $sql' => 'EZ-Pages query with language cast',
+    'tpl_offcanvas_menu.php  $where_clause' => 'fixed status conditions',
+    "tpl_offcanvas_menu.php  (int)\$_SESSION['languages_id']" => 'cast',
+    'tpl_categories.php  $display_limit' => 'core\'s zen_get_new_date_range()',
+    'tpl_zca_banner_carousel.php  $sql' => 'banner groups from core\'s zen_build_banners_group(), which escapes them',
+    'tpl_attributes_qty_prices.php  $sql' => 'products_id and language cast; options_id read from the database',
+    'tpl_coupon_help.php  $sql' => 'coupon and language bound as integers (bindVars)',
+    "tpl_coupon_help.php  \$next_restriction['category_id']" => 'read from the database',
+    "tpl_coupon_help.php  (int)\$_SESSION['languages_id']" => 'cast',
+    'tpl_shopping_cart.php  $gv_query' => 'customer_id cast (int)',
+    'tpl_index_categories.php  SQL_SHOW_PRODUCT_INFO_CATEGORY' => 'core\'s fixed query constant',
+    'tpl_index_default.php  SQL_SHOW_PRODUCT_INFO_MAIN' => 'core\'s fixed query constant',
+    'tpl_index_product_list.php  $check_for_alpha' => 'core\'s listing query, same as core',
+    'tpl_index_product_list.php  $cPath' => 'core rebuilds $cPath from integers (zen_parse_category_path) before templates run; same line as core',
+    'tpl_index_product_list.php  SQL_SHOW_PRODUCT_INFO_LISTING_BELOW' => 'core\'s fixed query constant',
+    'tpl_index_product_list.php  SQL_SHOW_PRODUCT_INFO_MISSING' => 'core\'s fixed query constant',
+    'tpl_index_slider.php  $bs4_slider_banner_group' => 'admin setting, zen_db_input()d before the queries',
+    'tpl_product_info_noproduct.php  SQL_SHOW_PRODUCT_INFO_MISSING' => 'core\'s fixed query constant',
+    'tpl_shopping_cart_default.php  SQL_SHOW_SHOPPING_CART_EMPTY' => 'core\'s fixed query constant',
+    "tpl_site_map_default.php  (int)\$_SESSION['languages_id']" => 'cast',
+    'ScriptedInstaller.php  $cgi' => 'the group id from core\'s getOrCreateConfigGroupId() (an int parameter)',
+    'ScriptedInstaller.php  $suffix' => 'from the literal list [\'Settings\', \'Colors\']',
+    'ScriptedInstaller.php  $sql' => 'the literal settings INSERT; its version is zen_db_input()d',
+    'ScriptedInstaller.php  $key' => 'keys of the installer\'s own literal arrays',
+    'ScriptedInstaller.php  $sort_order' => 'values of the installer\'s own literal array',
+    'ScriptedInstaller.php  $default_color' => 'a hex color from the generated scheme constants',
+    'ScriptedInstaller.php  $description' => '"Default: " plus that hex color',
+    "ScriptedInstaller.php  \$values['configuration_title']" => 'titles from the installer\'s own literal array',
+    "ScriptedInstaller.php  \$values['sort_order']" => 'sort orders from the installer\'s own literal array',
+    'ScriptedInstaller.php  BS5T_COLORS_CURRENT_VERSION' => 'a constant',
+]));
 report('DB_PREFIX only where it is stripped for the "Install SQL Patches" text', accept(bs5t_hits($php, '~DB_PREFIX~'), [
     'auto.bootstrap5_template_admin.php' => 'builds SQL for an admin to paste into Install SQL Patches, which adds the prefix itself',
 ]));

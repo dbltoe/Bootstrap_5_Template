@@ -14,6 +14,9 @@ $bs4_slider_banner_group = trim((string)$tplSetting->BS5T_SLIDER_BANNER_GROUP);
 if ($bs4_slider_banner_group === '') {
     return;
 }
+// The group name is an admin setting; escaped (as core's banner functions do) so a quote in it
+// can't break the queries below.
+$bs4_slider_banner_group = zen_db_input($bs4_slider_banner_group);
 
 $slider_banner_check = $db->Execute(
     "SELECT b.banners_id
