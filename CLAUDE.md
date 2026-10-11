@@ -131,3 +131,5 @@ Every checkout-flow run buys product 1, and STOCK_LIMITED switches it off when i
 the sweep fails with "product 410" and category/search/manufacturer redirect to the one product
 left. Not a template bug -- top it up: UPDATE products SET products_quantity=1000, products_status=1
 WHERE products_id=1 (sandbox DB, done 2026-10-07 after 24 test orders).
+
+- Security scan re-run 2026-10-11: security_scan.php now traces every SQL value from PHP tokens (56 reviewed, each with its source); hardened tpl_index_slider.php (zen_db_input on the banner group) and tpl_shopping_cart.php ((int) customer_id), both added to tools/hand-edited.txt. ZC PHPStan catalog+admin clean (negative control OK); php-cs-fixer substantive rules: 0 of 219. .gitattributes (eol=lf) added; working copies normalized to LF (git already stored LF); _test300 redeployed, identical.
