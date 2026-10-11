@@ -1,5 +1,7 @@
 # Bootstrap 5 Plugin Template (zc_plugins/Bootstrap5Template) — project state
 
+**PRIVATE UNTIL ZEN CART 3.0.0 IS RELEASED (John 2026-10-11):** free and Pro reachable by no one but us: repos private, _test300 IP-locked in its .htaccess (403 except John's address; /.well-known/ exempt), sandbox on 127.0.0.1 only. No demo, listing, post, Library submission or handed-out zip until John says 3.0.0 is out.
+
 Encapsulated storefront template for **Zen Cart 3.0.0** on Bootstrap 5.3.8 / Font Awesome 7.3.1
 (jQuery 3.7.1 kept for core + storefront plugins). Free template; a Pro add-on is planned.
 Forked from lat9's ZCA Bootstrap, branch `encapsulation`, package `zc_plugins/Bootstrap4/v4.0.0`
