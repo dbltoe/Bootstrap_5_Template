@@ -43,6 +43,11 @@ if ($tplSetting->SHOW_CUSTOMER_GREETING === '1') {
         <?php require $template->get_template_dir('tpl_index_slider.php', DIR_WS_TEMPLATE, $current_page_base, 'templates') . '/tpl_index_slider.php'; ?>
     </div>
 <?php
+// -----
+// Home-page sections an add-on prints under the slider (Bootstrap 5 Plugin Template Pro: the
+// trust strip, category tiles and promo banners).
+//
+$zco_notifier->notify('NOTIFY_BS5T_HOME_AFTER_SLIDER');
 if (in_array($tplSetting->DEFINE_MAIN_PAGE_STATUS, ['1', '2'], true)) {
 /**
  * get the Define Main Page Text
