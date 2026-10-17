@@ -136,8 +136,7 @@ foreach ($texts as $label => $body) {
     }
     check("$label uses American spelling" . ($hits ? ': ' . implode(', ', $hits) : ''), $hits === []);
 }
-check('LICENSE points at the GNU text only', strpos($texts['LICENSE'], 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt') !== false
-    && strpos($texts['LICENSE'], 'zen-cart.com/license') === false);
+check('LICENSE is the complete GPL v2 text, the canonical gnu.org copy (Zen Cart wants the full license shipped)', md5(str_replace(chr(13), '', $texts['LICENSE'])) === '570a9b3749dd0463a1778803b12a6dce');
 check('CHANGELOG.md has this version', strpos($texts['CHANGELOG.md'], "## [$bare]") !== false);
 
 section('the release package');
