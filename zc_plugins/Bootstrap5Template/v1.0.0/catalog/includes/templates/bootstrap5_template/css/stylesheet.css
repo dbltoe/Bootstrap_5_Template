@@ -45,6 +45,13 @@ img {
     z-index: 1;
 }
 
+/* Side padding for the main navigation bar. Bootstrap 4 gave .navbar 1rem; Bootstrap 5 gives it
+   none and expects a .container inside, so the first item (a store name, the Trademark plugin's
+   mark) and the toggler sat against the bar's edges. */
+#navMain .navbar {
+    --bs-navbar-padding-x: 1rem;
+}
+
 /* set height of scrollable area in mobile menu */
 div#navbarSupportedContent {
     max-height:90vh;
