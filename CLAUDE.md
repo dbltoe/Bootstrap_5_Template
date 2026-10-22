@@ -1,6 +1,7 @@
 # Bootstrap 5 Plugin Template (zc_plugins/Bootstrap5Template) — project state
 
 **PRIVATE UNTIL ZEN CART 3.0.0 IS RELEASED (John 2026-10-11):** free and Pro reachable by no one but us: repos private, _test300 IP-locked in its .htaccess (403 except John's address; /.well-known/ exempt), sandbox on 127.0.0.1 only. No demo, listing, post, Library submission or handed-out zip until John says 3.0.0 is out.
+**RELEASED ON GITHUB 2026-10-22 (still PRIVATE; John: "update the free Bootstrap 5 on GitHub too"):** tag v1.0.0 on 05794fa, GitHub release v1.0.0 (Latest) with bootstrap5_template_v1.0.0.zip sha256 3693e782... (run_all ALL GREEN 3 x 4; CHANGELOG/changelog.txt brought up to date first). RRSA runs exactly these files (live since 2026-10-22). Pro v1.0.0 released the same day. The next change needs a version bump (v1.0.1 folder); no listing, post or Library until ZC 3.0.0.
 
 Encapsulated storefront template for **Zen Cart 3.0.0** on Bootstrap 5.3.8 / Font Awesome 7.3.1
 (jQuery 3.7.1 kept for core + storefront plugins). Free template; a Pro add-on is planned.
