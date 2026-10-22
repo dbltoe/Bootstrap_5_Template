@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.0] - 2026-10-07
+## [1.0.0] - 2026-10-22
 
 First release.
 
@@ -14,4 +14,8 @@ First release.
 - A Bootstrap 4 compatibility layer (styles plus a `data-toggle` bridge and bare `.modal()` shim) for markup from plugins and core modules.
 - Admin: Configuration > Bootstrap 5 Plugin Template Settings and Tools > Bootstrap 5 Colors. Selecting the template in Template Selection reports Zen Cart settings that differ from the template's recommendations and writes the SQL to apply them; nothing is changed automatically.
 - Install never writes outside `zc_plugins/`; uninstall removes every setting and both admin pages, and is refused while the template or a child of it is in use.
+- Hooks for add-ons: `NOTIFY_BS5T_PRODUCT_LISTING_COLUMNS` and `NOTIFY_BS5T_PRODUCT_LISTING_TOOLBAR` (a listing's layout and a place above its products), `NOTIFY_BS5T_NAVBAR_ITEMS` (extra navbar items), `NOTIFY_BS5T_PRODUCT_INFO_AFTER_MAIN` (product page) and `NOTIFY_BS5T_HOME_AFTER_SLIDER` (home page, below the slider). The color roles and each scheme's role values are published for add-ons that build palettes.
+- Accessibility: 44px targets for listing-card links and dialog close buttons (search, image, quantity discounts); the fixed navbar leaves room so keyboard focus never lands under it; the colors tool has a landmark, labels, readable text and keyboard access; the readme meets AAA contrast.
+- The main navigation bar gets back Bootstrap 4's 1rem side padding (Bootstrap 5 gives `.navbar` none), so a store name or logo mark and the menu button no longer touch the bar's edges.
+- Hardening: the home slider's banner group is escaped and the cart sidebox's gift-voucher query casts the customer id.
 - Fixed from the forked code: `site_map` and `page_not_found` fatals; a stale minified AJAX search script served by default; colors never applied (CSS variable names); navbar dropdown text losing contrast; the best-sellers carousel's stray text; the recommended-settings check never running on 3.0.0; the colors tool failing without the original package installed.
