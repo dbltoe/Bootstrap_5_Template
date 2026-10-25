@@ -5,6 +5,7 @@
 - A smaller type scale, each size the smallest that still meets accessibility: page headings h1 28px (Bootstrap's own smaller size on narrow screens), h2 24px, h3 20px, h4 and h5 18px, h6 16px, where Bootstrap 5 uses 40/32/28/24/20/16px. Box and card headings are 20px, including card headers marked up as h1/h2. Body text, links, menus, buttons and prices are unchanged at 1rem, and badges (the Categories box's item counts) go from 12px to 14px, so no text is under 0.875rem. Everything stays in rem for browser text size and zoom, no heading grows at any width, and every heading under 24px keeps 7:1 (WCAG AAA) contrast in light and dark mode.
 - A side column with no sideboxes switched on in Layout Boxes Controller is no longer drawn as empty space; the center column takes its width (GitHub #3).
 - The product listing's Price heading sets its width (the Price Column Width setting) as CSS; the `width` attribute on `<th>` is obsolete HTML (GitHub #2).
+- The product description runs full width below the picture and the price/options/cart column instead of down the left half, so a long description no longer leaves empty space beside it (GitHub #5). The Pro add-on's Product Tabs still gather it as before.
 
 ## [1.0.0] - 2026-10-22
 

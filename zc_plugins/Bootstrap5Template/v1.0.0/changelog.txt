@@ -11,6 +11,8 @@ Unreleased
   empty space; the center column takes its width.
 - The listing's Price heading width is set with CSS instead of the
   obsolete width attribute.
+- The product description runs full width below the picture and the
+  price/options/cart column, so a long one leaves no empty space.
 
 v1.0.0
 ------

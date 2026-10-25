@@ -96,18 +96,6 @@ if ($tplSetting->BS5T_PRODUCT_INFO_SHOW_BOOTSTRAP_MODAL_POPUPS === 'Yes' && $tpl
             </div>
             <!--eof Additional Product Images -->
 
-            <!--bof Product description -->
-<?php
-if ($products_description != '') {
-?>
-            <div id="<?= $html_id_prefix ?>-productDescription" class="productDescription mb-3">
-                <?= stripslashes($products_description) ?>
-            </div>
-<?php
-}
-?>
-            <!--eof Product description -->
-
             <!--bof Reviews button and count-->
 <?php
 if ($flag_show_product_info_reviews === '1') {
@@ -307,6 +295,20 @@ if (zen_config('CUSTOMERS_APPROVAL') === '3' && TEXT_LOGIN_FOR_PRICE_BUTTON_REPL
             <!--eof Add to Cart Box-->
         </div>
     </div>
+
+    <!--bof Product description -->
+<?php
+// Full width under the image and the price/options/cart column, so a long description uses the
+// whole page instead of running down one half beside empty space (GitHub #5).
+if ($products_description != '') {
+?>
+    <div id="<?= $html_id_prefix ?>-productDescription" class="productDescription mb-3">
+        <?= stripslashes($products_description) ?>
+    </div>
+<?php
+}
+?>
+    <!--eof Product description -->
 <?php
 // -----
 // Where an add-on can add a block under the product's main area (the Pro add-on's product
