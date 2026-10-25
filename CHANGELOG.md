@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- A smaller type scale, each size the smallest that still meets accessibility: page headings h1 28px (Bootstrap's own smaller size on narrow screens), h2 24px, h3 20px, h4 and h5 18px, h6 16px, where Bootstrap 5 uses 40/32/28/24/20/16px. Box and card headings are 20px, including card headers marked up as h1/h2. Body text, links, menus, buttons and prices are unchanged at 1rem, and badges (the Categories box's item counts) go from 12px to 14px, so no text is under 0.875rem. Everything stays in rem for browser text size and zoom, no heading grows at any width, and every heading under 24px keeps 7:1 (WCAG AAA) contrast in light and dark mode.
+
 ## [1.0.0] - 2026-10-22
 
 First release.

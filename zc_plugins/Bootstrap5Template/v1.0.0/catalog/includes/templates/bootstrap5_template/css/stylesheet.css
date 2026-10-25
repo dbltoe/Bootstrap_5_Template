@@ -52,6 +52,26 @@ img {
     --bs-navbar-padding-x: 1rem;
 }
 
+/* Type scale: each size the smallest that still meets accessibility. WCAG sets no minimum size;
+   the practice is 1rem body text and nothing under 0.875rem, so body text, links, menus, buttons and
+   prices stay as Bootstrap sets them and only the sizes above body text come down from Bootstrap's
+   2.5/2/1.75/1.5/1.25rem. h1 keeps Bootstrap's own smaller size on narrow screens, so no heading grows
+   anywhere. No !important: a store's more specific rules keep their sizes. All in rem, so browser text
+   size and 200% zoom still scale everything (WCAG 1.4.4). Headings under 24px are not "large text",
+   so their colors need 7:1 for AAA, which the template's color pairs already meet. */
+h1, .h1 { font-size: min(1.75rem, calc(1.375rem + 1.5vw)); }
+h2, .h2 { font-size: 1.5rem; }
+h3, .h3 { font-size: 1.25rem; }
+h4, .h4 { font-size: 1.125rem; }
+h5, .h5 { font-size: 1.125rem; }
+h6, .h6 { font-size: 1rem; }
+/* Box and card headings are 20px, including card headers marked up as h1/h2 (Please Choose:, option
+   names, Contact Us), which would otherwise take the 24/28px page-heading size. */
+.leftBoxHeading, .rightBoxHeading, .centerBoxHeading, h2.card-title,
+.card-header.h1, .card-header.h2, h1.card-header, h2.card-header { font-size: 1.25rem; }
+/* Badges (the Categories box's item counts) were Bootstrap's 0.75em, 12px beside body text. */
+.badge { --bs-badge-font-size: max(.875rem, .75em); }
+
 /* set height of scrollable area in mobile menu */
 div#navbarSupportedContent {
     max-height:90vh;

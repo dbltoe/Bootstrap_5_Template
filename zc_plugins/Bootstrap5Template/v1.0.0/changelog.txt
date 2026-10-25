@@ -1,6 +1,13 @@
 Bootstrap 5 Plugin Template -- changelog
 =================================
 
+Unreleased
+----------
+- Smaller headings, each the smallest size that still meets
+  accessibility: h1 28px, h2 24px, h3 20px, h4/h5 18px; box and card
+  headings 20px. Body text stays 16px; badges grow from 12px to 14px,
+  so nothing is smaller than 14px. Headings keep 7:1 contrast.
+
 v1.0.0
 ------
 Released 2026-10-22. The first release.
