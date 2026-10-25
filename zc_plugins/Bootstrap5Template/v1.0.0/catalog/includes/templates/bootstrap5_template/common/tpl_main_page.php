@@ -60,6 +60,18 @@ if (in_array($current_page_base, explode(',', str_replace(' ', '', 'checkout_shi
     $flag_disable_left = true;
 }
 
+// A side column with no sideboxes switched on in Layout Boxes Controller would only reserve empty
+// space, so it is dropped and the center column takes its width (the same query core's
+// column_left.php / column_right.php use to list the boxes).
+$bs5t_layout_boxes = new \Zencart\DbRepositories\LayoutBoxRepository($db);
+if (count($bs5t_layout_boxes->getActiveForLocation(0, $template_dir, 100)) === 0) {
+    $flag_disable_left = true;
+}
+if (count($bs5t_layout_boxes->getActiveForLocation(1, $template_dir, 100)) === 0) {
+    $flag_disable_right = true;
+}
+unset($bs5t_layout_boxes);
+
 // ZCA BOOTSTRAP TEMPLATE
 if (!empty($flag_disable_right) || $tplSetting->COLUMN_RIGHT_STATUS === '0' || $tplSetting->BS5T_COLUMN_RIGHT_LAYOUT === '0') {
     $flag_disable_right = true;

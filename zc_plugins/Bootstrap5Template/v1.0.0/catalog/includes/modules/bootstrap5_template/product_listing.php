@@ -61,6 +61,7 @@ if ($product_listing_layout_style === 'table') {
     for ($col = 0, $n = count($column_list); $col < $n; $col++) {
         $lc_align = '';
         $lc_text = '';
+        $lc_width = 0;
         switch ($column_list[$col]) {
             case 'PRODUCT_LIST_MODEL':
                 $lc_text = TABLE_HEADING_MODEL;
@@ -79,7 +80,9 @@ if ($product_listing_layout_style === 'table') {
                 break;
             case 'PRODUCT_LIST_PRICE':
                 $lc_text = TABLE_HEADING_PRICE;
-                $lc_align = 'right' . ((int)$tplSetting->PRODUCTS_LIST_PRICE_WIDTH > 0 ? '" width="' . (int)$tplSetting->PRODUCTS_LIST_PRICE_WIDTH : '');
+                $lc_align = 'right';
+                // The price column's width as CSS: HTML's width attribute on <th> is obsolete.
+                $lc_width = (int)$tplSetting->PRODUCTS_LIST_PRICE_WIDTH;
                 $zc_col_count_description++;
                 break;
             case 'PRODUCT_LIST_QUANTITY':
@@ -114,7 +117,7 @@ if ($product_listing_layout_style === 'table') {
         $align_class = ($lc_align === '') ? '' : " text-" . bs5t_align($lc_align);
         $list_box_contents[0][$col] = [
             //'align' => $lc_align, // not used with Bootstrap template: converted to css class below
-            'params' => 'class="productListing-heading' . $align_class . '"',
+            'params' => 'class="productListing-heading' . $align_class . '"' . ($lc_width > 0 ? ' style="width: ' . $lc_width . 'px"' : ''),
             'text' => $lc_text,
         ];
     }

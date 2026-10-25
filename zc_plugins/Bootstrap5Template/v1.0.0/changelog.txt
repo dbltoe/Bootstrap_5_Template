@@ -7,6 +7,10 @@ Unreleased
   accessibility: h1 28px, h2 24px, h3 20px, h4/h5 18px; box and card
   headings 20px. Body text stays 16px; badges grow from 12px to 14px,
   so nothing is smaller than 14px. Headings keep 7:1 contrast.
+- A side column with no sideboxes switched on is no longer drawn as
+  empty space; the center column takes its width.
+- The listing's Price heading width is set with CSS instead of the
+  obsolete width attribute.
 
 v1.0.0
 ------
