@@ -1,15 +1,8 @@
 # Changelog
 
-## [Unreleased]
-
-- A smaller type scale, each size the smallest that still meets accessibility: page headings h1 28px (Bootstrap's own smaller size on narrow screens), h2 24px, h3 20px, h4 and h5 18px, h6 16px, where Bootstrap 5 uses 40/32/28/24/20/16px. Box and card headings are 20px, including card headers marked up as h1/h2. Body text, links, menus, buttons and prices are unchanged at 1rem, and badges (the Categories box's item counts) go from 12px to 14px, so no text is under 0.875rem. Everything stays in rem for browser text size and zoom, no heading grows at any width, and every heading under 24px keeps 7:1 (WCAG AAA) contrast in light and dark mode.
-- A side column with no sideboxes switched on in Layout Boxes Controller is no longer drawn as empty space; the center column takes its width (GitHub #3).
-- The product listing's Price heading sets its width (the Price Column Width setting) as CSS; the `width` attribute on `<th>` is obsolete HTML (GitHub #2).
-- The product description runs full width below the picture and the price/options/cart column instead of down the left half, so a long description no longer leaves empty space beside it (GitHub #5). The Pro add-on's Product Tabs still gather it as before.
-
 ## [1.0.0] - 2026-10-22
 
-First release.
+First release. The release files were updated on 2026-10-25, still as version 1.0.0, to add the type scale and the three layout fixes at the end of this list.
 
 - An encapsulated storefront template for Zen Cart 3.0.0 (PHP 8.3 to 8.5) on Bootstrap 5.3.8 and Font Awesome 7.3.1, with jQuery 3.7.1 kept for Zen Cart and the plugins that still use it. All three load from public CDNs, pinned to exact versions with Subresource Integrity hashes.
 - Forked from lat9's encapsulated ZCA Bootstrap template (Bootstrap 4.6.2, branch `encapsulation`). Every function, class, setting, admin page, settings group and CSS variable is renamed (`bs5t_` / `BS5T_`), and the template recognizes itself through Zen Cart 3.0.0's template inheritance chain rather than a shared `isBootstrap` flag, so both packages can be installed at once.
@@ -26,3 +19,7 @@ First release.
 - The main navigation bar gets back Bootstrap 4's 1rem side padding (Bootstrap 5 gives `.navbar` none), so a store name or logo mark and the menu button no longer touch the bar's edges.
 - Hardening: the home slider's banner group is escaped and the cart sidebox's gift-voucher query casts the customer id.
 - Fixed from the forked code: `site_map` and `page_not_found` fatals; a stale minified AJAX search script served by default; colors never applied (CSS variable names); navbar dropdown text losing contrast; the best-sellers carousel's stray text; the recommended-settings check never running on 3.0.0; the colors tool failing without the original package installed.
+- A smaller type scale, each size the smallest that still meets accessibility: page headings h1 28px (Bootstrap's own smaller size on narrow screens), h2 24px, h3 20px, h4 and h5 18px, h6 16px, where Bootstrap 5 uses 40/32/28/24/20/16px. Box and card headings are 20px, including card headers marked up as h1/h2. Body text, links, menus, buttons and prices are unchanged at 1rem, and badges (the Categories box's item counts) go from 12px to 14px, so no text is under 0.875rem. Everything stays in rem for browser text size and zoom, no heading grows at any width, and every heading under 24px keeps 7:1 (WCAG AAA) contrast in light and dark mode.
+- A side column with no sideboxes switched on in Layout Boxes Controller is no longer drawn as empty space; the center column takes its width (GitHub #3).
+- The product listing's Price heading sets its width (the Price Column Width setting) as CSS; the `width` attribute on `<th>` is obsolete HTML (GitHub #2).
+- The product description runs full width below the picture and the price/options/cart column instead of down the left half, so a long description no longer leaves empty space beside it (GitHub #5). The Pro add-on's Product Tabs still gather it as before.

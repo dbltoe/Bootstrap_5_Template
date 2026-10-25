@@ -1,22 +1,10 @@
 Bootstrap 5 Plugin Template -- changelog
 =================================
 
-Unreleased
-----------
-- Smaller headings, each the smallest size that still meets
-  accessibility: h1 28px, h2 24px, h3 20px, h4/h5 18px; box and card
-  headings 20px. Body text stays 16px; badges grow from 12px to 14px,
-  so nothing is smaller than 14px. Headings keep 7:1 contrast.
-- A side column with no sideboxes switched on is no longer drawn as
-  empty space; the center column takes its width.
-- The listing's Price heading width is set with CSS instead of the
-  obsolete width attribute.
-- The product description runs full width below the picture and the
-  price/options/cart column, so a long one leaves no empty space.
-
 v1.0.0
 ------
-Released 2026-10-22. The first release.
+Released 2026-10-22. The first release. Files updated 2026-10-25 (still
+1.0.0): the type scale and three layout fixes, the last four items below.
 
 - A responsive storefront template for Zen Cart 3.0.0 on Bootstrap 5.3.8
   and Font Awesome 7.3.1, installed and removed from Plugin Manager.
@@ -41,3 +29,13 @@ Released 2026-10-22. The first release.
   fixed navbar never hides the item that has keyboard focus.
 - The main navigation bar has side padding again, so a store name or
   logo mark and the menu button don't touch its edges.
+- Smaller headings, each the smallest size that still meets
+  accessibility: h1 28px, h2 24px, h3 20px, h4/h5 18px; box and card
+  headings 20px. Body text stays 16px; badges grow from 12px to 14px,
+  so nothing is smaller than 14px. Headings keep 7:1 contrast.
+- A side column with no sideboxes switched on is no longer drawn as
+  empty space; the center column takes its width.
+- The listing's Price heading width is set with CSS instead of the
+  obsolete width attribute.
+- The product description runs full width below the picture and the
+  price/options/cart column, so a long one leaves no empty space.
