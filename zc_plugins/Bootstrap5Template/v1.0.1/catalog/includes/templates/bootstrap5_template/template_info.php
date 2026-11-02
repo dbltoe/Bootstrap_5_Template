@@ -10,7 +10,7 @@
  * @license http://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU Public License V2.0
  */
 // -----
-// The version comes from the plugin's own folder (zc_plugins/Bootstrap5Template/v1.0.0), so the
+// The version comes from the plugin's own folder (zc_plugins/Bootstrap5Template/v1.0.1), so the
 // name shown in Template Selection always matches the installed release. "Plugin Template"
 // says it's installed from the Plugin Manager rather than copied into includes/templates.
 //

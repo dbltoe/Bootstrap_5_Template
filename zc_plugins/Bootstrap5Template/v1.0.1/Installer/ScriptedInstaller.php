@@ -34,8 +34,24 @@ class ScriptedInstaller extends ScriptedInstallBase
         return parent::executeInstall();
     }
 
+    // -----
+    // The settings INSERT is INSERT IGNORE, so running it again adds only the settings a newer
+    // release introduced (v1.0.1: BS5T_REVIEWS_SIDEBOX_HIDE_EMPTY) and leaves every value the
+    // store has changed alone. The read-only version setting is the one row that's rewritten.
+    //
     protected function executeUpgrade($oldVersion)
     {
+        $this->renameLegacyGroups();
+        $cgi = $this->getOrCreateConfigGroupId('Bootstrap 5 Plugin Template Settings', 'Bootstrap 5 Plugin Template Settings', null);
+        $this->installTemplateSettings($cgi);
+        $template_version = zen_db_input(ltrim($this->zcPluginVersionDir, 'v'));
+        $this->executeInstallerSql(
+            "UPDATE " . TABLE_CONFIGURATION . "
+                SET configuration_value = '$template_version'
+              WHERE configuration_key = 'BS5T_BOOTSTRAP_VERSION'
+              LIMIT 1"
+        );
+
         return parent::executeUpgrade($oldVersion);
     }
 
@@ -145,6 +161,8 @@ class ScriptedInstaller extends ScriptedInstallBase
                 ('Sideboxes as Carousels', 'BS5T_SIDEBOXES_DISPLAY_CAROUSEL', '', 'Choose which sideboxes to display using a carousel, using a comma-separated list.  Currently supported: <samp>best_sellers</samp>, <samp>featured</samp>, <samp>reviews</samp>, <samp>specials</samp> and <samp>whats_new</samp>.<br>', $cgi, now(), 500, NULL, 'zen_cfg_textarea_small('),
 
                 ('Sideboxes Carousels to Fade', 'BS5T_SIDEBOXES_FADE_CAROUSEL', '', 'Of the sideboxes chosen above, which should <em>fade</em> to the next instead of <em>sliding</em>?  Use a comma-separated list.<br>', $cgi, now(), 502, NULL, 'zen_cfg_textarea_small('),
+
+                ('Reviews Sidebox: Hide Without Reviews?', 'BS5T_REVIEWS_SIDEBOX_HIDE_EMPTY', 'false', 'Hide the <em>Reviews</em> sidebox when there is no approved review to show? On a product page that means none for that product. With <samp>false</samp> (the default) the sidebox shows Zen Cart\'s <em>write a review</em> or <em>no reviews</em> text instead. The product page\'s own <em>Write Review</em> button is not affected.', $cgi, now(), 510, NULL, 'zen_cfg_select_option([\'false\', \'true\'],'),
 
                 ('Featured Centerbox as Carousel?', 'BS5T_FEATURED_CENTERBOX_CAROUSEL', '', 'If the <em>Featured Products</em> centerbox is to be displayed as a carousel, enter the number of products to be displayed in the large and medium viewports as a comma-separated list with <kbd>;fade</kbd> at the end to <em>fade</em> the carousel instead of sliding, e.g. <kbd>3, 2</kbd> or <kbd>3, 2;fade</kbd>.  Leave this setting blank (the default) to display the centerbox based on <em>Index Listing :: Featured Products Columns per Row</em>.<br>', $cgi, now(), 520, NULL, NULL),
 

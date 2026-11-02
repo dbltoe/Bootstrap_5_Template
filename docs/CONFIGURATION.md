@@ -15,6 +15,7 @@
 | Product Info Pricing Location | Both | With attributes: price above them, below them, or both. |
 | Sideboxes as Carousels | (empty) | Comma-separated: `best_sellers`, `featured`, `reviews`, `specials`, `whats_new`. |
 | Sideboxes Carousels to Fade | (empty) | Which of those fade rather than slide. |
+| Reviews Sidebox: Hide Without Reviews? | false | true: no Reviews sidebox unless there's an approved review to show (on a product page, for that product). false: Zen Cart's write-a-review / no-reviews text. |
 | Featured / New / Specials Centerbox as Carousel? | (empty) | Products per slide on large and medium screens, e.g. `3, 2`; add `;fade` to fade. Empty: a grid. |
 | Enable AJAX Search? | false | Header search button opening the as-you-type search. |
 | AJAX Search: Max Results | 8 | Products listed. |

@@ -1,5 +1,10 @@
 # Changelog
 
+## [1.0.1] - 2026-11-02
+
+- New setting **Reviews Sidebox: Hide Without Reviews?** (Configuration > Bootstrap 5 Plugin Template Settings, default `false`). Set to `true`, the Reviews sidebox appears only when there's an approved review to show (on a product page, one for that product) instead of Zen Cart's "write a review" or "no reviews" text. Done in the template's own copy of the sidebox module; Zen Cart's file is untouched.
+- Plugin Manager's Upgrade now adds settings a newer release introduces, keeps every value the store has set, and updates the version shown in the settings.
+
 ## [1.0.0] - 2026-10-22
 
 First release. The release files were updated on 2026-10-25, still as version 1.0.0, to add the type scale and the three layout fixes at the end of this list.

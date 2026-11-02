@@ -90,6 +90,7 @@ $rows = [
     'BS5T_PRICING_LOCATION' => 'Product Info Pricing Location',
     'BS5T_SIDEBOXES_DISPLAY_CAROUSEL' => 'Sideboxes as Carousels',
     'BS5T_SIDEBOXES_FADE_CAROUSEL' => 'Sideboxes Carousels to Fade',
+    'BS5T_REVIEWS_SIDEBOX_HIDE_EMPTY' => 'Reviews Sidebox: Hide Without Reviews?',
     'BS5T_FEATURED_CENTERBOX_CAROUSEL' => 'Featured Centerbox as Carousel?',
     'BS5T_NEW_CENTERBOX_CAROUSEL' => 'New Centerbox as Carousel?',
     'BS5T_SPECIALS_CENTERBOX_CAROUSEL' => 'Specials Centerbox as Carousel?',
