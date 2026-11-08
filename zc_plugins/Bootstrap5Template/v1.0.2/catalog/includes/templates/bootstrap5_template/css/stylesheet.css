@@ -36,13 +36,19 @@ img {
     z-index: 1;
     text-align: center;
     cursor: pointer;
-    transition: opacity 0.2s ease-out;
+    /* Hidden means hidden: opacity alone left an invisible link that caught clicks meant for
+       whatever sat under it (the right edge of the cart's Checkout button) and took keyboard
+       focus. visibility waits for the fade to finish before it hides the link. */
+    transition: opacity 0.2s ease-out, visibility 0s linear 0.2s;
     opacity: 0;
+    visibility: hidden;
 }
 
 #back-to-top.show {
     opacity: 1;
+    visibility: visible;
     z-index: 1;
+    transition: opacity 0.2s ease-out, visibility 0s;
 }
 
 /* Side padding for the main navigation bar. Bootstrap 4 gave .navbar 1rem; Bootstrap 5 gives it

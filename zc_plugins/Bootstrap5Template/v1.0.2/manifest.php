@@ -14,7 +14,7 @@
  * @license  GNU General Public License v2.0 (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
  */
 
-$bs5tManifestDir = 'zc_plugins/Bootstrap5Template/v1.0.1/';
+$bs5tManifestDir = 'zc_plugins/Bootstrap5Template/v1.0.2/';
 $bs5tReadmeUrl = (defined('DIR_WS_CATALOG') ? DIR_WS_CATALOG : '/') . $bs5tManifestDir . 'readme.html';
 $bs5tGithubUrl = '';
 $bs5tForumUrl = '';
@@ -31,8 +31,8 @@ $bs5tLinks = '<div style="margin:10px 0 0;padding:0 0 0 ' . $bs5tGap . '">'
     . '</div>';
 
 return [
-    'pluginVersion' => 'v1.0.1',
-    // The version comes from this folder's name (v1.0.1), so the name stays right on every release.
+    'pluginVersion' => 'v1.0.2',
+    // The version comes from this folder's name (v1.0.2), so the name stays right on every release.
     'pluginName' => 'Bootstrap 5 Plugin Template (Version ' . ltrim(basename(__DIR__), 'v') . ')',
     'pluginDescription' =>
         'A responsive storefront template for Zen Cart 3.0.0 built on Bootstrap 5.3 and Font Awesome 7, '

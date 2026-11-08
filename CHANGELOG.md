@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.2] - Unreleased
+
+Three fixes from lat9's ZCA Bootstrap v3.8.1, which this template is forked from.
+
+- The hidden Back to Top button no longer catches clicks. It was invisible but still there, so on the shopping cart page it covered the right edge of the Checkout button until the page was scrolled. It now also stays out of the keyboard tab order while hidden (lat9 GitHub #567).
+- Split login (Use Split-Login Mode, or PayPal Express Checkout enabled): Returning Customers now comes before New Customers. The sign-in email field is focused when the page opens, and with create-account above it the browser scrolled the create-account section out of view (lat9 GitHub #570).
+- Centerbox carousels (New, Featured, Specials) no longer show their products stacked down the page for a moment before the slides appear. The products stay in one row until the script builds the slides, and the slides are built as soon as the page is ready instead of after every image has loaded (lat9 GitHub #572).
+
 ## [1.0.1] - 2026-11-02
 
 - New setting **Reviews Sidebox: Hide Without Reviews?** (Configuration > Bootstrap 5 Plugin Template Settings, default `false`). Set to `true`, the Reviews sidebox appears only when there's an approved review to show (on a product page, one for that product) instead of Zen Cart's "write a review" or "no reviews" text. Done in the template's own copy of the sidebox module; Zen Cart's file is untouched.

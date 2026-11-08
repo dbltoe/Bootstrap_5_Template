@@ -35,7 +35,7 @@ return [
 
 Install it in Plugin Manager, choose it in Template Selection, and open the Layout Boxes Controller once. Zen Cart 3.0.0 resolves each template file through the inheritance chain, so anything the child doesn't have comes from `bootstrap5_template`. The template recognizes a child through that same chain: its settings, colors, AJAX search and markup all apply, and Plugin Manager won't uninstall the Bootstrap 5 Plugin Template while a child of it is in use.
 
-To change a template file, copy it from `zc_plugins/Bootstrap5Template/v1.0.1/catalog/includes/templates/bootstrap5_template/` to the same relative place under your child's template folder, and edit the copy.
+To change a template file, copy it from `zc_plugins/Bootstrap5Template/v1.0.2/catalog/includes/templates/bootstrap5_template/` to the same relative place under your child's template folder, and edit the copy.
 
 Stylesheets: Zen Cart 3.0.0 gathers the `stylesheet*.css` names from every template in the chain and loads them in **alphabetical order**; a file with the same name as one of the template's replaces it. To add rules that win over the template's, give your file a name that sorts after `stylesheet_bs5t_colors.css`, for example `stylesheet_zz_my_store.css` (`stylesheet_my_store.css` also works; `stylesheet_a.css` would load too early).
 

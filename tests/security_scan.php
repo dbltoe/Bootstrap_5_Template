@@ -198,7 +198,7 @@ report('every value put into SQL is one of the reviewed ones (' . count($inSql) 
     'ScriptedInstaller.php  $cgi' => 'the group id from core\'s getOrCreateConfigGroupId() (an int parameter)',
     'ScriptedInstaller.php  $suffix' => 'from the literal list [\'Settings\', \'Colors\']',
     'ScriptedInstaller.php  $sql' => 'the literal settings INSERT; its version is zen_db_input()d',
-    'ScriptedInstaller.php  $template_version' => 'the plugin\'s own folder name (v1.0.1) minus the v, zen_db_input()d',
+    'ScriptedInstaller.php  $template_version' => 'the plugin\'s own folder name (v1.0.2) minus the v, zen_db_input()d',
     'ScriptedInstaller.php  $key' => 'keys of the installer\'s own literal arrays',
     'ScriptedInstaller.php  $sort_order' => 'values of the installer\'s own literal array',
     'ScriptedInstaller.php  $default_color' => 'a hex color from the generated scheme constants',

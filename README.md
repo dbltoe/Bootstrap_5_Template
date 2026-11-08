@@ -24,7 +24,7 @@ Runs on Zen Cart 3.0.0 and PHP 8.3 through 8.5. Forked from lat9's encapsulated 
 
 ## Layout
 
-- `zc_plugins/Bootstrap5Template/v1.0.1/`: the plugin, exactly as it's uploaded.
+- `zc_plugins/Bootstrap5Template/v1.0.2/`: the plugin, exactly as it's uploaded.
 - `readme.html`: a copy of the plugin's readme at the top of the download.
 
 ## Credits and license

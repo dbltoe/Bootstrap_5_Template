@@ -90,3 +90,5 @@ catalog/includes/templates/bootstrap5_template/common/tpl_header.php
 catalog/includes/templates/bootstrap5_template/templates/tpl_index_slider.php
 catalog/includes/templates/bootstrap5_template/sideboxes/tpl_shopping_cart.php
 catalog/includes/templates/bootstrap5_template/templates/tpl_index_default.php
+catalog/includes/templates/bootstrap5_template/templates/tpl_login_default.php
+catalog/includes/templates/bootstrap5_template/common/tpl_columnar_display_carousel.php
