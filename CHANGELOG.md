@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.0.2] - Unreleased
+## [1.0.2] - 2026-11-08
 
 Three fixes from lat9's ZCA Bootstrap v3.8.1, which this template is forked from.
 

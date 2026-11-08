@@ -3,7 +3,7 @@ Bootstrap 5 Plugin Template -- changelog
 
 v1.0.2
 ------
-Unreleased.
+Released 2026-11-08.
 
 Three fixes from lat9's ZCA Bootstrap v3.8.1:
 - The hidden Back to Top button no longer catches clicks (it covered
