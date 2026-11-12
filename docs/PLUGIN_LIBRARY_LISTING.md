@@ -18,6 +18,6 @@ An encapsulated storefront template for Zen Cart 3.0.0 built on Bootstrap 5.3 an
 - One-Page Checkout templates (tested with 2.7.0) and a compatibility layer for plugins that still send Bootstrap 4 markup.
 - Installs beside the ZCA Bootstrap template; supports child templates for customizing.
 
-Requires Zen Cart 3.0.0 and PHP 8.3 to 8.5. Forked from the ZCA Bootstrap template by rbarbour, lat9 and drbyte, with thanks.
+Requires Zen Cart 3.0.0 and PHP 8.3 to 8.5. GNU General Public License v3.0.
 
 **What's new in 1.0.0:** First release.

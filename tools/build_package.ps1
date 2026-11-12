@@ -45,9 +45,15 @@ $pluginDest = Join-Path $dist "zc_plugins\Bootstrap5Template"
 New-Item -ItemType Directory -Path $pluginDest -Force | Out-Null
 Copy-Item $pluginDir[0].FullName (Join-Path $pluginDest $version) -Recurse
 
-# readme.html again at the package root, so it opens straight out of the
-# download. The manifest's Read Me button links the copy inside the plugin.
-Copy-Item (Join-Path $root "zc_plugins\Bootstrap5Template\$version\readme.html") (Join-Path $dist 'readme.html')
+# README.md is at the package root (above) and inside the plugin; the two must be the
+# same file, which tests/readme_check.php also checks. The manifest's ReadMe button opens
+# the plugin's copy through admin/bootstrap5_template_readme.php. No readme.html ships.
+if ((Get-FileHash (Join-Path $dist 'README.md')).Hash -ne (Get-FileHash (Join-Path $dist "zc_plugins\Bootstrap5Template\$version\README.md")).Hash) {
+    throw 'README.md at the root and in the plugin differ'
+}
+if (@(Get-ChildItem $dist -Recurse -File -Filter 'readme.html').Count -ne 0) {
+    throw 'readme.html is in the package; README.md replaced it'
+}
 
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Add-Type -AssemblyName System.IO.Compression.FileSystem

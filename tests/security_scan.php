@@ -198,7 +198,7 @@ report('every value put into SQL is one of the reviewed ones (' . count($inSql) 
     'ScriptedInstaller.php  $cgi' => 'the group id from core\'s getOrCreateConfigGroupId() (an int parameter)',
     'ScriptedInstaller.php  $suffix' => 'from the literal list [\'Settings\', \'Colors\']',
     'ScriptedInstaller.php  $sql' => 'the literal settings INSERT; its version is zen_db_input()d',
-    'ScriptedInstaller.php  $template_version' => 'the plugin\'s own folder name (v1.0.2) minus the v, zen_db_input()d',
+    'ScriptedInstaller.php  $template_version' => 'the plugin\'s own folder name (v1.0.3) minus the v, zen_db_input()d',
     'ScriptedInstaller.php  $key' => 'keys of the installer\'s own literal arrays',
     'ScriptedInstaller.php  $sort_order' => 'values of the installer\'s own literal array',
     'ScriptedInstaller.php  $default_color' => 'a hex color from the generated scheme constants',
@@ -252,10 +252,28 @@ report('no empty or near-empty file', array_values(array_map('bs5t_rel', array_f
 
 section('Plugins Library rules');
 report('no spaces in file or folder names', array_values(array_filter(array_map('bs5t_rel', $files), static fn($r) => strpos($r, ' ') !== false)));
-report('every PHP file carries a GPL license line', array_values(array_map('bs5t_rel', array_filter($php, static fn($p) => preg_match('~GNU (General )?Public License~i', file_get_contents($p)) !== 1))));
+report('every PHP file carries the GPL v3 license line', array_values(array_map('bs5t_rel', array_filter($php, static fn($p) => strpos(file_get_contents($p), '@license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0') === false))));
+report('no @license line still names GPL v2', array_values(array_map('bs5t_rel', array_filter($files, static fn($p) => preg_match('~@license[^\n]*(gpl-2\.0|v2\.0|V2\.0|License v2)~', file_get_contents($p)) === 1))));
 report('no zen-cart.com license URL (it 404s)', array_values(array_map('bs5t_rel', array_filter($files, static fn($p) => strpos(file_get_contents($p), 'zen-cart.com/license') !== false))));
 check('no donation solicitation', preg_match('~donat(e|ion)|paypal\.me|buy me a coffee~i', implode('', array_map('file_get_contents', $files))) === 0);
 check('no closing ?> at the end of a PHP file (templates excepted)', array_filter($php, static fn($p) => strpos($p, '/templates/') === false && preg_match('~\?>\s*$~', file_get_contents($p)) === 1) === []);
-check('readme.html exists in the plugin', is_file($PLUGIN . '/readme.html'));
+check('README.md exists in the plugin, and no readme.html (it was served publicly from zc_plugins/)',
+    is_file($PLUGIN . '/README.md') && !is_file($PLUGIN . '/readme.html'));
+
+section('the admin ReadMe page');
+// The one page that reads a file and echoes a variable. What it reads and echoes is pinned
+// here, so a change to either fails the scan.
+$readmePageSrc = (string)file_get_contents($PLUGIN . '/admin/bootstrap5_template_readme.php');
+check('it reads only its own README.md (one fixed local path, nothing from the request)',
+    substr_count($readmePageSrc, 'file_get_contents(') === 1
+    && strpos($readmePageSrc, '$bs5tReadmeFile = dirname(__DIR__) . \'/README.md\';') !== false
+    && strpos($readmePageSrc, 'file_get_contents($bs5tReadmeFile)') !== false
+    && preg_match('~\$_(GET|POST|REQUEST|COOKIE|SERVER|FILES)~', $readmePageSrc) === 0);
+check('it echoes only the escape-first Markdown render',
+    substr_count($readmePageSrc, 'echo ') === 1 && strpos($readmePageSrc, '<?php echo $bs5tReadmeHtml; ?>') !== false
+    && strpos($readmePageSrc, '$text = htmlspecialchars((string)$text, ENT_QUOTES, \'UTF-8\');') !== false);
+check('it is behind the admin login and superusers only',
+    strpos($readmePageSrc, "require 'includes/application_top.php';") !== false
+    && strpos($readmePageSrc, "if (!function_exists('zen_is_superuser') || !zen_is_superuser()) {") !== false);
 
 bs5t_done('security scan clean');

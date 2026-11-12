@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.3] - 2026-11-11
+
+- **License: GNU General Public License, version 3** (was version 2).
+- **readme.html is replaced by README.md.** The ReadMe button in Plugin Manager opens it inside the admin, for superusers only, in its own window (`index.php?cmd=bootstrap5_template_readme`); it is no longer a public file under `zc_plugins/`. The same README.md is at the root of the download.
+- Nothing changes on the storefront or in the settings.
+
+Upgrading: put the v1.0.3 folder beside the old one and click **Upgrade** in Admin > Modules > Plugin Manager. Your settings and colors are kept.
+
 ## [1.0.2] - 2026-11-08
 
 Three fixes from lat9's ZCA Bootstrap v3.8.1, which this template is forked from.

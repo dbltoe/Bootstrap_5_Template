@@ -1,0 +1,36 @@
+<?php
+// -----
+// Header search, modified for the Bootstrap-4 template's AJAX search extension.
+//
+// Bootstrap v3.8.0
+//
+/**
+ * search_header ("sidebox") - this is a search field that appears in the navigation header
+ * (it's not really a "sidebox" per se).
+ *
+ * @package templateSystem
+ * @copyright Copyright 2003-2019 Zen Cart Development Team
+ * @copyright Portions Copyright 2003 osCommerce
+ * @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+ * @version $Id: mc12345678 2019 Jan 28 Modified in v1.5.6b $
+ */
+if (!defined('IS_ADMIN_FLAG')) {
+    die('Illegal Access');
+}
+$search_header_status = $db->Execute(
+    "SELECT layout_box_name
+       FROM " . TABLE_LAYOUT_BOXES . "
+      WHERE layout_box_status_single = 1
+        AND layout_template = '" . $template_dir . "'
+        AND layout_box_name = 'search_header.php'
+      LIMIT 1"
+);
+
+if (!$search_header_status->EOF) {
+    if ($tplSetting->BS5T_AJAX_SEARCH_ENABLE === 'true') {
+        require $template->get_template_dir('tpl_ajax_search_header.php', DIR_WS_TEMPLATE, $current_page_base, 'sideboxes') . '/tpl_ajax_search_header.php';
+    } else {
+        require $template->get_template_dir('tpl_search_header.php', DIR_WS_TEMPLATE, $current_page_base, 'sideboxes') . '/tpl_search_header.php';
+    }
+    require $template->get_template_dir('tpl_box_header.php', DIR_WS_TEMPLATE, $current_page_base, 'common') . '/tpl_box_header.php';
+}

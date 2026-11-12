@@ -1,4 +1,4 @@
-Thread: NOT CREATED YET. Suggested title "Bootstrap 5 Plugin Template [Support Thread]", in the forum's Addon Templates section. John creates it; then put the opening post's permalink (`/threads/N?page=1#post-M`) into manifest.php (`$bs5tForumUrl`), readme.html's support section and README.md, rebuild the package, and re-run tests/run_all.ps1.
+Thread: NOT CREATED YET. Suggested title "Bootstrap 5 Plugin Template [Support Thread]", in the forum's Addon Templates section. John creates it; then put the opening post's permalink (`/threads/N?page=1#post-M`) into manifest.php (`$bs5tForumUrl`) and the Support section of README.md (both copies: the plugin folder's and the repository root's), rebuild the package, and re-run tests/run_all.ps1.
 
 ---
 
@@ -15,6 +15,4 @@ A responsive storefront template built on **Bootstrap 5.3** and **Font Awesome 7
 
 Zen Cart 3.0.0 on PHP 8.3, 8.4 or 8.5. Bootstrap, Font Awesome and jQuery load from public CDNs, pinned to exact versions with integrity hashes.
 
-This template is a fork of the ZCA Bootstrap template by rbarbour, lat9 and drbyte, and of lat9's encapsulated version of it for 3.0.0. My thanks to all three; the years of work in that template are what this one is built on.
-
-Download: (GitHub release link, once published). The readme in the download covers installing, every setting, the colors tool, child templates and troubleshooting. Questions and reports are welcome here.
+Download: (GitHub release link, once published). README.md in the download covers installing, every setting, the colors tool, child templates and troubleshooting; once the template is installed, a superuser opens the same guide from the ReadMe button in Plugin Manager. License: GPL-3.0. Questions and reports are welcome here.

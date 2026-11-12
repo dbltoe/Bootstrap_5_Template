@@ -1,0 +1,14 @@
+<?php
+// @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+// -----
+// Admin messages for the Bootstrap 5 Plugin Template and its Bootstrap 5 Colors tool.
+//
+return [
+    'BS5T_BOOTSTRAP_CONFIG_WARNING' => 'Some of your store\'s settings differ from those the <em>Bootstrap 5 Plugin Template</em> is designed around. Nothing was changed; %s holds the SQL that applies the recommended values.',
+
+    // -----
+    // Admin menu labels.
+    //
+    'BOX_BS5T_TEMPLATE' => 'Bootstrap 5 Plugin Template Settings',
+    'BOX_TOOLS_BS5T_COLORS' => 'Bootstrap 5 Colors',
+];
