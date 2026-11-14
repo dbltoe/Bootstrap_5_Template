@@ -1,5 +1,5 @@
 <?php
-// @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+// @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
 // -----
 // Loop through the to-be-displayed productArray, changing any submit-type image in
 // its 'buttonUpdate' elements to contain a font-awesome glyph instead.

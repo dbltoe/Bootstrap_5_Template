@@ -1,5 +1,5 @@
 <?php
-// @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+// @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
 // -----
 // Part of the Bootstrap template for Zen Cart. Loads a javascript function
 // that ensures that any sidebox carousels' cards are equal heights to

@@ -7,7 +7,7 @@
  * @package templateSystem
  * @copyright Copyright 2003-2005 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
- * @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+ * @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
  * @version $Id: tpl_manufacturer_info.php 3429 2006-04-13 06:11:47Z ajeh $
  *
  * Bootstrap 5 Plugin Template: the title is a real <h2> (same look) and each link is its own

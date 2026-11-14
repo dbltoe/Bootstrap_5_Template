@@ -16,7 +16,7 @@
  * too (zencart/zencart#8031).
  *
  * @package  Bootstrap5Template
- * @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+ * @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
  */
 
 $bs5tReadmeUrl = 'index.php?cmd=bootstrap5_template_readme';

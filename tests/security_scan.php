@@ -254,13 +254,13 @@ section('Plugins Library rules');
 report('no spaces in file or folder names', array_values(array_filter(array_map('bs5t_rel', $files), static fn($r) => strpos($r, ' ') !== false)));
 // The One-Page Checkout support files carry lat9's own notice ("provided under GPL 2.0
 // license by lat9"). John, 2026-11-11: those files keep a GPL v2 @license line so each file
-// states one license; everything else is GPL v3.
+// states one license; everything else carries the plugin's own GPL v2 line.
 $isOpc = static fn($p) => strpos(file_get_contents($p), 'provided under GPL 2.0 license by lat9') !== false;
 $opc = array_values(array_filter($php, $isOpc));
 check('exactly 21 One-Page Checkout files carry lat9\'s GPL 2.0 notice (' . count($opc) . ')', count($opc) === 21);
 report('each of those keeps a single GPL v2 @license line and no v3 one', array_values(array_map('bs5t_rel', array_filter($opc, static fn($p) => preg_match_all('~@license[^\n]*gpl-2\.0~', file_get_contents($p)) !== 1 || strpos(file_get_contents($p), 'gpl-3.0') !== false))));
-report('every other PHP file carries the GPL v3 license line', array_values(array_map('bs5t_rel', array_filter($php, static fn($p) => !$isOpc($p) && strpos(file_get_contents($p), '@license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0') === false))));
-report('no other @license line still names GPL v2', array_values(array_map('bs5t_rel', array_filter($files, static fn($p) => !$isOpc($p) && preg_match('~@license[^\n]*(gpl-2\.0|v2\.0|V2\.0|License v2)~', file_get_contents($p)) === 1))));
+report('every other PHP file carries the GPL v2 license line', array_values(array_map('bs5t_rel', array_filter($php, static fn($p) => !$isOpc($p) && strpos(file_get_contents($p), '@license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0') === false))));
+report('no @license line names GPL v3', array_values(array_map('bs5t_rel', array_filter($files, static fn($p) => preg_match('~@license[^\n]*(gpl-3\.0|v3\.0|V3\.0|License v3)~', file_get_contents($p)) === 1))));
 report('no zen-cart.com license URL (it 404s)', array_values(array_map('bs5t_rel', array_filter($files, static fn($p) => strpos(file_get_contents($p), 'zen-cart.com/license') !== false))));
 check('no donation solicitation', preg_match('~donat(e|ion)|paypal\.me|buy me a coffee~i', implode('', array_map('file_get_contents', $files))) === 0);
 check('no closing ?> at the end of a PHP file (templates excepted)', array_filter($php, static fn($p) => strpos($p, '/templates/') === false && preg_match('~\?>\s*$~', file_get_contents($p)) === 1) === []);

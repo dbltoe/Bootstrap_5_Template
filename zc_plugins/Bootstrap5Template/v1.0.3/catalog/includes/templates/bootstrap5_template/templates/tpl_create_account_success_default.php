@@ -10,7 +10,7 @@
  * @package templateSystem
  * @copyright Copyright 2003-2006 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
- * @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+ * @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
  * @version $Id: tpl_create_account_success_default.php 4886 2006-11-05 09:01:18Z drbyte $
  */
 ?>

@@ -1,5 +1,5 @@
 <?php
-// @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+// @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
 // -----
 // If Configuration :: Shipping/Packaging :: Shipping Estimator Display Settings for Shopping Cart
 // indicates that the shipping-estimator is to be displayed as a button ('1') on the

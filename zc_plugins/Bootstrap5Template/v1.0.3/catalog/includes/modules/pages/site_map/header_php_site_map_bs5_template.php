@@ -1,5 +1,5 @@
 <?php
-// @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+// @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
 // -----
 // site_map: Update the site-map array, adding classes to the parent/child entries.
 //

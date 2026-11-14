@@ -1,5 +1,5 @@
 <?php
-// @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+// @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
 // -----
 // AJAX product search for the Bootstrap 5 Plugin Template, called by jscript/ajax_search.js as
 // ajax.php?act=ajaxBs5tSearch&method=searchProducts.

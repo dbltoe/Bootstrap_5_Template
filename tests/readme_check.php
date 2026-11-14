@@ -26,16 +26,16 @@ check('the repository-root README.md is byte-identical to the plugin\'s',
 $readmeLines = explode("\n", $readme);
 check('it opens with the title, then the version line in the agreed shape',
     $readmeLines[0] === '# Bootstrap 5 Plugin Template' && $readmeLines[1] === ''
-    && $readmeLines[2] === "Version $bare · Zen Cart 3.0.0 · PHP 8.3 through 8.5 · GPL v3 · by My Zen Cart Host (dbltoe)");
+    && $readmeLines[2] === "Version $bare · Zen Cart 3.0.0 · PHP 8.3 through 8.5 · GPL v2 · by My Zen Cart Host (dbltoe)");
 check("Template Selection's name in it is this version's ($bare)", strpos($readme, "**Bootstrap 5 Plugin Template (Version $bare)**") !== false);
 preg_match_all('~zc_plugins/Bootstrap5Template/(v[0-9.]+)~', $readme, $quoted);
 check('any version folder it quotes is this one', array_diff(array_unique($quoted[1]), [$version]) === []);
 check('LF line endings, one trailing newline', strpos($readme, "\r") === false && substr($readme, -1) === "\n" && substr($readme, -2) !== "\n\n");
 check('it tells a superuser where the guide opens from',
     strpos($readme, "Once it's installed, a superuser can open this guide from the **ReadMe** button in Plugin Manager.") !== false);
-check('it ends with Changelog, then License: GPL version 3, the GNU URL, the copyright sentence',
-    preg_match('~\n## Changelog\n\nSee `CHANGELOG\.md`\. [^\n]*' . preg_quote("Version $bare", '~') . '[^\n]*\n\n## License\n\nBootstrap 5 Plugin Template is free software under the GNU General Public License, version 3 \(https://www\.gnu\.org/licenses/gpl-3\.0\.html\); the full text is in `LICENSE`\. Copyright © 2026 My Zen Cart Host \(dbltoe\)\.\n$~', $readme) === 1);
-check('no GPL v2 left in it', preg_match('~GPL v2|GPL-2|gpl-2\.0|License v2|version 2\b~i', $readme) === 0);
+check('it ends with Changelog, then License: GPL version 2, the GNU URL, the copyright sentence',
+    preg_match('~\n## Changelog\n\nSee `CHANGELOG\.md`\. [^\n]*' . preg_quote("Version $bare", '~') . '[^\n]*\n\n## License\n\nBootstrap 5 Plugin Template is free software under the GNU General Public License, version 2 \(https://www\.gnu\.org/licenses/old-licenses/gpl-2\.0\.html\); the full text is in `LICENSE`\. Copyright © 2026 My Zen Cart Host \(dbltoe\)\.\n$~', $readme) === 1);
+check('no GPL v3 left in it', preg_match('~GPL v3|GPL-3|gpl-3\.0|License v3|version 3(?![.\d])~i', $readme) === 0);
 check('no credit or history sentence in it (ZCA Bootstrap is named only as a template it installs beside)',
     preg_match('~fork|thank|rbarbour|drbyte|zcadditions|vinosdefrutas|credit~i', $readme) === 0);
 
@@ -236,21 +236,21 @@ foreach ($texts as $label => $body) {
     }
     check("$label uses American spelling" . ($hits ? ': ' . implode(', ', $hits) : ''), $hits === []);
 }
-check('LICENSE is the complete GPL v3 text, the canonical gnu.org copy (Zen Cart wants the full license shipped)',
-    md5(str_replace(chr(13), '', $texts['LICENSE'])) === '1ebbd3e34237af26da5dc08a4e440464' && strpos($texts['LICENSE'], 'Version 3, 29 June 2007') !== false);
+check('LICENSE is the complete GPL v2 text, the canonical gnu.org copy (Zen Cart wants the full license shipped)',
+    md5(str_replace(chr(13), '', $texts['LICENSE'])) === '570a9b3749dd0463a1778803b12a6dce' && strpos($texts['LICENSE'], 'Version 2, June 1991') !== false);
 check('CHANGELOG.md leads with this version', preg_match('~^## \[([0-9.]+)\]~m', $texts['CHANGELOG.md'], $lead) === 1 && $lead[1] === $bare);
 check('changelog.txt leads with this version', preg_match('~^(v[0-9.]+)$~m', $texts['changelog.txt'], $lead) === 1 && $lead[1] === $version);
-check('both changelogs name the license change and the README.md change for this version',
-    preg_match('~## \[' . preg_quote($bare, '~') . '\][^\n]*\n\n- \*\*License: GNU General Public License, version 3\*\* \(was version 2\)\.\n- \*\*readme\.html is replaced by README\.md\.\*\*~', $texts['CHANGELOG.md']) === 1
-    && preg_match('~^' . preg_quote($version, '~') . '\n-+\n[^\n]*\n\n- License: GNU General Public License, version 3 \(was version 2\)\.\n- readme\.html is replaced by README\.md\.~m', $texts['changelog.txt']) === 1);
+check('both changelogs name the README.md change for this version',
+    preg_match('~## \[' . preg_quote($bare, '~') . '\][^\n]*\n\n- \*\*readme\.html is replaced by README\.md\.\*\*~', $texts['CHANGELOG.md']) === 1
+    && preg_match('~^' . preg_quote($version, '~') . '\n-+\n[^\n]*\n\n- readme\.html is replaced by README\.md\.~m', $texts['changelog.txt']) === 1);
 
 section('the docs agree on the version, the license and the readme');
 foreach (['docs/INSTALL.md', 'docs/CONFIGURATION.md', 'docs/CUSTOMIZING.md', 'docs/COMPATIBILITY.md', 'docs/PLUGIN_LIBRARY_LISTING.md', 'docs/SUPPORT_THREAD.md'] as $doc) {
     $text = (string)file_get_contents($ROOT . '/' . $doc);
     preg_match_all('~Bootstrap5Template/(v[0-9.]+)~', $text, $m);
-    check("$doc quotes only $version, no readme.html, no GPL v2",
+    check("$doc quotes only $version, no readme.html, no GPL v3",
         array_diff(array_unique($m[1]), [$version]) === [] && stripos($text, 'readme.html') === false
-        && preg_match('~GPL v2|GPL-2|gpl-2\.0|License v2~i', $text) === 0);
+        && preg_match('~GPL v3|GPL-3|gpl-3\.0|License v3~i', $text) === 0);
 }
 foreach (['docs/PLUGIN_LIBRARY_LISTING.md', 'docs/SUPPORT_THREAD.md'] as $doc) {
     check("$doc carries no credit or history sentence", preg_match('~fork|thanks|rbarbour|drbyte~i', (string)file_get_contents($ROOT . '/' . $doc)) === 0);

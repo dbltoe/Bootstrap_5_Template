@@ -15,4 +15,4 @@ A responsive storefront template built on **Bootstrap 5.3** and **Font Awesome 7
 
 Zen Cart 3.0.0 on PHP 8.3, 8.4 or 8.5. Bootstrap, Font Awesome and jQuery load from public CDNs, pinned to exact versions with integrity hashes.
 
-Download: (GitHub release link, once published). README.md in the download covers installing, every setting, the colors tool, child templates and troubleshooting; once the template is installed, a superuser opens the same guide from the ReadMe button in Plugin Manager. License: GPL-3.0. Questions and reports are welcome here.
+Download: (GitHub release link, once published). README.md in the download covers installing, every setting, the colors tool, child templates and troubleshooting; once the template is installed, a superuser opens the same guide from the ReadMe button in Plugin Manager. License: GPL-2.0. Questions and reports are welcome here.

@@ -4,7 +4,7 @@
  *
  * @package initSystem
  * @copyright Copyright 2003-2016 Zen Cart Development Team
- * @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+ * @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
  * @author ZCAdditions.com, ZCA Bootstrap Template Initialization
  *
  * BOOTSTRAP 3.1.3

@@ -1,5 +1,5 @@
 <?php
-// @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+// @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
 // -----
 // Results markup for the Bootstrap 5 Plugin Template's AJAX search, rendered by
 // classes/ajax/zcAjaxBs5tSearch.php. In scope: $products_search, $search_results_count,

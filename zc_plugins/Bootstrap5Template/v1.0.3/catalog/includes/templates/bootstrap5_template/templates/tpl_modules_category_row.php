@@ -10,7 +10,7 @@
  * @package page
  * @copyright Copyright 2003-2005 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
- * @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+ * @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
  * @version $Id: tpl_modules_category_row.php 2986 2006-02-07 22:27:29Z drbyte $
  */
 require DIR_WS_MODULES . zen_get_module_directory('category_row.php');

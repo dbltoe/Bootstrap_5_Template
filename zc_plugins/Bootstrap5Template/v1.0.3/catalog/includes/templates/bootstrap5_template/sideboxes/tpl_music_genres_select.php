@@ -4,7 +4,7 @@
  *
  * @copyright Copyright 2003-2022 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
- * @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+ * @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
  * @version $Id: lat9 2022 Jul 05 Modified in v1.5.8-alpha $
  *
  * Bootstrap 5 Plugin Template: core's template_default file, with Bootstrap 5's visually-hidden

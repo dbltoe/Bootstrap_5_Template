@@ -1,5 +1,5 @@
 <?php
-// @license  https://www.gnu.org/licenses/gpl-3.0.html GNU General Public License v3.0
+// @license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0
 // -----
 // Header search for the Bootstrap 5 Plugin Template when the AJAX search is enabled: a button
 // that opens the search modal through Bootstrap's data API (no script needed to open it).
