@@ -262,7 +262,7 @@ report('each of those keeps a single GPL v2 @license line and no v3 one', array_
 report('every other PHP file carries the GPL v2 license line', array_values(array_map('bs5t_rel', array_filter($php, static fn($p) => !$isOpc($p) && strpos(file_get_contents($p), '@license  https://www.gnu.org/licenses/old-licenses/gpl-2.0.html GNU General Public License v2.0') === false))));
 report('no @license line names GPL v3', array_values(array_map('bs5t_rel', array_filter($files, static fn($p) => preg_match('~@license[^\n]*(gpl-3\.0|v3\.0|V3\.0|License v3)~', file_get_contents($p)) === 1))));
 report('no zen-cart.com license URL (it 404s)', array_values(array_map('bs5t_rel', array_filter($files, static fn($p) => strpos(file_get_contents($p), 'zen-cart.com/license') !== false))));
-check('no donation solicitation', preg_match('~donat(e|ion)|paypal\.me|buy me a coffee~i', implode('', array_map('file_get_contents', $files))) === 0);
+check('no donation solicitation outside the README\'s Donations section', preg_match('~donat(e|ion)|paypal\.me|buy me a coffee~i', preg_replace('~\n## Donations\n.*?(?=\n## )~s', '', implode('', array_map('file_get_contents', $files)))) === 0);
 check('no closing ?> at the end of a PHP file (templates excepted)', array_filter($php, static fn($p) => strpos($p, '/templates/') === false && preg_match('~\?>\s*$~', file_get_contents($p)) === 1) === []);
 check('README.md exists in the plugin, and no readme.html (it was served publicly from zc_plugins/)',
     is_file($PLUGIN . '/README.md') && !is_file($PLUGIN . '/readme.html'));

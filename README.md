@@ -151,6 +151,13 @@ First choose another template in **Tools > Template Selection** (Plugin Manager 
 
 Support is available through https://myzencartzone.com. The download also carries `docs/INSTALL.md`, `docs/CONFIGURATION.md`, `docs/CUSTOMIZING.md` and `docs/COMPATIBILITY.md` for more detail on installing, every setting, child templates and what was tested where.
 
+## Donations
+
+This plugin is free. If it has saved you time or money, a donation is always welcome.
+
+- Donate to JEANDRET, who maintains this plugin: https://myzencartzone.com/index.php?main_page=page&id=215
+- Donate to Zen Cart, the free, open-source software this plugin runs on: https://www.zen-cart.com/donate
+
 ## Changelog
 
 See `CHANGELOG.md`. Version 1.0.3 replaces readme.html with this guide, opened from the ReadMe button in Plugin Manager.
