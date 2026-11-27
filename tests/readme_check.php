@@ -34,7 +34,7 @@ check('LF line endings, one trailing newline', strpos($readme, "\r") === false &
 check('it tells a superuser where the guide opens from',
     strpos($readme, "Once it's installed, a superuser can open this guide from the **ReadMe** button in Plugin Manager.") !== false);
 check('it ends with Changelog, then License: GPL version 2, the GNU URL, the copyright sentence',
-    preg_match('~\n## Changelog\n\nSee `CHANGELOG\.md`\. [^\n]*' . preg_quote("Version $bare", '~') . '[^\n]*\n\n## License\n\nBootstrap 5 Plugin Template is free software under the GNU General Public License, version 2 \(https://www\.gnu\.org/licenses/old-licenses/gpl-2\.0\.html\); the full text is in `LICENSE`\. Copyright © 2026 My Zen Cart Host \(dbltoe\)\.\n$~', $readme) === 1);
+    preg_match('~\n## Changelog\n\nSee `CHANGELOG\.md`\. [^\n]*' . preg_quote("Version $bare", '~') . '[^\n]*\n\n## License\n\nBootstrap 5 Plugin Template is free software under the GNU General Public License, version 2 \(https://www\.gnu\.org/licenses/old-licenses/gpl-2\.0\.html\); the full text is in `LICENSE`\. Copyright © 2026 myZenCartZone\.com \(dbltoe\)\.\n$~', $readme) === 1);
 check('no GPL v3 left in it', preg_match('~GPL v3|GPL-3|gpl-3\.0|License v3|version 3(?![.\d])~i', $readme) === 0);
 check('no credit or history sentence in it (ZCA Bootstrap is named only as a template it installs beside)',
     preg_match('~fork|thank|rbarbour|drbyte|zcadditions|vinosdefrutas|credit~i', $readme) === 0);
