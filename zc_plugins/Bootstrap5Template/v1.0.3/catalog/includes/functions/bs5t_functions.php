@@ -29,6 +29,41 @@ function bs5t_template_active(): bool
     return $active[$template_dir];
 }
 
+// -----
+// "Load Bootstrap, jQuery and Font Awesome From" (BS5T_LIBRARY_SOURCE). With "This Store", a
+// library's CDN address becomes the copy shipped in this plugin's catalog/vendor/ folder: the
+// same bytes, so html_header.php's integrity hashes still apply. The shopper's browser then
+// needs no connection to jsDelivr, code.jquery.com or cdnjs before the first paint, which is
+// what phones on slow networks wait longest for. Anything not shipped here, or a copy that is
+// missing on disk, keeps its CDN address.
+//
+function bs5t_library_link(string $cdn_link): string
+{
+    global $tplSetting;
+
+    if (($tplSetting->BS5T_LIBRARY_SOURCE ?? 'CDN') !== 'This Store') {
+        return $cdn_link;
+    }
+    $map = [
+        'https://code.jquery.com/' => 'jquery/',
+        'https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/' => 'bootstrap-5.3.8/',
+        'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/' => 'fontawesome-7.3.1/',
+    ];
+    $vendor = dirname(__DIR__, 2) . '/vendor/';
+    foreach ($map as $prefix => $folder) {
+        if (str_starts_with($cdn_link, $prefix)) {
+            $file = $folder . substr($cdn_link, strlen($prefix));
+            if (!is_file($vendor . $file)) {
+                return $cdn_link;
+            }
+            // zc_plugins/<plugin>/<version>/catalog/vendor/..., from the store's root.
+            $version = dirname(__DIR__, 3);
+            return DIR_WS_CATALOG . 'zc_plugins/' . basename(dirname($version)) . '/' . basename($version) . '/catalog/vendor/' . $file;
+        }
+    }
+    return $cdn_link;
+}
+
 function bs5t_js_zone_list(string $varname = 'c2z'): string
 {
     global $db;

@@ -4,6 +4,7 @@
 
 | Setting | Default | What it does |
 |---|---|---|
+| Load Bootstrap, jQuery and Font Awesome From | CDN | *CDN*: jsDelivr, code.jquery.com and cdnjs. *This Store*: the same files (same integrity hashes) from the template's own `catalog/vendor/` folder, so no extra connections before the first paint. |
 | Header / Main Content / Footer Container Type | container-fluid | Full-width (`container-fluid`) or fixed-width (`container`) for that area. |
 | Responsive Left / Center / Right Column Width | 3 / 6 / 3 | Grid columns (of 12) for the left sideboxes, the page and the right sideboxes on large screens; must add up to 12. |
 | Float the Add Selected to Cart Button? | Always | Keeps the product listing's Add Selected to Cart button in view: Always, Small Devices Only, Never. |

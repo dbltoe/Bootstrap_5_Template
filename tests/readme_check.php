@@ -119,8 +119,8 @@ check('the settings render as a table', strpos($html, '<th>Setting</th>') !== fa
 preg_match_all('~^<tr><td>.*</td></tr>$~m', $html, $tableRows);
 $cellCounts = array_count_values(array_map(static fn($row) => substr_count($row, '<td>'), $tableRows[0]));
 ksort($cellCounts);
-check('both tables render, every row complete (25 settings of 3 cells, 6 troubleshooting rows of 2)',
-    substr_count($html, '<table>') === 2 && $cellCounts === [2 => 6, 3 => 25]);
+check('both tables render, every row complete (26 settings of 3 cells, 6 troubleshooting rows of 2)',
+    substr_count($html, '<table>') === 2 && $cellCounts === [2 => 6, 3 => 26]);
 check('the code samples render as blocks', substr_count($html, '<pre><code>') === 2 && strpos($html, '&#039;baseTemplate&#039; =&gt; &#039;bootstrap5_template&#039;,') !== false);
 check('the lists render', substr_count($html, '<ol>') === 1 && substr_count($html, '<ul>') >= 4);
 check('the note renders as a quote', substr_count($html, '<blockquote>') === 1);
@@ -169,6 +169,7 @@ preg_match_all("/\\('([^']*)', '(BS5T_[A-Z0-9_]+)', '([^']*)'/", substr($install
 // settings share one grouped row).
 $rows = [
     'BS5T_BOOTSTRAP_VERSION' => null,   // read-only, not a setting to explain
+    'BS5T_LIBRARY_SOURCE' => 'Load Bootstrap, jQuery and Font Awesome From',
     'BS5T_HEADER_CONTAINER' => 'Header Container Type',
     'BS5T_MAIN_CONTAINER' => 'Main Content Container Type',
     'BS5T_FOOTER_CONTAINER' => 'Footer Container Type',

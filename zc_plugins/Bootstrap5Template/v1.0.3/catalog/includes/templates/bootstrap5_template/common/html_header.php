@@ -74,6 +74,12 @@ if (!empty($zca_load_fa_brands)) {
         'type' => 'style',
     ];
 }
+// "Load Bootstrap, jQuery and Font Awesome From: This Store" swaps each address for the copy
+// shipped in the plugin (bs5t_functions.php); the integrity hashes are the same either way.
+foreach ($preloads as $bs5t_key => $bs5t_load) {
+    $preloads[$bs5t_key]['link'] = bs5t_library_link($bs5t_load['link']);
+}
+unset($bs5t_key, $bs5t_load);
 
 // -----
 // A dark page background (the Black color scheme, or a store's own dark colors) switches

@@ -3,7 +3,7 @@
 ## [1.0.3] - 2026-11-11
 
 - **readme.html is replaced by README.md.** The ReadMe button in Plugin Manager opens it inside the admin, for superusers only, in its own window (`index.php?cmd=bootstrap5_template_readme`); it is no longer a public file under `zc_plugins/`. The same README.md is at the root of the download.
-- Nothing changes on the storefront or in the settings.
+- **New setting: Load Bootstrap, jQuery and Font Awesome From** (*CDN* by default, so nothing changes until you choose). *This Store* serves Bootstrap 5.3.8, jQuery 3.7.1 and Font Awesome 7.3.1 from copies shipped in the template's `catalog/vendor/` folder, byte-for-byte the CDN files (the same integrity hashes are checked). The page then needs no connection to jsDelivr, code.jquery.com or cdnjs before it can draw, which Lighthouse reports as *render-blocking requests* on phones. Upgrading adds the setting.
 
 Upgrading: put the v1.0.3 folder beside the old one and click **Upgrade** in Admin > Modules > Plugin Manager. Your settings and colors are kept.
 

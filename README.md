@@ -18,7 +18,7 @@ A responsive storefront template for Zen Cart 3.0.0, built on **Bootstrap 5.3** 
 
 - Zen Cart **3.0.0** (encapsulated templates arrived in 3.0.0; earlier versions can't use this package).
 - PHP **8.3, 8.4 or 8.5**, the versions Zen Cart 3.0.0 supports.
-- Your shoppers' browsers load Bootstrap 5.3.8, Font Awesome 7.3.1 and jQuery 3.7.1 from public CDNs (cdn.jsdelivr.net, cdnjs.cloudflare.com and code.jquery.com). Each file is pinned to its exact version and checked by its integrity hash, so a changed file is refused rather than run. If your site sends a Content-Security-Policy header, allow those three hosts.
+- By default your shoppers' browsers load Bootstrap 5.3.8, Font Awesome 7.3.1 and jQuery 3.7.1 from public CDNs (cdn.jsdelivr.net, cdnjs.cloudflare.com and code.jquery.com). Each file is pinned to its exact version and checked by its integrity hash, so a changed file is refused rather than run. If your site sends a Content-Security-Policy header, allow those three hosts, or set **Load Bootstrap, jQuery and Font Awesome From** to *This Store* to serve the same files, shipped in the template's `catalog/vendor/` folder, from your own server. (Bootstrap and jQuery are MIT licensed; Font Awesome Free's CSS is MIT and its fonts SIL OFL 1.1. Their license files are beside them.)
 
 ## Installing
 
@@ -42,6 +42,7 @@ Everything is under **Configuration > Bootstrap 5 Plugin Template Settings**.
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| Load Bootstrap, jQuery and Font Awesome From | CDN | *CDN* loads the three libraries from jsDelivr, code.jquery.com and cdnjs. *This Store* serves the same files, shipped with the template, from your own server, so the page needs no connection to those sites before it can draw; phones on slow connections feel it most (Lighthouse's *render-blocking requests*). |
 | Header Container Type | container-fluid | Full-width (`container-fluid`) or fixed-width (`container`) header. |
 | Main Content Container Type | container-fluid | The same choice for the sideboxes and page content. |
 | Footer Container Type | container-fluid | The same choice for the footer. |

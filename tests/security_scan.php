@@ -9,7 +9,17 @@ require __DIR__ . '/_bootstrap.php';
 
 $PLUGIN = bs5t_plugin_dir();
 $files = bs5t_files();
-$php = array_values(array_filter($files, static fn($p) => substr($p, -4) === '.php'));
+
+// catalog/vendor/ holds Bootstrap 5.3.8, jQuery 3.7.1 and Font Awesome 7.3.1 exactly as their
+// authors publish them (served when BS5T_LIBRARY_SOURCE is "This Store"; Zen Cart core ships its
+// own jquery.min.js the same way). They are minified by their authors, use innerHTML, and name
+// icons like fa-donate, so the content checks below leave them out. Instead, the section at the
+// end proves each one is the published file: a pinned SHA-256 per file, nothing else in the
+// folder, and every script and stylesheet matching the integrity hash html_header.php sends.
+$vendorFiles = array_values(array_filter($files, static fn($p) => strpos(bs5t_rel($p), 'catalog/vendor/') === 0));
+$files = array_values(array_diff($files, $vendorFiles));
+
+$php =array_values(array_filter($files, static fn($p) => substr($p, -4) === '.php'));
 $js = array_values(array_filter($files, static fn($p) => substr($p, -3) === '.js'));
 $css = array_values(array_filter($files, static fn($p) => substr($p, -4) === '.css'));
 
@@ -282,5 +292,49 @@ check('it echoes only the escape-first Markdown render',
 check('it is behind the admin login and superusers only',
     strpos($readmePageSrc, "require 'includes/application_top.php';") !== false
     && strpos($readmePageSrc, "if (!function_exists('zen_is_superuser') || !zen_is_superuser()) {") !== false);
+
+section('catalog/vendor/: the libraries exactly as published');
+// Pinned 2026-11-29 from code.jquery.com, cdn.jsdelivr.net and cdnjs (the fonts were the same
+// bytes on jsDelivr's @fortawesome/fontawesome-free@7.3.1). A new library version means new
+// pins here, new integrity hashes in html_header.php and new prefixes in bs5t_library_link().
+$pinned = [
+    'bootstrap-5.3.8/LICENSE' => '4620c84ad5ce8602ff65640ed6b7c8b78ebb9e036584f0ebc1ccc88206a4bb51',
+    'bootstrap-5.3.8/css/bootstrap.min.css' => 'd85327d99c7a3ee1f9b5d0500d1370acea3ad2db39c163c2f51f232baedbdede',
+    'bootstrap-5.3.8/js/bootstrap.bundle.min.js' => 'e4fd49181388c48ec5040bd3fe66f57c29c8e67fcd8502b3354b96ec7ab47cc7',
+    'fontawesome-7.3.1/LICENSE.txt' => '20c6f40715a567c97b80f6944beb8bb325835cab47ea7dcab89ee3b8e077eced',
+    'fontawesome-7.3.1/css/brands.min.css' => 'a0cb780acb8abde232376e88205124fb6a9992c24f73fcdba8e5cdfc9e98c07f',
+    'fontawesome-7.3.1/css/fontawesome.min.css' => '405bfb2a5312e363b88650a68ed90b6c06c41d5cfa3cbf5c68251cafafb3c078',
+    'fontawesome-7.3.1/css/solid.min.css' => '01219b97103029774a3e8cb1b22803490beec1df828895dfd9c5fd0d4798da25',
+    'fontawesome-7.3.1/webfonts/fa-brands-400.woff2' => 'ff66d1cfb67dbe3da432bbe36572cabfa4eef0e591303c2cba111474ba1d15bc',
+    'fontawesome-7.3.1/webfonts/fa-solid-900.woff2' => '24e5fae26b41c08b2df81c91669f5aaae71d81a84a4713fc56b5c621b78dd456',
+    'jquery/LICENSE.txt' => 'd4db9ebe6f29f5168eac45ad713f055623ac5d0dcd5ba92da23d650ae012020d',
+    'jquery/jquery-3.7.1.min.js' => 'fc9a93dd241f6b045cbff0481cf4e1901becd0e12fb45166a8f17f95823f0b1a',
+];
+$found = [];
+foreach ($vendorFiles as $p) {
+    $found[substr(bs5t_rel($p), strlen('catalog/vendor/'))] = hash_file('sha256', $p);
+}
+ksort($found);
+report('every vendor file is a pinned, published file, and nothing else is there',
+    array_keys(array_diff_assoc($found, $pinned) + array_diff_key($pinned, $found)));
+$header = (string)file_get_contents($PLUGIN . '/catalog/includes/templates/bootstrap5_template/common/html_header.php');
+preg_match_all("~'link' => '([^']+)',\s*'integrity' => '(sha(256|384|512))-([^']+)'~", $header, $libs, PREG_SET_ORDER);
+$mismatch = [];
+$fnSrc = (string)file_get_contents($PLUGIN . '/catalog/includes/functions/bs5t_functions.php');
+preg_match_all("~'(https://[^']+)' => '([^']+/)'~", $fnSrc, $prefixes, PREG_SET_ORDER);
+foreach ($libs as $lib) {
+    $local = null;
+    foreach ($prefixes as $pre) {
+        if (strpos($lib[1], $pre[1]) === 0) {
+            $local = $pre[2] . substr($lib[1], strlen($pre[1]));
+        }
+    }
+    $file = $PLUGIN . '/catalog/vendor/' . $local;
+    if ($local === null || !is_file($file) || base64_encode(hash_file($lib[2], $file, true)) !== $lib[4]) {
+        $mismatch[] = $lib[1];
+    }
+}
+check('all 6 libraries html_header.php loads have a local copy with the same integrity hash', count($libs) === 6 && $mismatch === []);
+report('...and none is missing or different', $mismatch);
 
 bs5t_done('security scan clean');

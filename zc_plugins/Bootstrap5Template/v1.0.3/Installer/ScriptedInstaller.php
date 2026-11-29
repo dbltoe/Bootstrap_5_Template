@@ -36,7 +36,7 @@ class ScriptedInstaller extends ScriptedInstallBase
 
     // -----
     // The settings INSERT is INSERT IGNORE, so running it again adds only the settings a newer
-    // release introduced (v1.0.1: BS5T_REVIEWS_SIDEBOX_HIDE_EMPTY) and leaves every value the
+    // release introduced (v1.0.1: BS5T_REVIEWS_SIDEBOX_HIDE_EMPTY; v1.0.3: BS5T_LIBRARY_SOURCE) and leaves every value the
     // store has changed alone. The read-only version setting is the one row that's rewritten.
     //
     protected function executeUpgrade($oldVersion)
@@ -121,6 +121,8 @@ class ScriptedInstaller extends ScriptedInstallBase
                 (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, date_added, sort_order, use_function, set_function)
              VALUES
                 ('Bootstrap 5 Plugin Template Version', 'BS5T_BOOTSTRAP_VERSION', '$template_version', 'Displays the template\'s current version.', $cgi, now(), 0, NULL, 'zen_cfg_read_only('),
+
+                ('Load Bootstrap, jQuery and Font Awesome From', 'BS5T_LIBRARY_SOURCE', 'CDN', 'Where shoppers get Bootstrap 5.3.8, jQuery 3.7.1 and Font Awesome 7.3.1.<br><b>CDN</b> (the default): from jsDelivr, code.jquery.com and cdnjs.<br><b>This Store</b>: the same files, shipped with this template, from your own server. The page then needs no connection to those three sites before it can draw, which helps most on phones with slow connections (Lighthouse calls it <em>render-blocking requests</em>). The files are identical either way; their integrity hashes are checked in both cases.', $cgi, now(), 10, NULL, 'zen_cfg_select_option([\'CDN\', \'This Store\'],'),
 
                 ('Header Container Type', 'BS5T_HEADER_CONTAINER', 'container-fluid', 'Choose the type of <samp>container</samp> used to display the site\'s header. Bootstrap\'s <a href=\"https://getbootstrap.com/docs/5.3/layout/containers/\" target=\"_blank\" rel=\"noreferrer noopener\">containers documentation</a> explains the difference between the two types.', $cgi, now(), 100, NULL, 'zen_cfg_select_option([\'container-fluid\', \'container\',],'),
 
