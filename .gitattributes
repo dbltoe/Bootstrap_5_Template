@@ -10,3 +10,4 @@
 *.zip binary
 # Third-party libraries ship byte for byte (their integrity hashes are checked): never touch line endings.
 **/catalog/vendor/** -text
+tests             export-ignore
