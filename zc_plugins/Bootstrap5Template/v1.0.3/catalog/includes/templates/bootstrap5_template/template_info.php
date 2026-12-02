@@ -18,7 +18,7 @@ $bs5t_template_version = 'Version ' . ltrim(basename(dirname(__DIR__, 4)), 'v');
 $template_name = 'Bootstrap 5 Plugin Template (' . $bs5t_template_version . ')';
 $template_version = $bs5t_template_version;
 unset($bs5t_template_version);
-$template_author = 'My Zen Cart Host (dbltoe)';
+$template_author = 'myZenCartZone.com (dbltoe)';
 $template_description = 'A responsive storefront template for <em>Zen Cart <b>v3.0.0</b></em> on PHP 8.3 through 8.5, built on Bootstrap 5.3 and Font Awesome 7 and installed and removed entirely from the Plugin Manager. Its default colors meet WCAG AAA contrast; change them under Tools &gt; Bootstrap 5 Colors.';
 $template_screenshot = 'scr_bootstrap5_template.jpg';
 

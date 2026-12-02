@@ -26,7 +26,7 @@ check('the repository-root README.md is byte-identical to the plugin\'s',
 $readmeLines = explode("\n", $readme);
 check('it opens with the title, then the version line in the agreed shape',
     $readmeLines[0] === '# Bootstrap 5 Plugin Template' && $readmeLines[1] === ''
-    && $readmeLines[2] === "Version $bare · Zen Cart 3.0.0 · PHP 8.3 through 8.5 · GPL v2 · by My Zen Cart Host (dbltoe)");
+    && $readmeLines[2] === "Version $bare · Zen Cart 3.0.0 · PHP 8.3 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)");
 check("Template Selection's name in it is this version's ($bare)", strpos($readme, "**Bootstrap 5 Plugin Template (Version $bare)**") !== false);
 preg_match_all('~zc_plugins/Bootstrap5Template/(v[0-9.]+)~', $readme, $quoted);
 check('any version folder it quotes is this one', array_diff(array_unique($quoted[1]), [$version]) === []);

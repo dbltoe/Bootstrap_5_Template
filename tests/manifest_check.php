@@ -21,7 +21,7 @@ foreach (['pluginVersion', 'pluginName', 'pluginDescription', 'pluginAuthor', 'p
 check("pluginVersion matches the folder ($folder)", $m['pluginVersion'] === $folder);
 check('no version-specific path is hard-coded in the manifest', strpos($src, 'zc_plugins/Bootstrap5Template/v') === false);
 check('the description carries no credit or history sentence', preg_match('~fork|thanks|lat9|ZCA~i', strip_tags($desc)) === 0);
-check('pluginAuthor is exactly "My Zen Cart Host (dbltoe)"', $m['pluginAuthor'] === 'My Zen Cart Host (dbltoe)');
+check('pluginAuthor is exactly "myZenCartZone.com (dbltoe)"', $m['pluginAuthor'] === 'myZenCartZone.com (dbltoe)');
 check('pluginName is "Bootstrap 5 Plugin Template (Version x.y.z)" for this folder and fits plugin_control.name (varchar 64)',
     $m['pluginName'] === 'Bootstrap 5 Plugin Template (Version ' . ltrim($folder, 'v') . ')' && strlen($m['pluginName']) <= 64);
 check('pluginId is an int (0 until the Library assigns one)', is_int($m['pluginId']));

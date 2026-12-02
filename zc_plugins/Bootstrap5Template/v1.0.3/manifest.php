@@ -49,7 +49,7 @@ return [
         'A responsive storefront template for Zen Cart 3.0.0 built on Bootstrap 5.3 and Font Awesome 7, '
         . 'installed and removed entirely from the Plugin Manager.'
         . $bs5tLinks,
-    'pluginAuthor' => 'My Zen Cart Host (dbltoe)',
+    'pluginAuthor' => 'myZenCartZone.com (dbltoe)',
     // Plugins Library id. 0 until the Library assigns one (submissions are on hold).
     'pluginId' => 0,
     // Encapsulated templates exist only from 3.0.0 (TemplateResolver).

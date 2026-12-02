@@ -1,6 +1,6 @@
 # Bootstrap 5 Plugin Template
 
-Version 1.0.3 · Zen Cart 3.0.0 · PHP 8.3 through 8.5 · GPL v2 · by My Zen Cart Host (dbltoe)
+Version 1.0.3 · Zen Cart 3.0.0 · PHP 8.3 through 8.5 · GPL v2 · by myZenCartZone.com (dbltoe)
 
 A responsive storefront template for Zen Cart 3.0.0 on Bootstrap 5.3 and Font Awesome 7, installed, upgraded and removed from Plugin Manager.
 
