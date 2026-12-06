@@ -15,6 +15,11 @@ Released 2026-11-11.
   CDN files (the same integrity hashes are checked). The page then
   needs no connection to jsDelivr, code.jquery.com or cdnjs before it
   can draw. Upgrading adds the setting.
+- Fix: a music product with no media collections printed two stray
+  </div> tags (the Media Manager card's closing tags sat outside its
+  "has media" check), which closed the product page's own boxes early
+  and broke its layout. The card now opens and closes only when there
+  is media to show, as in Zen Cart's own template.
 
 v1.0.2
 ------

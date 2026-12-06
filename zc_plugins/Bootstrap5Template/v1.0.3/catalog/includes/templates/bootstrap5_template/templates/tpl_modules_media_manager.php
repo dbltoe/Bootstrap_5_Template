@@ -39,8 +39,10 @@ foreach($za_media_manager as $za_media_key => $za_media) {
 
 <?php
   }
-  }
 ?>
   </div>
 </div>
 <!--eof media manager card-->
+<?php
+  }
+?>

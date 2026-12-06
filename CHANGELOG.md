@@ -4,6 +4,7 @@
 
 - **readme.html is replaced by README.md.** The ReadMe button in Plugin Manager opens it inside the admin, for superusers only, in its own window (`index.php?cmd=bootstrap5_template_readme`); it is no longer a public file under `zc_plugins/`. The same README.md is at the root of the download.
 - **New setting: Load Bootstrap, jQuery and Font Awesome From** (*CDN* by default, so nothing changes until you choose). *This Store* serves Bootstrap 5.3.8, jQuery 3.7.1 and Font Awesome 7.3.1 from copies shipped in the template's `catalog/vendor/` folder, byte-for-byte the CDN files (the same integrity hashes are checked). The page then needs no connection to jsDelivr, code.jquery.com or cdnjs before it can draw, which Lighthouse reports as *render-blocking requests* on phones. Upgrading adds the setting.
+- **Fix: stray `</div>` tags on music products without media.** In `tpl_modules_media_manager.php` the Media Manager card's two closing tags sat outside its `$zv_product_has_media` check, so a music product with no media collections printed two `</div>` tags with no opening ones. They closed the product page's own containers early and broke its layout. The card now opens and closes only when there is media to show, as in Zen Cart's own template.
 
 Upgrading: put the v1.0.3 folder beside the old one and click **Upgrade** in Admin > Modules > Plugin Manager. Your settings and colors are kept.
 
