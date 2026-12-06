@@ -2,11 +2,12 @@
 
 ## [1.0.2] - 2026-11-08
 
-Three fixes from lat9's ZCA Bootstrap v3.8.1, which this template is forked from.
+Three fixes from lat9's ZCA Bootstrap v3.8.1, which this template is forked from. The release files were updated on 2026-12-06, still as version 1.0.2, to add the Media Manager fix at the end of this list.
 
 - The hidden Back to Top button no longer catches clicks. It was invisible but still there, so on the shopping cart page it covered the right edge of the Checkout button until the page was scrolled. It now also stays out of the keyboard tab order while hidden (lat9 GitHub #567).
 - Split login (Use Split-Login Mode, or PayPal Express Checkout enabled): Returning Customers now comes before New Customers. The sign-in email field is focused when the page opens, and with create-account above it the browser scrolled the create-account section out of view (lat9 GitHub #570).
 - Centerbox carousels (New, Featured, Specials) no longer show their products stacked down the page for a moment before the slides appear. The products stay in one row until the script builds the slides, and the slides are built as soon as the page is ready instead of after every image has loaded (lat9 GitHub #572).
+- **Fix: stray `</div>` tags on music products without media.** In `tpl_modules_media_manager.php` the Media Manager card's two closing tags sat outside its `$zv_product_has_media` check, so a music product with no media collections printed two `</div>` tags with no opening ones. They closed the product page's own containers early and broke its layout. The card now opens and closes only when there is media to show, as in Zen Cart's own template.
 
 ## [1.0.1] - 2026-11-02
 
