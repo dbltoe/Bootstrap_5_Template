@@ -10,6 +10,7 @@
   - Previous and Next have their names for screen readers (in the pop-up they had none), and their arrows are shown at full strength. Bootstrap's 50% left them under 3:1.
   - The banner carousels' slide buttons are named "Slide 2 of 4" and so on, and each is 44 x 44 px. They now sit on the banner's bottom edge, inside it, so they never reach over the content below.
   - The pop-up's thumbnails are named "Photo 2 of 11" and so on, are no longer dimmed, and a frame marks the photo on show. The names are `BS5T_CAROUSEL_SLIDE_N_OF_M` and `BS5T_CAROUSEL_PHOTO_N_OF_M` in the template's language file.
+- **Fix: an empty `HEADER_LOGO_IMAGE` printed a broken logo image.** With the logo image set to an empty string, the header now leaves out the logo, and the tagline (or the "Header Position 2" banner) takes the full width. With no tagline and no banner either, the header prints no branding block at all. The space under the navigation bar stays as it was.
 
 Upgrading: put the v1.0.3 folder beside the old one and click **Upgrade** in Admin > Modules > Plugin Manager. Your settings and colors are kept.
 

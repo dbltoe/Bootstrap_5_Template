@@ -33,6 +33,11 @@ Released 2026-11-11.
   on, are 44 x 44 px, and sit on the banner's bottom edge, inside it.
   The pop-up's thumbnails are named "Photo 2 of 11" and so on, are no
   longer dimmed, and a frame marks the photo on show.
+- Fix: an empty HEADER_LOGO_IMAGE printed a broken logo image. The
+  header now leaves out the logo, and the tagline (or the "Header
+  Position 2" banner) takes the full width. With no tagline and no
+  banner either, the header prints no branding block at all. The
+  space under the navigation bar stays as it was.
 
 v1.0.2
 ------

@@ -92,12 +92,20 @@ require DIR_WS_MODULES . zen_get_module_sidebox_directory('search_header.php');
     // output in an active 'Header Position 1' banner.
     //
     echo $navbar_spacer;
+
+// -----
+// A store that sets HEADER_LOGO_IMAGE to an empty string gets no logo column,
+// and with no tagline or "Header Position 2" banner either, no branding block at all.
+//
+$header_logo_present = (trim((string)HEADER_LOGO_IMAGE) !== '');
+$tagline_banner_section_present = (($tplSetting->SHOW_BANNERS_GROUP_SET2 !== '' && $banner = zen_banner_exists('dynamic', $tplSetting->SHOW_BANNERS_GROUP_SET2)) || HEADER_SALES_TEXT !== '');
+if ($header_logo_present === true || $tagline_banner_section_present === true) {
 ?>
     <div id="logoWrapper">
         <div id="logo" class="row align-items-center px-3 pb-3">
 <?php
-$tagline_banner_section_present = (($tplSetting->SHOW_BANNERS_GROUP_SET2 !== '' && $banner = zen_banner_exists('dynamic', $tplSetting->SHOW_BANNERS_GROUP_SET2)) || HEADER_SALES_TEXT !== '');
-$sales_text_class = ($tagline_banner_section_present === true) ? 'col-sm-4' : 'col-sm-12';
+    if ($header_logo_present === true) {
+        $sales_text_class = ($tagline_banner_section_present === true) ? 'col-sm-4' : 'col-sm-12';
 ?>
             <div class="<?= $sales_text_class ?>">
                 <a id="hdr-img" class="d-block" href="<?= zen_href_link(FILENAME_DEFAULT) ?>" aria-label="<?= TEXT_HEADER_ARIA_LABEL_LOGO ?>">
@@ -105,42 +113,48 @@ $sales_text_class = ($tagline_banner_section_present === true) ? 'col-sm-4' : 'c
                 </a>
             </div>
 <?php
-if ($tagline_banner_section_present === true) {
+    }
+
+    if ($tagline_banner_section_present === true) {
+        $tagline_class = ($header_logo_present === true) ? 'col-sm-8' : 'col-12';
 ?>
-            <div id="taglineWrapper" class="col-sm-8 text-center">
+            <div id="taglineWrapper" class="<?= $tagline_class ?> text-center">
 <?php
-    if (HEADER_SALES_TEXT !== '') {
+        if (HEADER_SALES_TEXT !== '') {
 ?>
                 <div id="tagline" class="text-center"><?= HEADER_SALES_TEXT ?></div>
 <?php
-    }
+        }
 
-    if ($tplSetting->SHOW_BANNERS_GROUP_SET2 !== '' && $banner !== false) {
-        // -----
-        // Set variables used by the banner-carousel.
-        //
-        $find_banners = zen_build_banners_group($tplSetting->SHOW_BANNERS_GROUP_SET2);
-        $banner_group = 2;
+        if ($tplSetting->SHOW_BANNERS_GROUP_SET2 !== '' && $banner !== false) {
+            // -----
+            // Set variables used by the banner-carousel.
+            //
+            $find_banners = zen_build_banners_group($tplSetting->SHOW_BANNERS_GROUP_SET2);
+            $banner_group = 2;
 ?>
                 <div class="zca-banner bannerTwo rounded pt-1">
 <?php
-        if ($tplSetting->BS5T_ACTIVATE_BANNER_TWO_CAROUSEL === 'true') {
-            require $template->get_template_dir('tpl_zca_banner_carousel.php', DIR_WS_TEMPLATE, $current_page_base, 'common') . '/tpl_zca_banner_carousel.php';
-        } else {
-            echo zen_display_banner('static', $banner);
-        }
+            if ($tplSetting->BS5T_ACTIVATE_BANNER_TWO_CAROUSEL === 'true') {
+                require $template->get_template_dir('tpl_zca_banner_carousel.php', DIR_WS_TEMPLATE, $current_page_base, 'common') . '/tpl_zca_banner_carousel.php';
+            } else {
+                echo zen_display_banner('static', $banner);
+            }
 ?>
                 </div>
 <?php
-    }
+        }
 ?>
             </div>
 <?php
-}
-// no HEADER_SALES_TEXT or SHOW_BANNERS_GROUP_SET2
+    }
 ?>
         </div>
     </div>
+<?php
+}
+// no logo, no HEADER_SALES_TEXT and no SHOW_BANNERS_GROUP_SET2: no branding block
+?>
 <!--eof-branding display-->
 <?php
 // Display all header alerts via messageStack:
