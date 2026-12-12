@@ -139,15 +139,15 @@ table.tabTable td {
     font-weight: bold;
     text-decoration: underline;
 }
-/* The image pop-up's Previous and Next buttons: full strength (Bootstrap's 50% left the
-   arrows under 3:1 against the pop-up), and a ring while they have keyboard focus
-   (Bootstrap's :focus rule removes the browser's own). */
-#carousel-btn-toolbar .carousel-control-prev,
-#carousel-btn-toolbar .carousel-control-next {
+/* Every carousel's Previous and Next buttons: full strength (Bootstrap's 50% left the
+   arrows under 3:1), and a ring while they have keyboard focus (Bootstrap's :focus rule
+   removes the browser's own). */
+.carousel-control-prev,
+.carousel-control-next {
     opacity: 1;
 }
-#carousel-btn-toolbar .carousel-control-prev:focus-visible,
-#carousel-btn-toolbar .carousel-control-next:focus-visible {
+.carousel-control-prev:focus-visible,
+.carousel-control-next:focus-visible {
     outline: 3px solid;
     outline-offset: -3px;
 }

@@ -44,16 +44,16 @@ if ($bs4_hp_banners->EOF) {
 }
 ?>
 <div id="carouselHomeSlider" class="carousel banner-carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
-    <ol class="carousel-indicators">
+    <div class="carousel-indicators">
 <?php
-for ($i = 0, $n = count($bs4_hp_banners), $hp_class = ' class="active"'; $i < $n; $i++) {
+for ($i = 0, $n = count($bs4_hp_banners), $hp_class = ' class="active" aria-current="true"'; $i < $n; $i++) {
 ?>
-        <li data-bs-target="#carouselHomeSlider" data-bs-slide-to="<?= $i ?>"<?= $hp_class ?>></li>
+        <button type="button" data-bs-target="#carouselHomeSlider" data-bs-slide-to="<?= $i ?>" aria-label="<?= sprintf(BS5T_CAROUSEL_SLIDE_N_OF_M, $i + 1, $n) ?>"<?= $hp_class ?>></button>
 <?php
     $hp_class = '';
 }
 ?>
-    </ol>
+    </div>
     <div class="carousel-inner">
 <?php
 $hp_class = 'active';
@@ -82,14 +82,14 @@ foreach ($bs4_hp_banners as $row) {
 //
 if ($n > 1) {
 ?>
-    <a class="carousel-control-prev" data-bs-target="#carouselHomeSlider" role="button" data-bs-slide="prev">
+    <button type="button" class="carousel-control-prev" data-bs-target="#carouselHomeSlider" data-bs-slide="prev">
         <span><i class="fas fa-lg fa-chevron-left" aria-hidden="true"></i></span>
         <span class="visually-hidden"><?= BUTTON_PREVIOUS_ALT ?></span>
-    </a>
-    <a class="carousel-control-next" data-bs-target="#carouselHomeSlider" role="button" data-bs-slide="next">
+    </button>
+    <button type="button" class="carousel-control-next" data-bs-target="#carouselHomeSlider" data-bs-slide="next">
         <span><i class="fas fa-lg fa-chevron-right" aria-hidden="true"></i></span>
         <span class="visually-hidden"><?= BUTTON_NEXT_ALT ?></span>
-    </a>
+    </button>
 <?php
 }
 ?>

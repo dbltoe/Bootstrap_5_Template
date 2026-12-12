@@ -59,9 +59,9 @@ if ($num_images !== 0) {
     $col = 0;
     $slideNumber = 1;
     foreach ($images_array as $base_image) {
-        $thumb = '<a id="carousel-selector-' . $slideNumber . '" data-bs-slide-to="' . $slideNumber . '" data-bs-target="#productImagesCarousel">';
+        $thumb = '<button type="button" id="carousel-selector-' . $slideNumber . '" data-bs-slide-to="' . $slideNumber . '" data-bs-target="#productImagesCarousel" aria-label="' . sprintf(BS5T_CAROUSEL_PHOTO_N_OF_M, $slideNumber + 1, $num_images + 1) . '">';
         $thumb .= zen_image($base_image, $products_name, $tplSetting->SMALL_IMAGE_WIDTH, $tplSetting->SMALL_IMAGE_HEIGHT);
-        $thumb .= '</a>';
+        $thumb .= '</button>';
         $slideNumber++;
 
         // List Box array generation:

@@ -111,14 +111,14 @@ foreach ($list_box_contents as $row => $cols) {
 }
 ?>
             </div>
-            <a class="carousel-control-prev d-inline-block text-start" role="button" data-bs-slide="prev" data-bs-target="#centerbox-carousel-<?= $centerbox_carousel_count ?>">
+            <button type="button" class="carousel-control-prev d-inline-block text-start" data-bs-slide="prev" data-bs-target="#centerbox-carousel-<?= $centerbox_carousel_count ?>">
                 <span><i class="fas fa-lg fa-chevron-left" aria-hidden="true"></i></span>
                 <span class="visually-hidden"><?= BUTTON_PREVIOUS_ALT ?></span>
-            </a>
-            <a class="carousel-control-next d-inline-block text-end" role="button" data-bs-slide="next" data-bs-target="#centerbox-carousel-<?= $centerbox_carousel_count ?>">
+            </button>
+            <button type="button" class="carousel-control-next d-inline-block text-end" data-bs-slide="next" data-bs-target="#centerbox-carousel-<?= $centerbox_carousel_count ?>">
                 <span><i class="fas fa-lg fa-chevron-right" aria-hidden="true"></i></span>
                 <span class="visually-hidden"><?= BUTTON_NEXT_ALT ?></span>
-            </a>
+            </button>
         </div>
     </div>
 </div>

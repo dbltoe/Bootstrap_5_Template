@@ -396,11 +396,18 @@ button.carousel-control-prev:focus-visible,
 button.carousel-control-next:focus-visible {
     color: var(--bs5t_carousel_prev_next_color_hover);
 }
-#carousel-btn-toolbar .carousel-control-prev:focus-visible,
-#carousel-btn-toolbar .carousel-control-next:focus-visible {
+.carousel-control-prev:focus-visible,
+.carousel-control-next:focus-visible {
     outline-color: var(--bs5t_carousel_prev_next_color_hover);
 }
-.banner-carousel .carousel-indicators li {
+#productImagesCarousel .carousel-indicators [data-bs-target]:focus-visible,
+.banner-carousel .carousel-indicators [data-bs-target]:focus-visible {
+    outline-color: var(--bs5t_carousel_prev_next_color_hover);
+}
+#productImagesCarousel .carousel-indicators .active {
+    border-color: var(--bs5t_carousel_prev_next_color_hover);
+}
+.banner-carousel .carousel-indicators [data-bs-target] {
     background-color: var(--bs5t_carousel_banner_indicators_background_color);
 }
 

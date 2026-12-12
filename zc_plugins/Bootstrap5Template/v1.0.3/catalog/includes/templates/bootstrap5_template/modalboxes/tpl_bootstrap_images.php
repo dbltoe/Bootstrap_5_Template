@@ -69,13 +69,13 @@ if ($flag_show_product_info_additional_images !== '0' && $num_images > 0) {
                                 <!-- main slider carousel nav controls -->
 
                                 <ul class="carousel-indicators list-inline mx-auto justify-content-center py-3">
-                                    <li class="list-inline-item active">
-                                        <a id="carousel-selector-0" class="selected" data-bs-slide-to="0" data-bs-target="#productImagesCarousel">
+                                    <li class="list-inline-item">
+                                        <button type="button" id="carousel-selector-0" class="active" aria-current="true" data-bs-slide-to="0" data-bs-target="#productImagesCarousel" aria-label="<?= sprintf(BS5T_CAROUSEL_PHOTO_N_OF_M, 1, ($flag_show_product_info_additional_images !== '0') ? (int)$num_images + 1 : 1) ?>">
 <?php
 require DIR_WS_MODULES . zen_get_module_directory('main_product_image.php');
 ?>
                                             <?= zen_image($products_image_large, $products_name, $tplSetting->SMALL_IMAGE_WIDTH, $tplSetting->SMALL_IMAGE_HEIGHT) ?>
-                                        </a>
+                                        </button>
                                     </li>
 <?php
 require DIR_WS_MODULES . zen_get_module_directory('bootstrap_additional_images.php');

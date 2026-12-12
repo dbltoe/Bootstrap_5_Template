@@ -126,6 +126,13 @@ $define = [
     'BS5T_SKIP_TO_MAIN_CONTENT' => 'Skip to Main Content',
 
 // -----
+// Names for the carousels' slide buttons (the dashes under the banner carousels and
+// the thumbnails in the product image pop-up): %1$u is the slide, %2$u how many there are.
+//
+    'BS5T_CAROUSEL_SLIDE_N_OF_M' => 'Slide %1$u of %2$u',
+    'BS5T_CAROUSEL_PHOTO_N_OF_M' => 'Photo %1$u of %2$u',
+
+// -----
 // Screen-reader-only note appended to links that open a new window or tab.
 //
     'BS5T_TEXT_OPENS_NEW_WINDOW' => ' (opens in a new window)',

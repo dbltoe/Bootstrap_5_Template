@@ -23,10 +23,16 @@ Released 2026-11-11.
 - Fix: the large photos in the product image pop-up had the alt text
   "A generic image". They now use the product's name, as the
   thumbnails under them already did.
-- Fix: the image pop-up's Previous and Next controls couldn't be
-  reached from the keyboard and had no name for screen readers. They
-  are now buttons with a focus ring, and their arrows are shown at
-  full strength.
+- Fix: no carousel could be worked from the keyboard. Previous, Next
+  and the slide buttons were links with no address, so the Tab key
+  skipped them. In every carousel (the image pop-up, the New,
+  Featured and Specials centerboxes, the header banner carousels and
+  the home page slider) they are now real buttons with a focus ring.
+  Previous and Next have names for screen readers and full-strength
+  arrows. The banner slide buttons are named "Slide 2 of 4" and so
+  on, are 44 x 44 px, and sit on the banner's bottom edge, inside it.
+  The pop-up's thumbnails are named "Photo 2 of 11" and so on, are no
+  longer dimmed, and a frame marks the photo on show.
 
 v1.0.2
 ------

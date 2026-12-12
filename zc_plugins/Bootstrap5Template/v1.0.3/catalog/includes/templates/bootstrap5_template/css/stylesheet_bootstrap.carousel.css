@@ -10,14 +10,41 @@
     width: initial;
     margin-left: initial;
 }
-#productImagesCarousel .carousel-indicators > li {
-    width: initial;
-    height: initial;
-    text-indent: initial;
+/* The pop-up's thumbnails are its slide buttons. Bootstrap draws slide buttons as 30 x 3
+   dashes; here each is its picture, at full strength, with a frame marking the photo
+   on show (its color is in stylesheet_bs5t_colors.css) and a ring on keyboard focus. */
+#productImagesCarousel .carousel-indicators [data-bs-target] {
+    box-sizing: border-box;
+    width: auto;
+    height: auto;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 2px;
+    text-indent: 0;
+    background: none;
+    border: 3px solid transparent;
+    opacity: 1;
 }
-#productImagesCarousel .carousel-indicators > li.active img {
-    opacity: 0.7;
+#productImagesCarousel .carousel-indicators [data-bs-target]:focus-visible {
+    outline: 3px solid;
+    outline-offset: 2px;
 }
+/* The banner carousels' slide buttons keep Bootstrap's dash look, but each is 44 x 44
+   (WCAG 2.5.5): a 4px dash with 20px of clear border above and below, 44px wide. The
+   row sits on the banner's bottom edge, inside it, so the taller buttons never reach
+   over the content below the banner. */
 .banner-carousel .carousel-indicators {
-    top: 95%;
+    margin-bottom: 0;
+}
+.banner-carousel .carousel-indicators [data-bs-target] {
+    width: 44px;
+    height: 4px;
+    margin: 0 2px;
+    border-top: 20px solid transparent;
+    border-bottom: 20px solid transparent;
+}
+.banner-carousel .carousel-indicators [data-bs-target]:focus-visible {
+    outline: 3px solid;
+    outline-offset: -3px;
 }
