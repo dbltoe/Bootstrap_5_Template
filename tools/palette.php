@@ -40,7 +40,10 @@ function ratio(string $a, string $b): float
     return (max($la, $lb) + 0.05) / (min($la, $lb) + 0.05);
 }
 
-$root = dirname(__DIR__) . '/zc_plugins/Bootstrap5Template/v1.0.0';
+// The newest version folder (the folder is renamed at each release).
+$versions = glob(dirname(__DIR__) . '/zc_plugins/Bootstrap5Template/v*', GLOB_ONLYDIR);
+usort($versions, static fn($a, $b) => version_compare(ltrim(basename($a), 'v'), ltrim(basename($b), 'v')));
+$root = end($versions);
 $installer = $root . '/Installer/ScriptedInstaller.php';
 $src = file_get_contents($installer);
 $start = strpos($src, '$zca_bc_colors = [');

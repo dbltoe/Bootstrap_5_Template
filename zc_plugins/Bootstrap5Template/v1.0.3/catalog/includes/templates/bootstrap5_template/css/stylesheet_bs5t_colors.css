@@ -383,12 +383,22 @@ button.button_sold_out_sm, button.button_sold_out_sm:hover, button.button_sold_o
 }
 
 a.carousel-control-prev,
-a.carousel-control-next {
+a.carousel-control-next,
+button.carousel-control-prev,
+button.carousel-control-next {
     color: var(--bs5t_carousel_prev_next_color);
 }
 a.carousel-control-prev:hover,
-a.carousel-control-next:hover {
+a.carousel-control-next:hover,
+button.carousel-control-prev:hover,
+button.carousel-control-next:hover,
+button.carousel-control-prev:focus-visible,
+button.carousel-control-next:focus-visible {
     color: var(--bs5t_carousel_prev_next_color_hover);
+}
+#carousel-btn-toolbar .carousel-control-prev:focus-visible,
+#carousel-btn-toolbar .carousel-control-next:focus-visible {
+    outline-color: var(--bs5t_carousel_prev_next_color_hover);
 }
 .banner-carousel .carousel-indicators li {
     background-color: var(--bs5t_carousel_banner_indicators_background_color);
@@ -400,6 +410,15 @@ a.carousel-control-next:hover {
 }
 .card.primary-address {
     border-color: var(--bs5t_primary_address_card_border_color);
+}
+/* The "Skip to Main Content" link: the regular button colors (an AAA pair in every
+   scheme), with an inner ring in the button's text color while it has focus. */
+#skip-to-main:focus {
+    color: var(--bs5t_button_text_color);
+    background-color: var(--bs5t_button_background_color);
+    border-color: var(--bs5t_button_text_color);
+    outline: 3px solid var(--bs5t_button_text_color);
+    outline-offset: -6px;
 }
 .card.primary-address > .card-header{
     background-color: var(--bs5t_primary_address_card_header_background_color);

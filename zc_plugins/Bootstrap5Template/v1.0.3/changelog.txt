@@ -15,6 +15,18 @@ Released 2026-11-11.
   CDN files (the same integrity hashes are checked). The page then
   needs no connection to jsDelivr, code.jquery.com or cdnjs before it
   can draw. Upgrading adds the setting.
+- New: a "Skip to Main Content" link on every page (WCAG 2.4.1). It
+  is the first thing the Tab key reaches, hidden until then, and it
+  appears over the page's top-left corner without moving anything. It
+  moves focus to the page's main content. The text is
+  BS5T_SKIP_TO_MAIN_CONTENT in the template's language file.
+- Fix: the large photos in the product image pop-up had the alt text
+  "A generic image". They now use the product's name, as the
+  thumbnails under them already did.
+- Fix: the image pop-up's Previous and Next controls couldn't be
+  reached from the keyboard and had no name for screen readers. They
+  are now buttons with a focus ring, and their arrows are shown at
+  full strength.
 
 v1.0.2
 ------

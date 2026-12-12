@@ -121,6 +121,43 @@ table.tabTable td {
     border-style: solid;
 }
 
+/* "Skip to Main Content": hidden until it has keyboard focus (visually-hidden-focusable),
+   then shown over the page's top-left corner. It is positioned, so showing it moves
+   nothing else on the page. */
+#skip-to-main:focus {
+    position: fixed;
+    top: .5rem;
+    left: .5rem;
+    z-index: 1090;
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: .5rem 1rem;
+    border: 2px solid;
+    border-radius: var(--bs-border-radius);
+    font-weight: bold;
+    text-decoration: underline;
+}
+/* The image pop-up's Previous and Next buttons: full strength (Bootstrap's 50% left the
+   arrows under 3:1 against the pop-up), and a ring while they have keyboard focus
+   (Bootstrap's :focus rule removes the browser's own). */
+#carousel-btn-toolbar .carousel-control-prev,
+#carousel-btn-toolbar .carousel-control-next {
+    opacity: 1;
+}
+#carousel-btn-toolbar .carousel-control-prev:focus-visible,
+#carousel-btn-toolbar .carousel-control-next:focus-visible {
+    outline: 3px solid;
+    outline-offset: -3px;
+}
+
+/* The skip link's target takes focus from script-free fragment navigation only; it is
+   not a control, so it gets no focus ring of its own. */
+#main-content:focus {
+    outline: none;
+}
+
 /* Bootstrap 5 "helper" classes */
 .opacity-0   { opacity: 0; }
 .opacity-25  { opacity: 0.25; }

@@ -105,8 +105,19 @@ $sidebox_carousels_to_fade = explode(',', str_replace([' ', "\n", "\r"], '', $tp
 
 $body_id = ($this_is_home_page) ? 'indexHome' : str_replace('_', '', $_GET['main_page']);
 $body_onload = ($zv_onload !== '') ? ' onload="' . $zv_onload . '"' : '';
+
+// -----
+// The skip link's href. Every page prints a <base href> pointing at the store's root, so
+// a bare "#main-content" would go to the home page. The link carries the current page's
+// own path and query instead: an absolute-form request is cut to its path, and repeated
+// leading slashes are cut to one so the link can never name another host.
+//
+$bs5t_skip_href = (string)($_SERVER['REQUEST_URI'] ?? '');
+$bs5t_skip_href = (string)preg_replace('~^[a-z][a-z0-9+.\-]*://[^/]*~i', '', $bs5t_skip_href);
+$bs5t_skip_href = '/' . ltrim(strtok($bs5t_skip_href, '#') ?: '', '/');
 ?>
 <body id="<?=  $body_id . 'Body' ?>"<?= $body_onload ?>>
+<a id="skip-to-main" class="visually-hidden-focusable" href="<?= htmlspecialchars($bs5t_skip_href . '#main-content', ENT_QUOTES, CHARSET) ?>"><?= BS5T_SKIP_TO_MAIN_CONTENT ?></a>
 <?php /* add any start-of-body-section code via an observer class */
 $zco_notifier->notify('NOTIFY_PAGE_BODY_BEGIN', $current_page);
 ?>
@@ -176,7 +187,7 @@ require $template->get_template_dir('tpl_header.php', DIR_WS_TEMPLATE, $current_
 //
 ?>
         <div class="col-12 col-lg-<?=  $center_column_width ?> order-lg-2">
-            <main>
+            <main id="main-content" tabindex="-1">
 <?php
 if (!$breadcrumb->isEmpty() && in_array($tplSetting->DEFINE_BREADCRUMB_STATUS, ['1', '2'], true) && !$this_is_home_page) {
 ?>

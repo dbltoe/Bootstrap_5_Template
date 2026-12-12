@@ -11,6 +11,7 @@ A responsive storefront template for Zen Cart 3.0.0, built on **Bootstrap 5.3** 
 - Every page of the storefront, the account pages and the three-page checkout, rebuilt on Bootstrap 5's grid and components.
 - Nine color schemes (Blue, the default, plus Red, Orange, Yellow, Green, Purple, Brown, White and Black), each with every text and background pairing at **WCAG AAA** contrast, at rest and on hover. Load one, or change any color, under **Tools > Bootstrap 5 Colors**.
 - An optional as-you-type product search, rewritten without jQuery, that works from the keyboard and with screen readers.
+- A **Skip to Main Content** link on every page, the first thing a keyboard user reaches.
 - Works with **One-Page Checkout**, and keeps markup from plugins written for the Bootstrap 4 template working.
 - Can be installed beside lat9's ZCA Bootstrap template (Bootstrap 4) without either one affecting the other.
 

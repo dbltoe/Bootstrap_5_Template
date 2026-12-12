@@ -33,7 +33,7 @@ if (!defined('IMAGE_ADDITIONAL_DISPLAY_LINK_EVEN_WHEN_NO_LARGE')) {
 <?php
 require DIR_WS_MODULES . zen_get_module_directory('main_product_image.php');
 ?>
-                                    <div class="active item carousel-item" data-slide-number="0"><?= zen_image($products_image_large) ?></div>
+                                    <div class="active item carousel-item" data-slide-number="0"><?= zen_image($products_image_large, $products_name) ?></div>
 <?php
 require DIR_WS_MODULES . zen_get_module_directory('bootstrap_slide_additional_images.php');
 
@@ -56,12 +56,14 @@ if ($flag_show_product_info_additional_images !== '0' && $num_images > 0) {
 }
 ?>
                                     <div id="carousel-btn-toolbar" class="btn-toolbar justify-content-between p-3" role="toolbar">
-                                        <a class="carousel-control-prev left pt-3" data-bs-slide="prev" data-bs-target="#productImagesCarousel">
-                                            <i class="fas fa-chevron-left" title="<?= BUTTON_PREVIOUS_ALT ?>"></i>
-                                        </a>
-                                        <a class="carousel-control-next right pt-3" data-bs-slide="next" data-bs-target="#productImagesCarousel">
-                                            <i class="fas fa-chevron-right" title="<?= BUTTON_NEXT_ALT ?>"></i>
-                                        </a>
+                                        <button type="button" class="carousel-control-prev left pt-3" data-bs-slide="prev" data-bs-target="#productImagesCarousel">
+                                            <span><i class="fas fa-chevron-left" aria-hidden="true"></i></span>
+                                            <span class="visually-hidden"><?= BUTTON_PREVIOUS_ALT ?></span>
+                                        </button>
+                                        <button type="button" class="carousel-control-next right pt-3" data-bs-slide="next" data-bs-target="#productImagesCarousel">
+                                            <span><i class="fas fa-chevron-right" aria-hidden="true"></i></span>
+                                            <span class="visually-hidden"><?= BUTTON_NEXT_ALT ?></span>
+                                        </button>
                                     </div>
                                 </div>
                                 <!-- main slider carousel nav controls -->

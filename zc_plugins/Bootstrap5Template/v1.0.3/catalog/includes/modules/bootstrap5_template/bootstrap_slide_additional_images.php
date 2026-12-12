@@ -99,7 +99,7 @@ if ($num_images !== 0) {
         $large_link = zen_href_link(FILENAME_POPUP_IMAGE_ADDITIONAL, 'pID=' . $_GET['products_id'] . '&pic=' . $slideNumber . '&products_image_large_additional=' . $products_image_large);
         $slideNumber++;
 
-        $slide = zen_image($products_image_large);
+        $slide = zen_image($products_image_large, $products_name);
         // List Box array generation:
         $list_box_contents[$row][$col] = [
             'params' => 'class="item carousel-item" data-slide-number="' . $slideNumber . '"',

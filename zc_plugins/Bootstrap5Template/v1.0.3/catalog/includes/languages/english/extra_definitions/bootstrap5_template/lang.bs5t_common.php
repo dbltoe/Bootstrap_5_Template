@@ -121,6 +121,11 @@ $define = [
     'BS5T_ARIA_LABEL_COLUMN_RIGHT' => 'Right Column',
 
 // -----
+// The "skip link", the first thing a keyboard user reaches on every page.
+//
+    'BS5T_SKIP_TO_MAIN_CONTENT' => 'Skip to Main Content',
+
+// -----
 // Screen-reader-only note appended to links that open a new window or tab.
 //
     'BS5T_TEXT_OPENS_NEW_WINDOW' => ' (opens in a new window)',

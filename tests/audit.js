@@ -75,17 +75,20 @@
         }
         return true;
     }).map(h => h.tagName.toLowerCase() + ' "' + h.innerText.trim().slice(0, 30) + '"');
+    // A skip link (.visually-hidden-focusable) is clipped to 1px until it has focus, and is
+    // shown at full size over the page when it does: skip it while it is hidden.
+    const hiddenSkip = e => !!e.closest('.visually-hidden-focusable:not(:focus):not(:focus-within)');
     let outside = 0;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     for (let n; (n = walker.nextNode());) {
         const p = n.parentElement;
-        if (n.textContent.trim() && p && !p.closest('script, style, noscript, template') && visible(p) && !p.closest(landmarks)) outside++;
+        if (n.textContent.trim() && p && !p.closest('script, style, noscript, template') && visible(p) && !hiddenSkip(p) && !p.closest(landmarks)) outside++;
     }
     // Target size, WCAG 2.5.5 (AAA): stand-alone controls at least 44 x 44. Links inside
     // running text are exempt; 43.5 allows for sub-pixel borders when zoomed.
     const inText = e => getComputedStyle(e).display === 'inline' && [...e.parentElement.childNodes].some(c => c.nodeType === 3 && c.textContent.trim());
     const small = [...document.querySelectorAll('a[href], button, input:not([type=hidden]), select, textarea, [role=button]')]
-        .filter(e => visible(e) && !e.closest('.visually-hidden, .modal:not(.show), .carousel-item:not(.active)') && !inText(e))
+        .filter(e => visible(e) && !hiddenSkip(e) && !e.closest('.visually-hidden, .modal:not(.show), .carousel-item:not(.active)') && !inText(e))
         // A checkbox or radio's target is its .form-check row: the label spans the row
         // (stylesheet_bs5t_targets.css), so a click anywhere on it toggles the box.
         .map(e => (e.matches('.form-check-input') && e.closest('.form-check')?.querySelector('label.form-check-label')) ? e.closest('.form-check') : e)
